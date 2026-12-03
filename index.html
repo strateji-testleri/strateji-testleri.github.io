@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strateji Testleri Arşivi</title>
+<meta name="description" content="Viral borsa ve kripto stratejilerini gerçek verilerle, geriye bakmadan ve maliyet dahil test ediyorum. Her test, sonuç ne çıkarsa paylaşılıyor.">
+<meta property="og:title" content="Strateji testleri: viral iddialar, gerçek verilerle">
+<meta property="og:description" content="ABD, BIST ve kripto testleri: kural, sonuç ve karar tek sayfada.">
+<meta property="og:image" content="https://strateji-testleri.github.io/img/4_abd_vs_bist.png">
+<meta property="og:url" content="https://strateji-testleri.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a researcher's public lab ledger, plain and exact
+   IDEA a ruled test register where every strategy gets a stamped verdict
+   PICTURE the ledger itself: one row per test, R bar, index comparison, verdict stamp
+   COLOUR white, black, signal red for failures, one grey; night #0e0e0e
+   TYPE Archivo wide 800 for titles and numerals + Archivo text
+   LAYOUT thick top rule, title and standards on top, ledger full width; phone stacks rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#d9d9d9,#2c2c2c);--red:light-dark(#e4002b,#ff3b5c);--panel:light-dark(#f4f4f4,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+h1{font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;font-weight:600;margin:0 0 6px}
+.lede{font-size:17px;max-width:62ch;margin:0}
+.who{color:var(--mut);margin:0 0 12px;font-size:15px}
+.std{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.std li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.std b{font-weight:800;font-variation-settings:"wdth" 112;color:var(--red)}
+.ledger{margin-top:clamp(24px,3vw,40px);border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-size:13px;font-weight:600;color:var(--mut);text-align:left;padding:10px 10px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:14px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.no{font-weight:800;font-variation-settings:"wdth" 112;font-size:28px;line-height:1;width:2.2em}
+.tname{font-weight:600}
+.tsub{color:var(--mut);font-size:13px;display:block}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 4.2em;align-items:center;gap:8px;min-width:150px}
+.track{position:relative;height:12px}
+.track::before{content:"";position:absolute;left:15.8%;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
+.fill{position:absolute;top:0;bottom:0;background:var(--ink)}
+.fill.neg{background:var(--red)}
+.bar span{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.neg-t{color:var(--red)}
+.vs{white-space:nowrap;font-variant-numeric:tabular-nums}
+.vs small{color:var(--mut);font-size:13px}
+.stamp{display:inline-block;font-weight:800;font-variation-settings:"wdth" 112;font-size:13px;letter-spacing:.04em;padding:4px 8px;border:2px solid currentColor;border-radius:3px;transform:rotate(-3deg);white-space:nowrap}
+.stamp.fail{color:var(--red)}
+.stamp.part{color:var(--ink)}
+.stamp.pass{color:var(--ink);background:var(--ink)}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.detail{border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px)}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:18px 0}
+.facts div{background:var(--bg);padding:12px}
+.facts b{display:block;font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(22px,2.6vw,28px);font-variant-numeric:tabular-nums;line-height:1.1}
+.facts span{font-size:13px;color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:14px;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--rule)}
+.gal figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.lesson{background:var(--panel)}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:16px}
+.lessons p{margin:0;font-size:15px}
+.lessons b{display:block;font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(26px,3vw,34px);color:var(--red);line-height:1.1;margin-bottom:6px}
+.next{border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border-radius:3px}
+.cta:hover{background:var(--red);color:#fff}
+footer{border-top:1px solid var(--rule);color:var(--mut);font-size:13px}
+footer p{margin:0 0 6px}
+@media(max-width:900px){.head,.detail,.next{grid-template-columns:minmax(0,1fr)}.lessons{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .gal{grid-template-columns:minmax(0,1fr)}
+  table{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;grid-template-columns:minmax(0,1fr);padding-block:12px;border-bottom:1px solid var(--rule)}
+  .stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0}
+  .stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;flex:none}
+  .stack td.no::before,.stack td.tn::before{content:none}
+  .stack td.tn{display:block}
+  .stack .bar{min-width:0;width:60%}
+}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <p class="who"><a href="https://x.com/tolgaa_demirtas">Tolga · @tolgaa_demirtas</a></p>
+      <h1>Strateji testleri: viral iddialar, gerçek verilerle</h1>
+      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi.</p>
+    </div>
+    <ol class="std" aria-label="Test standartları">
+      <li><b>1</b><span><strong>Geriye bakmadan seçim.</strong> Hisseler her ay, sadece o güne kadarki veriyle seçilir.</span></li>
+      <li><b>2</b><span><strong>Maliyet dahil.</strong> Komisyon ve kayma her işlemden düşülür.</span></li>
+      <li><b>3</b><span><strong>Şans testi.</strong> En iyi 5 işlem çıkarılınca sonuç ne oluyor?</span></li>
+      <li><b>4</b><span><strong>Endeksle kıyas.</strong> Aynı dönemde alıp tutmaktan iyi mi?</span></li>
+    </ol>
+  </div>
+</header>
+
+<main>
+<section class="band" id="defter" aria-labelledby="defter-h">
+  <div class="wrap">
+    <h2 id="defter-h">Test defteri</h2>
+    <div class="ledger scroll">
+      <table class="stack">
+        <thead><tr>
+          <th>#</th><th>Test</th><th>Piyasa · dönem</th><th class="n">İşlem</th><th>İşlem başı ort. kazanç</th><th class="n">En iyi 5 hariç</th><th>Portföy · endeks</th><th>Karar</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli.</p>
+  </div>
+</section>
+
+<section class="band" id="martin-luk" aria-labelledby="ml-h">
+  <div class="wrap detail">
+    <div>
+      <h2 id="ml-h">Martin Luk: pullback ve "stop olsan da tekrar gir"</h2>
+      <p class="tsub">Kaynak: @Muninn'in AAOI videosu · Aralık 2026'da test edildi</p>
+      <ol class="rules">
+        <li>Günlük trend: fiyat 9 ve 21 EMA'nın üstünde, 9 EMA 21 EMA'nın üstünde.</li>
+        <li>9/21 EMA'ya geri çekilmede gün içi kırılımla giriş.</li>
+        <li>Stop gün dibinin altında, çok dar.</li>
+        <li>Stop olunca kurulum bozulmadıysa tekrar giriş.</li>
+        <li>Günlük 21 EMA altında kapanışta çıkış.</li>
+      </ol>
+      <div class="facts">
+        <div><b>+0,07R</b><span>ABD, işlem başı</span></div>
+        <div><b>+0,49R</b><span>BIST, işlem başı</span></div>
+        <div><b class="neg-t">−0,35R</b><span>ABD'de tekrar giriş</span></div>
+        <div><b>+0,51R</b><span>BIST'te tekrar giriş</span></div>
+      </div>
+      <p>ABD'de kârı birkaç dev işlem taşıyor, tekrar girişler zarar ettiriyor ve strateji QQQ'nun çok gerisinde kalıyor. BIST'te stoplar daha dar (%2,5'e karşı %3,5) ve avantaj istatistiksel olarak ölçülebilir; ama aynı sinyallerle pozisyon büyüklüğü değişince dolar bazında sonuç −%54 ile +%38 arasında oynuyor.</p>
+      <div class="links">
+        <a href="https://claude.ai/artifact/UHmVY2n4TfTR8ybosojVNQ">ABD detaylı raporu (ek detay) →</a>
+        <a href="https://x.com/tolgaa_demirtas">X'teki flood'lar →</a>
+      </div>
+    </div>
+    <div class="gal">
+      <figure><img src="img/1_hisse_secimi.png" alt="Aynı kurallarla dört hisse evreninde toplam R: geriye dönük seçilmiş 37 hissede +517R, Nasdaq-100'de −118R, aylık taramada +89R, piyasa filtreli taramada +167R" loading="lazy"><figcaption>Hisse seçimi sonucu belirliyor</figcaption></figure>
+      <figure><img src="img/2_portfoy_vs_qqq.png" alt="Portföy değeri: en iyi varyant +%22, filtresiz −%5, QQQ al-tut +%68" loading="lazy"><figcaption>ABD: strateji vs. QQQ al-tut</figcaption></figure>
+      <figure><img src="img/4_abd_vs_bist.png" alt="ABD ve BIST karşılaştırması: işlem başı kazanç, en iyi 5 hariç toplam, tekrar giriş ve ortalama stop" loading="lazy"><figcaption>Aynı strateji, iki piyasa</figcaption></figure>
+      <figure><img src="img/5_bist_portfoy.png" alt="BIST'te aynı sinyallerle pozisyon büyüklüğüne göre dolar bazında getiri: +%4,6, +%38,1, −%53,5; BIST 100 −%18,5" loading="lazy"><figcaption>BIST: pozisyon büyüklüğü her şeyi değiştiriyor</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sinyal-secimi" aria-labelledby="ss-h">
+  <div class="wrap detail">
+    <div>
+      <h2 id="ss-h">BIST: sonuç şans mı, kural mı?</h2>
+      <p class="tsub">Martin Luk stratejisinin devamı · Aralık 2026'da test edildi</p>
+      <p>Aynı gün çok sinyal geliyor ve sermaye doluyor; hangi işlemin açılabildiği şansa kalıyor. Aynı 1.022 sinyalden hangilerinin açılacağını rastgele değiştirip 200 kez simüle ettim, sonra sinyal seçmek için dört kural denedim. Kural eşikleri sadece dönemin ilk yarısından belirlendi.</p>
+      <div class="facts">
+        <div><b class="neg-t">−%8</b><span>Tüm sinyaller, medyan (USD)</span></div>
+        <div><b>+%29</b><span>Sadece dar stop, medyan (USD)</span></div>
+        <div><b>+0,67R → +0,72R</b><span>Dar stop, ilk yarı → ikinci yarı</span></div>
+        <div><b class="neg-t">−%2</b><span>Maliyet %0,3 olunca</span></div>
+      </div>
+      <p>Tüm sinyallerle simülasyonların %65'i zararla bitti. Sadece stopu %2,2 veya daha dar olan sinyalleri almak, 200 simülasyonun hiçbirinde zarar ettirmedi ve kural, eşiği görmemiş ikinci yarıda da tuttu. Ama stop dar olduğu için maliyet riskin büyük kısmını yiyor: yön başı %0,2'de medyan +%12'ye, %0,3'te −%2'ye iniyor.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/6_sans_dagilimi.png" alt="200 simülasyonun dağılımı: tüm sinyallerle medyan −%8 ve %65'i zararla bitiyor; sadece dar stoplu sinyallerle medyan +%29 ve hiçbiri zararla bitmiyor" loading="lazy"><figcaption>Aynı sinyaller, 200 farklı şans</figcaption></figure>
+      <figure><img src="img/7_kurallar.png" alt="Sinyal seçim kuralları: dar stop +%29, yüksek hacim +%20, aylık listenin ilk 10'u +%15, tüm sinyaller −%8; BIST 100 −%18,5" loading="lazy"><figcaption>Hangi sinyalleri almalı?</figcaption></figure>
+      <figure><img src="img/8_maliyet.png" alt="Dar stop kuralında maliyete göre medyan getiri: %0,1'de +%29, %0,2'de +%12, %0,3'te −%2" loading="lazy"><figcaption>Dar stopun bedeli: maliyet</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kripto" aria-labelledby="kr-h">
+  <div class="wrap detail">
+    <div>
+      <h2 id="kr-h">Kripto: aynı strateji, 227 coin</h2>
+      <p class="tsub">Martin Luk stratejisinin üçüncü piyasası · Aralık 2026'da test edildi</p>
+      <p>Aynı kurallar, aynı aylık tarama: her ay sadece o güne kadarki veriyle en güçlü coinler seçildi. Piyasa filtresi (BTC 9 EMA &gt; 21 EMA), deneme sayısı ve çıkış EMA'sı değiştirilerek 8 varyant denendi.</p>
+      <div class="facts">
+        <div><b class="neg-t">−0,01R</b><span>En iyi varyant, işlem başı</span></div>
+        <div><b class="neg-t">−520R</b><span>En iyi 5 işlem hariç</span></div>
+        <div><b>%7,6</b><span>Kazanan işlem oranı</span></div>
+        <div><b class="neg-t">−0,15R</b><span>BTC filtresiyle</span></div>
+      </div>
+      <p>8 varyantın hepsi eksi kapandı. Toplamı neredeyse sıfıra çeken şey tek bir ZEC işlemi (+215R); en iyi 5 işlem çıkınca sonuç −520R. BTC filtresi ABD'deki gibi yardım etmedi, sonucu kötüleştirdi; dar stop kuralı da BIST'teki etkiyi göstermedi. Olası sebep: kriptoda gerçek bir işlem günü açılışı yok, "ilk saat" UTC gece yarısına, hacmin en düşük olduğu saatlere denk geliyor.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/9_kripto_varyantlar.png" alt="Kriptoda 8 varyantın işlem başı ortalama kazancı −0,01R ile −0,20R arasında; ABD +0,07R, BIST +0,49R" loading="lazy"><figcaption>8 varyantın hepsi eksi</figcaption></figure>
+      <figure><img src="img/10_kripto_tek_coin.png" alt="Kümülatif R: tüm işlemler −16R, en iyi 5 işlem hariç −520R; ZEC tek işlemde +215R" loading="lazy"><figcaption>Kârı tek bir coin taşıyor</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band lesson" id="dersler" aria-labelledby="ders-h">
+  <div class="wrap">
+    <h2 id="ders-h">Testlerden çıkan üç ders</h2>
+    <div class="lessons">
+      <p><b>+517R → +89R</b>Kazananları bugünden bakarak seçerseniz her strateji harika görünür. Geriye bakmadan seçince ABD sonucu altıda birine indi.</p>
+      <p><b>5 işlem</b>ABD'de en iyi 5 işlem çıkınca toplam eksiye dönüyor. Kârı birkaç dev hareket taşıyorsa, onları kaçırmak her şeyi bozar.</p>
+      <p><b>−%8 → +%29</b>Sinyal iyi olsa bile hangi işlemleri aldığınız sonucu belirliyor. Zayıf sinyalleri hiç almamak, sıralamaktan çok daha etkili oldu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="siradaki" aria-labelledby="next-h">
+  <div class="wrap next">
+    <div>
+      <h2 id="next-h">Sıradaki test</h2>
+      <p class="lede">Sıradaki strateji takipçi önerileri arasından seçilecek.</p>
+    </div>
+    <div>
+      <p>Test etmemi istediğiniz bir strateji, video ya da iddia var mı? X'ten yazın, sıradaki testler takipçilerden gelen önerilerden seçiliyor.</p>
+      <a class="cta" href="https://x.com/tolgaa_demirtas">X'te öneri gönder</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p><strong>Yatırım tavsiyesi değildir.</strong> Testler geçmiş veriyle yapılır; geçmiş sonuçlar gelecekteki getirinin garantisi değildir.</p>
+    <p>Veri: Yahoo Finance (günlük ve saatlik). Evrenler bugün listede olan hisselerden oluşur; borsadan çıkanlar dahil değildir. Son güncelleme: Aralık 2026.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const tests = [
+    {no: 1, name: 'Martin Luk pullback + tekrar giriş', sub: 'Aylık tarama, piyasa filtresiz', mkt: 'ABD', period: '2024–2026', n: 1216, r: 0.07, top5: -137, port: '−%5', idx: 'QQQ +%68', v: 'fail', vt: 'KALDI'},
+    {no: 2, name: 'Aynı strateji + piyasa filtresi', sub: 'Sadece QQQ 9 EMA > 21 EMA iken', mkt: 'ABD', period: '2024–2026', n: 962, r: 0.17, top5: -24, port: '+%22', idx: 'QQQ +%68', v: 'fail', vt: 'KALDI'},
+    {no: 3, name: 'Martin Luk pullback + tekrar giriş', sub: 'Aylık tarama, piyasa filtresiz', mkt: 'BIST', period: '2024–2026', n: 1027, r: 0.49, top5: 236, port: '+%4,6 $', idx: 'XU100 −%18,5 $', v: 'part', vt: 'KISMEN'},
+    {no: 4, name: 'Sinyal seçimi: sadece dar stop', sub: '200 simülasyon · eşikler ilk yarıdan', mkt: 'BIST', period: '2024–2026', n: 472, r: 0.69, top5: 128, port: '+%29 $', idx: 'XU100 −%18,5 $', v: 'part', vt: 'ŞARTLI GEÇTİ'},
+    {no: 5, name: 'Martin Luk pullback + tekrar giriş', sub: '227 coin · 8 varyantın en iyisi', mkt: 'Kripto', period: '2024–2026', n: 1366, r: -0.01, top5: -520, port: '8 varyant da eksi', idx: 'BTC +%10,8', v: 'fail', vt: 'KALDI'}
+  ];
+  const fmt = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d).replace('.', ',');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const lo = -0.15, hi = 0.8, zero = (0 - lo) / (hi - lo) * 100;
+  const pos = (x) => (Math.max(lo, Math.min(hi, x)) - lo) / (hi - lo) * 100;
+  document.getElementById('rows').innerHTML = tests.map((t) => {
+    const a = Math.min(pos(0), pos(t.r)), w = Math.abs(pos(t.r) - pos(0));
+    return `<tr>
+      <td class="no" data-l="#">${t.no}</td>
+      <td class="tn"><span class="tname">${esc(t.name)}</span><span class="tsub">${esc(t.sub)}</span></td>
+      <td data-l="Piyasa · dönem">${esc(t.mkt)} · ${esc(t.period)}</td>
+      <td class="n" data-l="İşlem">${t.n.toLocaleString('tr-TR')}</td>
+      <td data-l="Ort. kazanç"><div class="bar"><div class="track" style="--z:${zero}%"><div class="fill${t.r < 0 ? ' neg' : ''}" style="left:${a}%;width:${w}%"></div></div><span>${fmt(t.r, 2)}R</span></div></td>
+      <td class="n${t.top5 < 0 ? ' neg-t' : ''}" data-l="En iyi 5 hariç">${fmt(t.top5, 0)}R</td>
+      <td class="vs" data-l="Portföy · endeks">${esc(t.port)} <small>· ${esc(t.idx)}</small></td>
+      <td data-l="Karar"><span class="stamp ${t.v}">${t.vt}</span></td>
+    </tr>`;
+  }).join('');
+  document.querySelectorAll('.track').forEach((el) => el.style.setProperty('--z', zero + '%'));
+  document.getElementById('cnt').textContent = tests.length;
+}
+</script>
+</body>
+</html>
