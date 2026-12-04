@@ -105,7 +105,7 @@ footer p{margin:0 0 6px}
     <div>
       <p class="who"><a href="https://x.com/tolgaa_demirtas">Tolga · @tolgaa_demirtas</a></p>
       <h1>Strateji testleri: viral iddialar, gerçek verilerle</h1>
-      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi.</p>
+      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi; günün başladığı saati değiştirmek de kurtarmadı.</p>
     </div>
     <ol class="std" aria-label="Test standartları">
       <li><b>1</b><span><strong>Geriye bakmadan seçim.</strong> Hisseler her ay, sadece o güne kadarki veriyle seçilir.</span></li>
@@ -128,7 +128,7 @@ footer p{margin:0 0 6px}
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli.</p>
+    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi.</p>
   </div>
 </section>
 
@@ -199,11 +199,32 @@ footer p{margin:0 0 6px}
         <div><b>%7,6</b><span>Kazanan işlem oranı</span></div>
         <div><b class="neg-t">−0,15R</b><span>BTC filtresiyle</span></div>
       </div>
-      <p>8 varyantın hepsi eksi kapandı. Toplamı neredeyse sıfıra çeken şey tek bir ZEC işlemi (+215R); en iyi 5 işlem çıkınca sonuç −520R. BTC filtresi ABD'deki gibi yardım etmedi, sonucu kötüleştirdi; dar stop kuralı da BIST'teki etkiyi göstermedi. Olası sebep: kriptoda gerçek bir işlem günü açılışı yok, "ilk saat" UTC gece yarısına, hacmin en düşük olduğu saatlere denk geliyor.</p>
+      <p>8 varyantın hepsi eksi kapandı. Toplamı neredeyse sıfıra çeken şey tek bir ZEC işlemi (+215R); en iyi 5 işlem çıkınca sonuç −520R. BTC filtresi ABD'deki gibi yardım etmedi, sonucu kötüleştirdi; dar stop kuralı da BIST'teki etkiyi göstermedi. İlk tahminim: kriptoda gerçek bir işlem günü açılışı yok; testteki "ilk saat" UTC gece yarısı, hacim zirvesi ise ABD borsasının açılışında. Bunu ayrıca test ettim (aşağıda).</p>
     </div>
     <div class="gal">
       <figure><img src="img/9_kripto_varyantlar.png" alt="Kriptoda 8 varyantın işlem başı ortalama kazancı −0,01R ile −0,20R arasında; ABD +0,07R, BIST +0,49R" loading="lazy"><figcaption>8 varyantın hepsi eksi</figcaption></figure>
       <figure><img src="img/10_kripto_tek_coin.png" alt="Kümülatif R: tüm işlemler −16R, en iyi 5 işlem hariç −520R; ZEC tek işlemde +215R" loading="lazy"><figcaption>Kârı tek bir coin taşıyor</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kripto-saat" aria-labelledby="ks-h">
+  <div class="wrap detail">
+    <div>
+      <h2 id="ks-h">Kripto: günü başka saatte başlatmak kurtarır mı?</h2>
+      <p class="tsub">Kripto testinin devamı · Aralık 2026'da test edildi</p>
+      <p>Hipotez: strateji günün ilk saatinin kırılımıyla giriyor; kriptoda gün UTC gece yarısı (TR 03:00) başlıyor ama hacim ABD borsası açılınca (TR 17:00–18:00) zirve yapıyor. Aynı kurallarla günü New York açılışında başlattım, sonra emin olmak için 24 saatin her birinde tekrarladım.</p>
+      <div class="facts">
+        <div><b>+0,10R → +0,46R</b><span>UTC gece yarısı → NY açılışı</span></div>
+        <div><b>10. sıra</b><span>NY açılışı, 24 saat içinde</span></div>
+        <div><b>−0,05R … +1,03R</b><span>Saate göre işlem başı sonuç</span></div>
+        <div><b class="neg-t">48 / 48</b><span>En iyi 5 hariç eksi kalan test</span></div>
+      </div>
+      <p>NY açılışı özel değil: sonuç, günün başladığı saate göre düzensizce oynuyor. Sebep yine birkaç dev işlem; aynı ZEC yükselişinden alınan kâr saate göre +12R ile +1.083R arasında değişiyor. En iyi 5 işlem çıkarılınca 24 saatin hepsinde sonuç eksi. En iyi saati seçip göstermek geçmişe uydurma olurdu. Karar: kriptoda bu stratejiyle avantaj yok.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/12_kripto_hacim.png" alt="Kriptoda saatlik hacim payı, Türkiye saati: zirve 17:00–18:00 (ABD borsası açılışı), UTC gece yarısı (03:00) ortalama civarında" loading="lazy"><figcaption>Hacim ABD açılışında zirve yapıyor</figcaption></figure>
+      <figure><img src="img/11_kripto_saatler.png" alt="Günün başladığı 24 saat için işlem başı kazanç −0,05R ile +1,03R arasında; NY açılışı +0,46R ile 10. sırada; en iyi 5 işlem hariç toplam 24 saatin hepsinde eksi" loading="lazy"><figcaption>24 başlangıç saati, 24'ü de şansa bağlı</figcaption></figure>
     </div>
   </div>
 </section>
@@ -247,7 +268,8 @@ footer p{margin:0 0 6px}
     {no: 2, name: 'Aynı strateji + piyasa filtresi', sub: 'Sadece QQQ 9 EMA > 21 EMA iken', mkt: 'ABD', period: '2024–2026', n: 962, r: 0.17, top5: -24, port: '+%22', idx: 'QQQ +%68', v: 'fail', vt: 'KALDI'},
     {no: 3, name: 'Martin Luk pullback + tekrar giriş', sub: 'Aylık tarama, piyasa filtresiz', mkt: 'BIST', period: '2024–2026', n: 1027, r: 0.49, top5: 236, port: '+%4,6 $', idx: 'XU100 −%18,5 $', v: 'part', vt: 'KISMEN'},
     {no: 4, name: 'Sinyal seçimi: sadece dar stop', sub: '200 simülasyon · eşikler ilk yarıdan', mkt: 'BIST', period: '2024–2026', n: 472, r: 0.69, top5: 128, port: '+%29 $', idx: 'XU100 −%18,5 $', v: 'part', vt: 'ŞARTLI GEÇTİ'},
-    {no: 5, name: 'Martin Luk pullback + tekrar giriş', sub: '227 coin · 8 varyantın en iyisi', mkt: 'Kripto', period: '2024–2026', n: 1366, r: -0.01, top5: -520, port: '8 varyant da eksi', idx: 'BTC +%10,8', v: 'fail', vt: 'KALDI'}
+    {no: 5, name: 'Martin Luk pullback + tekrar giriş', sub: '227 coin · 8 varyantın en iyisi', mkt: 'Kripto', period: '2024–2026', n: 1366, r: -0.01, top5: -520, port: '8 varyant da eksi', idx: 'BTC +%10,8', v: 'fail', vt: 'KALDI'},
+    {no: 6, name: 'Kripto: günü başka saatte başlat', sub: 'Satır: NY açılışı · 24 saat denendi*', mkt: 'Kripto', period: '2025–2026', n: 916, r: 0.46, top5: -239, port: '24 saat: −0,05…+1,03R', idx: 'NY 10. sırada', v: 'fail', vt: 'KALDI'}
   ];
   const fmt = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d).replace('.', ',');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
