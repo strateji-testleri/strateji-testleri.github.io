@@ -61,7 +61,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stamp{display:inline-block;font-weight:800;font-variation-settings:"wdth" 112;font-size:13px;letter-spacing:.04em;padding:4px 8px;border:2px solid currentColor;border-radius:3px;transform:rotate(-3deg);white-space:nowrap}
 .stamp.fail{color:var(--red)}
 .stamp.part{color:var(--ink)}
-.stamp.pass{color:var(--ink);background:var(--ink)}
+.stamp.pass{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 .note{color:var(--mut);font-size:13px;margin:10px 0 0}
 .detail{border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px)}
 .rules{margin:0;padding-left:1.2em}
@@ -71,7 +71,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .facts b{display:block;font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(22px,2.6vw,28px);font-variant-numeric:tabular-nums;line-height:1.1}
 .facts span{font-size:13px;color:var(--mut)}
 .links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:14px;font-weight:600}
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start;align-items:start}
 .gal figure{margin:0}
 .gal img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--rule)}
 .gal figcaption{font-size:13px;color:var(--mut);margin-top:6px}
@@ -105,7 +105,7 @@ footer p{margin:0 0 6px}
     <div>
       <p class="who"><a href="https://x.com/tolgaa_demirtas">Tolga · @tolgaa_demirtas</a></p>
       <h1>Strateji testleri: viral iddialar, gerçek verilerle</h1>
-      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi; günün başladığı saati değiştirmek de kurtarmadı.</p>
+      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi; günün başladığı saati değiştirmek de kurtarmadı. Viral 4 EMA dizilimi kripto günlük grafikte testi geçen ilk strateji oldu, ama tek bir 21/55 EMA kesişimi de aynı işi yapıyor; hisselerde al-tutun gerisinde kaldı.</p>
     </div>
     <ol class="std" aria-label="Test standartları">
       <li><b>1</b><span><strong>Geriye bakmadan seçim.</strong> Hisseler her ay, sadece o güne kadarki veriyle seçilir.</span></li>
@@ -128,7 +128,7 @@ footer p{margin:0 0 6px}
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi.</p>
+    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi. **7–10. testler: stratejide stop yok, R = girişteki 2×ATR(14); günlük veri 2015'ten, 4 saatlik veri son 2 yıl; portföy hisse/coin başına eşit ağırlık, kıyas aynı listede al-tut. Çubuk +0,8R'de kesiliyor.</p>
   </div>
 </section>
 
@@ -229,6 +229,35 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
+<section class="band" id="ema-dizilimi" aria-labelledby="ema-h">
+  <div class="wrap detail">
+    <div>
+      <h2 id="ema-h">"Basit MA stratejisi": 8/13/21/55 EMA dizilimi</h2>
+      <p class="tsub">Kaynak: @marketintelOG'nin X videosu · Aralık 2026'da test edildi</p>
+      <ol class="rules">
+        <li>Grafiğe 8, 13, 21 ve 55 EMA ekle.</li>
+        <li>55 EMA diğer üçünün altına geçtiği gün kapanışta sinyal, ertesi açılışta al.</li>
+        <li>55 EMA diğer üçünün üstüne geçince ertesi açılışta sat.</li>
+        <li>Stop, zaman dilimi ve varlık belirtilmemiş: stopsuz uygulandı; günlük ve 4 saatlik grafikte, ABD, BIST ve kriptoda denendi.</li>
+        <li>Yan testler: 55 dizilimden çıkar çıkmaz satmak ve 2×ATR stop eklemek. Karar değişmedi: hızlı çıkış kripto günlükte biraz daha iyi, hisselerde daha kötü; stop düşüşü azalttı ama getiriyi de düşürdü.</li>
+      </ol>
+      <div class="facts">
+        <div><b class="neg-t">+%12 / yıl</b><span>ABD, al-tut +%25 / yıl</span></div>
+        <div><b class="neg-t">+%31 / yıl</b><span>BIST (TL), al-tut +%42 / yıl</span></div>
+        <div><b>+%44 / yıl</b><span>Kripto günlük, al-tut +%22 / yıl</span></div>
+        <div><b class="neg-t">−%28 / yıl</b><span>Kripto 4 saatlik, al-tut −%49 / yıl</span></div>
+      </div>
+      <p>Hisselerde strateji düşüşleri azaltıyor (ABD'de en büyük düşüş −%22'ye karşı −%31) ama yükselişin büyük kısmını kaçırıyor: 99 Nasdaq hissesinin sadece 8'inde, 29 BIST hissesinin 5'inde al-tutu geçti. Kripto günlükte ise 46 coinin 41'inde al-tutu geçti, en iyi 5 işlem çıkarılınca da artıda kalıyor ve en büyük düşüş −%85'ten −%51'e iniyor. Bitcoin tek başına: +%2.000'e karşı al-tut +%717.</p>
+      <p>Ama üç uyarı var. Birincisi, 4 EMA'nın özel bir yanı yok: tek bir 21 EMA &gt; 55 EMA kesişimi ya da 8/13/21/34 gibi başka ayarlar da benzer sonuç veriyor; bu, kriptoda bilinen bir trend filtresi. İkincisi, kazancın çoğu 2018–2021'den geliyor: 2022–2026'da portföy sadece +%7 yaptı (al-tut −%80). Üçüncüsü, 4 saatlik grafikte strateji para kaybetti. Ayrıca coin ve hisse listeleri bugün listede olanlardan oluşuyor; batanlar dahil değil.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/13_ema_piyasalar.png" alt="Yıllık getiri: ABD strateji +%12, al-tut +%25; BIST strateji +%31, al-tut +%42; kripto günlük strateji +%44, al-tut +%22; kripto 4 saatlik strateji −%28, al-tut −%49" loading="lazy"><figcaption>Sadece kripto günlükte işe yaradı</figcaption></figure>
+      <figure><img src="img/14_ema_btc.png" alt="Bitcoin günlük: 100 dolar strateji ile +%2.000, al-tut ile +%717; strateji 2018 ve 2022 düşüşlerinin çoğunu nakitte geçirdi" loading="lazy"><figcaption>Bitcoin: büyük düşüşler nakitte geçti</figcaption></figure>
+      <figure><img src="img/15_ema_alternatif.png" alt="Kripto günlük portföy getirisi: 8/13/21/55 dizilimi +%2.062, 21>55 EMA kesişimi +%1.960, fiyat 55 EMA üstünde +%2.274, 5/10/20/50 +%2.374, 8/13/21/34 +%3.022, 10/20/30/100 +%768, 200 günlük SMA +%528, al-tut +%428" loading="lazy"><figcaption>Tek kesişim de aynı işi yapıyor</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="band lesson" id="dersler" aria-labelledby="ders-h">
   <div class="wrap">
     <h2 id="ders-h">Testlerden çıkan üç ders</h2>
@@ -269,9 +298,13 @@ footer p{margin:0 0 6px}
     {no: 3, name: 'Martin Luk pullback + tekrar giriş', sub: 'Aylık tarama, piyasa filtresiz', mkt: 'BIST', period: '2024–2026', n: 1027, r: 0.49, top5: 236, port: '+%4,6 $', idx: 'XU100 −%18,5 $', v: 'part', vt: 'KISMEN'},
     {no: 4, name: 'Sinyal seçimi: sadece dar stop', sub: '200 simülasyon · eşikler ilk yarıdan', mkt: 'BIST', period: '2024–2026', n: 472, r: 0.69, top5: 128, port: '+%29 $', idx: 'XU100 −%18,5 $', v: 'part', vt: 'ŞARTLI GEÇTİ'},
     {no: 5, name: 'Martin Luk pullback + tekrar giriş', sub: '227 coin · 8 varyantın en iyisi', mkt: 'Kripto', period: '2024–2026', n: 1366, r: -0.01, top5: -520, port: '8 varyant da eksi', idx: 'BTC +%10,8', v: 'fail', vt: 'KALDI'},
-    {no: 6, name: 'Kripto: günü başka saatte başlat', sub: 'Satır: NY açılışı · 24 saat denendi*', mkt: 'Kripto', period: '2025–2026', n: 916, r: 0.46, top5: -239, port: '24 saat: −0,05…+1,03R', idx: 'NY 10. sırada', v: 'fail', vt: 'KALDI'}
+    {no: 6, name: 'Kripto: günü başka saatte başlat', sub: 'Satır: NY açılışı · 24 saat denendi*', mkt: 'Kripto', period: '2025–2026', n: 916, r: 0.46, top5: -239, port: '24 saat: −0,05…+1,03R', idx: 'NY 10. sırada', v: 'fail', vt: 'KALDI'},
+    {no: 7, name: '8/13/21/55 EMA dizilimi', sub: 'Nasdaq-100, 99 hisse · günlük**', mkt: 'ABD', period: '2016–2026', n: 2169, r: 1.13, top5: 2150, port: '+%255', idx: 'al-tut +%1.001 · QQQ +%562', v: 'fail', vt: 'KALDI'},
+    {no: 8, name: '8/13/21/55 EMA dizilimi', sub: 'BIST 30, 29 hisse · günlük**', mkt: 'BIST', period: '2016–2026', n: 593, r: 4.79, top5: 1899, port: '+%1.908 TL', idx: 'al-tut +%4.690 TL', v: 'fail', vt: 'KALDI'},
+    {no: 9, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · günlük**', mkt: 'Kripto', period: '2018–2026', n: 957, r: 4.03, top5: 1564, port: '+%2.062', idx: 'al-tut +%428 · BTC +%717', v: 'pass', vt: 'GEÇTİ'},
+    {no: 10, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · 4 saatlik**', mkt: 'Kripto', period: '2025–2026', n: 1700, r: -0.17, top5: -615, port: '−%46', idx: 'al-tut −%73', v: 'fail', vt: 'KALDI'}
   ];
-  const fmt = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d).replace('.', ',');
+  const fmt = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const lo = -0.15, hi = 0.8, zero = (0 - lo) / (hi - lo) * 100;
   const pos = (x) => (Math.max(lo, Math.min(hi, x)) - lo) / (hi - lo) * 100;
