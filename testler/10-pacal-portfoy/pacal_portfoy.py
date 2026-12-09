@@ -502,3 +502,16 @@ eq,tr,yt,acik=S["Paçal 10% x1, stop %25 (varsayılan)"]
 print("varsayılan: işlem",len(tr),"kazanan %",round((tr.getiri>0).mean()*100,1),"ort kazanç",round(tr.getiri[tr.getiri>0].mean()*100,1),"ort kayıp",round(tr.getiri[tr.getiri<0].mean()*100,1),"ort yatırım %",round(yt.mean()*100,1))
 print("açık pozisyonlar bugün:",[(a,b,round(c*100,1)) for a,b,c in acik])
 tr.to_csv("pf_islemler.csv",index=False)
+
+# ---- Stoplu paçal (pf_stop.py) ----
+import itertools
+B,E="2019-01-01","2027-01-01"; Y0="2025-12-09"; BB0,BB1="2026-05-11","2026-11-26"
+rows=[]
+for birim,maxb,stop in itertools.product([0.05,0.10],[3],[None,0.10,0.15,0.20,0.25,0.30,0.35]):
+    eq,tr,yt,acik=sim(B,E,birim,maxb,0.05,stop); o=ozet(eq)
+    l=ozet(sim(Y0,E,birim,maxb,0.05,stop)[0]); b=ozet(sim(BB0,BB1,birim,maxb,0.05,stop)[0])
+    rows.append(dict(birim=birim,maxb=maxb,stop=stop if stop else 0,yillik=o["yillik"],usd=o["usd_toplam"],maxdd=o["maxdd"],
+        islem=len(tr),stop_olan=int((tr.getiri<0).sum()),en_kotu=tr.getiri.min()*100,son1yil=l["toplam"],son1yil_dd=l["maxdd"],dusus=b["toplam"],ort_yatirim=yt.mean()*100))
+    print(birim,stop,flush=True)
+R=pd.DataFrame(rows); pd.set_option("display.width",250); print(R.round(1).to_string(index=False)); R.round(2).to_csv("pf_stop.csv",index=False)
+for nm,(a,b) in {"son1yil":(Y0,E),"dusus":(BB0,BB1)}.items(): print(nm,"nakit",round(ozet(nakit_esit(a,b))["toplam"],1),"XU030",round(ozet(xu030(a,b))["toplam"],1))

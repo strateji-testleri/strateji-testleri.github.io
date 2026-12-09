@@ -27,7 +27,7 @@
 var SistemAdi      = "PACAL_RSI30";
 var GrafikPeriyodu = "G";          // günlük
 double Sermaye     = 100000;       // robota ayrılan toplam TL
-double BirimOran   = 0.10;         // her birim sermayenin %10'u
+double BirimOran   = 0.05;         // her birim sermayenin %5i
 double BirimTL     = Sermaye * BirimOran;
 
 var Hisseler = new List<string> {

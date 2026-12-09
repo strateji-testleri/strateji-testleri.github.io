@@ -17,15 +17,16 @@
 //  Kurulum: grafik penceresi > "S" menüsü > SİSTEM TANIMLARI > yeni sistem,
 //  adını PACAL_RSI30 koyun, bu kodu yapıştırıp kaydedin. Günlük grafikte çalıştırın.
 //
-//  UYARI: Test 10'da bu kurallar 2019-26'da faizli nakitten iyi, ama
-//  2024-26 yüksek faiz döneminde nakitten kötü sonuç verdi. Önce sanal modda izleyin.
+//  Varsayılan: 3 birime kadar paçal + ortalama maliyete göre %10 stop
+//  (robotta birim = sermayenin %5'i). Test 10'da bu ayar 2019-26'da yılda %31,9,
+//  en büyük düşüş -%10; 8 yılın 7'sinde faizli nakitten iyi. Önce sanal modda izleyin.
 // =====================================================================
 
 int   RsiPeriyot = 14;
 float RsiSeviye  = 30f;
-int   MaksBirim  = 1;      // 1: varsayılan (testte en iyi), 3: orijinal paçal
+int   MaksBirim  = 3;      // 3: paçal (varsayılan), 1: ekleme yok
 float KarAl      = 0.05f;  // %5
-float Stop       = 0.25f;  // %25; 0 yazarsanız stop kapanır
+float Stop       = 0.10f;  // %10 (ortalama maliyete göre); 0 yazarsanız stop kapanır
 
 var C   = Sistem.GrafikFiyatSec("Kapanis");
 var RSI = Sistem.RSI(RsiPeriyot);
