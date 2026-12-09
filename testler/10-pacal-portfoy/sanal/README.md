@@ -6,8 +6,8 @@ Güncel durum için: [durum.md](durum.md)
 
 **1. İdeal'de sanal mod (siz yapacaksınız).** Amaç: robotun emirleri doğru verdiğini görmek.
 1. `PACAL_RSI30_sistem.cs` dosyasını `PACAL_RSI30` adıyla sistem olarak kaydedin.
-2. Sistemi bir hissenin günlük grafiğine ekleyin. Çizgilerin ve sinyallerin göründüğünü kontrol edin.
-3. `PACAL_PORTFOY_robot.cs` dosyasını robot olarak kaydedin. `Sermaye`'ye sanal hesaptaki tutarı yazın.
+2. Sistemi bir hissenin günlük grafiğine ekleyin. Sistem 9 Aralık 2026'dan önceki alım sinyallerini yok sayar (`Baslangic`), böylece robot ilk açılışta eski döngülerdeki pozisyonları birden almaz ve defterle aynı yerden başlar. Grafikte geçmiş işlemleri görmek isterseniz `Baslangic`'ı geçici olarak `new DateTime(2019, 1, 1)` yapın, robotu çalıştırmadan önce geri alın.
+3. `PACAL_PORTFOY_robot.cs` dosyasını robot olarak kaydedin. Defterle karşılaştırmak için `Sermaye` 100.000 kalsın. Robot hafta sonu ve seans dışında emir göndermez; hafta sonu kurup açmanızda sakınca yok.
 4. Robotu **sanal modda** başlatın ve seans boyunca açık bırakın.
 
 **2. Bağımsız sanal defter.** `sanal_takip.py`, aynı kurallarla 9 Aralık 2026 kapanışından başlayan 100.000 TL'lik bir kağıt portföyü tutar. Her işlem günü kapanıştan sonra çalıştırın:

@@ -27,7 +27,12 @@ float RsiSeviye  = 30f;
 int   MaksBirim  = 3;      // 3: paçal (varsayılan), 1: ekleme yok
 float KarAl      = 0.05f;  // %5
 float Stop       = 0.10f;  // %10 (ortalama maliyete göre); 0 yazarsanız stop kapanır
+// Bu tarihten önceki alım sinyalleri yok sayılır: robot ilk açıldığında eski döngülerdeki
+// pozisyonları birden almaz ve sanal defterle (sanal/sanal_takip.py) aynı yerden başlar.
+// Grafikte geçmiş işlemleri görmek için geçici olarak new DateTime(2019, 1, 1) yazın.
+DateTime Baslangic = new DateTime(2026, 12, 9);
 
+var V   = Sistem.GrafikVerileri;
 var C   = Sistem.GrafikFiyatSec("Kapanis");
 var RSI = Sistem.RSI(RsiPeriyot);
 
@@ -62,7 +67,8 @@ for (int i = 1; i < Sistem.BarSayisi; i++)
     }
 
     // 2) Alım sinyali: RSI 30'u yukarı kesti
-    if (RSI[i - 1] <= RsiSeviye && RSI[i] > RsiSeviye && n < MaksBirim && C[i] > 0)
+    if (RSI[i - 1] <= RsiSeviye && RSI[i] > RsiSeviye && n < MaksBirim && C[i] > 0
+        && V[i].Date.Date >= Baslangic)
     {
         n++;
         toplamTL += 1.0;

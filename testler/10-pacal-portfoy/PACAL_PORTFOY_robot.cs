@@ -35,8 +35,9 @@ var Hisseler = new List<string> {
     "GUBRF","ISCTR","KCHOL","KRDMD","MGROS","PETKM","PGSUS","SAHOL","SASA","SISE",
     "TAVHL","TCELL","THYAO","TOASO","TRALT","TRMET","TTKOM","TUPRS","VAKBN","YKBNK" };
 
-// Seans dışında hiçbir şey yapma
-bool SeansAcik = Sistem.Saat.CompareTo("10:00:00") >= 0 && Sistem.Saat.CompareTo("17:59:59") <= 0;
+// Seans dışında ve hafta sonu hiçbir şey yapma
+bool HaftaIci  = DateTime.Now.DayOfWeek != DayOfWeek.Saturday && DateTime.Now.DayOfWeek != DayOfWeek.Sunday;
+bool SeansAcik = HaftaIci && Sistem.Saat.CompareTo("10:00:00") >= 0 && Sistem.Saat.CompareTo("17:59:59") <= 0;
 if (SeansAcik)
 {
 
