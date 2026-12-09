@@ -602,3 +602,40 @@ for k,fn in sel.items():
         a,b=f"{y}-01-01",f"{y+1}-01-01"; row[str(y)]=round((run(X,sg,a,b)[1]-bh(X,a,b))*100,1)
     row["son1yıl"]=round((run(X,sg,Y0,Y1)[1]-bh(X,Y0,Y1))*100,1); out.append(row)
 O=pd.DataFrame(out); print(O.to_string(index=False)); O.to_csv("xu030_yillik.csv",index=False)
+
+# ---- Paçal ve angle attack: 2019-26 tüm hisse-yılları (savun.py) ----
+ANG={t:p204_angle(D[t]) for t in T}
+def pacal_detay(d,a,b,lim=0.05):
+    r=RSI(d.Close); x=((r>30)&(r.shift()<=30)).shift(1).fillna(False)
+    m=(d.index>=a)&(d.index<b); dd=d[m]; x=x[m].values; o=dd.Open.values; hi=dd.High.values; c=dd.Close.values
+    units=[]; pnl=0; maxu=0; trades=0; days_in=0; worst=0
+    for i in range(len(dd)):
+        if units:
+            avg=np.mean(units)
+            if hi[i]>=avg*(1+lim):
+                px=max(o[i],avg*(1+lim)); pnl+=sum(px*(1-COST)/u/(1+COST)-1 for u in units); trades+=1; units=[]
+        if x[i]: units.append(o[i]); maxu=max(maxu,len(units))
+        if units: days_in+=1; worst=min(worst,sum(c[i]/u-1 for u in units)/max(maxu,1))
+    acik=sum(c[-1]*(1-COST)/u/(1+COST)-1 for u in units) if units else 0
+    return dict(ret=(pnl+acik)/max(maxu,1), realized=pnl/max(maxu,1), acik=acik/max(maxu,1), acik_var=bool(units), maxu=maxu, trades=trades, gun=days_in/len(dd), worst=worst)
+rows=[]
+for t in T:
+    for y in range(2019,2027):
+        a,b=f"{y}-01-01",f"{y+1}-01-01"; d=D[t]; m=(d.index>=a)&(d.index<b)
+        if m.sum()<150: continue
+        r=bh(d,a,b); rej="düşüş" if r<=-0.10 else ("testere" if r<0.10 else "yükseliş")
+        p=pacal_detay(d,a,b); g=run(d,ANG[t],a,b)[1]; u=usdchg(a,b)
+        rows.append(dict(t=t,yil=y,rejim=rej,bh=r*100,pacal=p["ret"]*100,pacal_acik_zarar=p["acik"]*100,pacal_acik=p["acik_var"],pacal_gun=p["gun"]*100,pacal_worst=p["worst"]*100,angle=g*100,usd=(u-1)*100))
+R=pd.DataFrame(rows); R.to_csv("savun.csv",index=False)
+print(R.groupby("rejim").size())
+for rej in ["düşüş","testere","yükseliş"]:
+    x=R[R.rejim==rej]
+    print(f"\n== {rej}: {len(x)} hisse-yılı | alıp tut medyan {x.bh.median():.1f}")
+    for s in ["pacal","angle"]:
+        print(f"  {s:6} medyan {x[s].median():6.1f} | artıda biten oran {(x[s]>0).mean()*100:5.1f}% | alıp tutmayı geçen {(x[s]>x.bh).mean()*100:5.1f}% | en kötü {x[s].min():6.1f} | 10. yüzdelik {x[s].quantile(.1):6.1f}")
+    print(f"  paçal: yıl sonunda elde zararda pozisyon kalan oran {((x.pacal_acik)&(x.pacal_acik_zarar<0)).mean()*100:.0f}% | sermaye bağlı gün medyan %{x.pacal_gun.median():.0f} | yıl içi en kötü anlık zarar medyan {x.pacal_worst.median():.1f}, en kötü {x.pacal_worst.min():.1f}")
+print("\nSon 1 yıl hisse hisse:")
+Y0="2025-12-09"
+for t in T:
+    p=pacal_detay(D[t],Y0,"2027-01-01"); g=run(D[t],ANG[t],Y0,"2027-01-01")[1]
+    print(f"{t:6} B&H {bh(D[t],Y0,'2027-01-01')*100:6.1f} | paçal {p['ret']*100:6.1f} (gerçekleşen {p['realized']*100:5.1f}, açık {p['acik']*100:6.1f}, işlem {p['trades']}, en çok birim {p['maxu']}) | angle {g*100:6.1f}")

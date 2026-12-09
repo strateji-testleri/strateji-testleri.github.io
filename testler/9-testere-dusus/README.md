@@ -10,6 +10,7 @@
 **Karar: KISMEN.**
 - **Düşüşte ve testerede:** Stratejilerin çoğu alıp tutmaktan daha az kaybetti; birkaçı hafif artıda.
 - **Kâr eden yok:** En iyi sonuç TL bazında +%4,9. Dolar/TL bu dönemde %20 arttı, yani bu dolar bazında zarar.
+- **İstisna, paçal:** 2019–2026'nın tüm düşüş ve testere yıllarında tutarlı biçimde küçük kâr etti (aşağıda "Ek inceleme"). Ancak stopsuz olduğu için kuyruk riski taşıyor.
 - **Avantaj kalıcı değil:** Kayıptan koruyanlar zamanın çoğunda piyasa dışında kalıyor. Aynı stratejiler yükselen hisselerde ve önceki yıllarda alıp tutmanın çok gerisinde.
 
 ## Son 1 yılda piyasa
@@ -110,6 +111,35 @@ Son 1 yılda XU030 üzerinde Parabolic SAR +%28 (endeks +%12), SuperTrend (21,2)
 2026'daki başarı, 2022–2025'te her yıl yaşanan büyük geride kalışı telafi etmiyor.
 
 Ayrıntılar: [xu030_yillik.csv](xu030_yillik.csv)
+
+## Ek inceleme: Paçal ve angle attack, 2019–2026'nın tüm düşüş ve testere yılları
+
+Son 1 yıl tek başına küçük bir örnek. Bu yüzden 2019–2026 arasındaki her hisse-yılını aynı kurala göre sınıflandırdım:
+- Düşüş: yılda −%10'dan fazla düşüş, 37 hisse-yılı
+- Testere: yılı ±%10 içinde bitirme, 40 hisse-yılı
+- Yükseliş: 159 hisse-yılı
+
+| | Düşüş yılları | Testere yılları | Yükseliş yılları |
+|---|---|---|---|
+| Alıp tut, medyan | −%14,6 | −%0,5 | +%56,7 |
+| **Paçal**, medyan | **+%7,6** | **+%6,3** | +%4,8 |
+| Paçal, artıda biten yıl | **%81** | **%88** | %76 |
+| Paçal, alıp tutmayı geçen | **%97** | **%73** | %1 |
+| Paçal, en kötü yıl | −%12,7 | −%6,4 | −%6,3 |
+| angle attack, medyan | %0,0 | %0,0 | %0,0 |
+| angle attack, artıda biten yıl | %32 | %38 | %48 |
+| angle attack, en kötü yıl | −%33,1 | −%32,9 | −%34,2 |
+
+Hisse-yılı bazında tüm veri: [pacal_angle_hisse_yili.csv](pacal_angle_hisse_yili.csv)
+
+**Paçal: düşüş ve testerede tutarlı, ama küçük ve riskli bir kazanç.**
+- 77 düşüş/testere yılının yaklaşık beşte dördünde artıda bitti. Bu, test edilen 38 strateji arasında rejimden bağımsız tutarlılık gösteren tek sonuç.
+- Kazancın büyüklüğü sınırlı: işlem başına hedef %5, yılda medyan +%6–8.
+- Sermaye zamanın çoğunda boşta: düşüş yıllarında günlerin yalnız %15'inde, testere yıllarında %7'sinde pozisyonda. Boştaki para faizde tutulabilirse paçal, faizin üstüne birkaç puan ekleyen bir yöntem olarak düşünülebilir.
+- **Stop yok, risk kuyrukta.** Düşüş yıllarının %27'si elde zararda pozisyonla bitti. Yıl içi anlık zarar en kötü durumda −%41'e indi. Son 1 yılda SASA (−%12,7), PETKM (−%11,1) ve SAHOL (−%7,8) zararla kapandı. Toparlanmayan bir hissede zarar sınırsız büyüyebilir.
+- Yükseliş yıllarında da artıda, ama alıp tutmanın çok gerisinde (+%4,8'e karşı +%56,7).
+
+**angle attack: son 1 yıldaki sonuç şanstı.** 8 testere hissesindeki +%13, 40 testere yılının tamamına bakınca medyan %0'a iniyor; yılların yalnız %38'i artıda. Düşüş yıllarında da üçte ikisi sıfırda ya da ekside. Ayrıca son 1 yıldaki düşüş grubunda bazı hisselerde ağır zarar etti: AKBNK −%28, SASA −%30, ISCTR −%17.
 
 ## Dikkat edilmesi gerekenler
 
