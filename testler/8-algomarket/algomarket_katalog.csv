@@ -1,0 +1,178 @@
+id,ad,kategori,yazar,begeni,aciklama
+178,İdeal sistem klavuzu,Diğerleri,sitkit,15,AI ajanlarına ideal sisteminde kod yazdırmak için idealin hazır fonksiyonlarını tanımlamak gerekiyor. Aksi halde konvansiyonel C# kuralları ile yazdığı için hata ayıklamak çok uzun sürüyor. Bir çoğu d
+104,ARBITRAJ FAİZ TABLOSU,Diğerleri,seziyorum,14,"Pay Piyasasındaki Hissenin SATIŞ tarafındaki fiyatı ile, Vadelisinin ALIŞ tarafındaki fiyatı arasında oluşan FAİZ bilgisini anlık olarak hesaplayıp tabloya döken bir koddur. FORMÜL TEST butonuna bir k"
+145,Getiri İstatistikleri v2,Diğerleri,leventalgo,9,"Yüzdelikli getiri istatistikleri Lib.cs dosyasıdır. İdeal ana klasörüne Lib.cs dosyasını kopyalayıp, sistem menüsünde compile ettikten sonra, sisteminize Lib.getiriler(Sistem); satırını eklemeniz yete"
+87,Grafikte Takas Analizi,Diğerleri,seziyorum,4,"Formülü hangi hisse senedinin grafiğine uygularsanız, o hissenin takastaki ilk 5 kurumu kimler, yüzdeleri kaç gibi bilgileri zeminde yazı olarak takip edebilir, grafikten başka hisselere geçiş yaparak"
+68,Dikey Çizgi Çizdirme,Diğerleri,seziyorum,4,"Örnek olarak RSI değeri 30 seviyesini her yukarı kestiği barda Mavi, RSI değeri 70 seviyesini her aşağı kestiği barda Kırmızı renkli DİKEY ÇİZGİ çizdirme kod örneğidir. "
+158,Fibonnacci Seviyeleri Sorgusu,Diğerleri,Atayildirim,3,"Tepe ve Dip Seviyeleri: Belirli bir zaman dilimindeki (ör. son 1000 bar) en yüksek (tepe) ve en düşük (dip) fiyatları bulur. Fibonacci Seviyeleri: Tepe ve dip arasındaki farkı kullanarak, Fibonacci se"
+141,Manuel Trend ve Al Sat Sinyalleri,Diğerleri,Atayildirim,3,"Baslangıç Tarihi,Bitis Tarihi, Baslangic Degeri, Bitis Degeri gibi parametreleri, grafik üzerinde çizdiğiniz trendden manuel olarak alıp, parametreler kısmına girmeniz gereklidir. Parametre 0= Başlang"
+133,Kademe Analizi,Diğerleri,seziyorum,3,Bir hissenin kademe analizinde izlenebilen verilerine erişimle ilgili örnek koddur. 
+116,RSI Negatif Uyumsuzluk,Diğerleri,seziyorum,3,RSI indikatörünün sizin tarafınızdan ayarlanabilen bar sayısı dönemi içindeki negatif uyumsuzluk olan bölgelere çizgiler çizen bir koddur. Kod üzerinde kurgu ve ayarlarla oynayıp kendi çalışmalarınızı
+69,Yuksek/Düşük/Trendleri Otomatik Çiz,Diğerleri,seziyorum,3,"Bu formül, mouse ile kliklenen noktadan sonra görülen EN YÜKSEK ve EN DÜŞÜK fiyat seviyelerini ve bu bölgede (varsa) yükselen ve düşen trendleri otomatik çizer. İstediğiniz hissenin istediğini periyod"
+51,Takas Analizi - Zemine Yaz,Diğerleri,seziyorum,3,"Bir hissenin grafiğine bu kod uygulandığında, o hissenin takas analizine ait veriler grafik zeminine yazdırılır."
+167,GridBotBaslat ve GridBotDurdur Örnek Kullanım,Diğerleri,Atayildirim,2,Bu örnek sistem kütüphanesinde yer alan GridBotBaslat ve GridBotDurdur fonksiyonlarını anlatmak için tasarlanmıştır. Dikkat edilmesi gereken noktalar; *Grid Botun kullanıcı tarafından başlatılmış olma
+161,"Stochastic K,D ve MACD Sorgusu",Diğerleri,Atayildirim,2,"Bu tarama, fiyat hareketlerindeki dönüş noktalarını, momentum değişimlerini ve trend başlangıçlarını belirlemek için MACD ve Stokastik K, D kullanır. Bu iki gösterge, fiyatın mevcut durumunu ve gelece"
+159,Bollinger Sorgusu,Diğerleri,Atayildirim,2,Kapanışın Bollinger üst bandını yukarı doğru kırması veya alt bandını aşağı doğru kırması durumlarını sorgular. 
+157,Zirveye Uzaklık Sorgusu,Diğerleri,Atayildirim,2,"Taranan listedeki Sembollerin zirvesini, Zirve olduğu tarihi, Zirvesinin üstünden kaç gün geçtiğini, Son fiyatına oranla zirvesi ile arasındaki yüzdesel uzaklığı verir. Not:Günlük periyot üzerinde tar"
+49,VIOP ARBITRAJ TAKIP TABLOSU,Diğerleri,seziyorum,2,Formülü kaydettikten sonra SİSTEM TANIMLARI penceresinde bu formül üzerine gelip FORMÜL TEST butonuna basılınca ekrana ilgili verileri tablo olarak açar. Formül Grafik üzerine atılmak için değildir. V
+193,Excel Kaydetme,Diğerleri,engin.kilic.73,1,"Araştırma Konusu; Hisse hangi şartlarda, neden yükselir idi. Tetikleyen mekanizma nedir sorusuna cevap idi. 5.dakikada kaydetmeniz yeterlidir. Gün içi düşen,yükselen ve değişmeyen 1.er grafik inceleme"
+168,Kümülatif Getiri Tablosu,Diğerleri,Atayildirim,1,"İlgili kod kullanıcı tarafından belirlenmiş yıldan itibaren uygulandığı grafikteki sembolün aylık, yıllık getirilerini, kümülatif getirisini tablo olarak ekrana yansıtır."
+85,Arbitraj Robotu,Robotlar,seziyorum,9,"XU030 vadeli kontratın iki vadesi arasındaki spread'in bir seviyenin altına inmesi veya üstüne çıkmasıyla, bu iki vadede ters yönde pozisyonlar açan bir arbitraj robotu örnek formülüdür."
+6,Hisse için Robot Kalıbı,Robotlar,seziyorum,8,yazmış olduğunuz sistemleri HİSSELER için otomatik alım satıma bağlayabileceğiniz kalıp robot formülüdür.
+92,Paçal Sistemin Robotu,Robotlar,seziyorum,7,"sistemler kısmında paylaşılan tarzda bir paçal sistem yazılırsa, klasik robot kalıplarına değil bu paylaşılan robot kodu ile emir gönderimine bağlanmalıdır."
+86,Kademelere emir yaz,Robotlar,seziyorum,7,"belirlediğiniz bir fiyattan itibaren aşağıya doğru 5 kademeye alış emirleri, belirlediğiniz bir fiyattan itibaren yukarıya doğru 5 kademeye satış emirleri yazan robot kod örneğidir. Kod içindeki hisse"
+32,turtle Spot Robot Kodu,Robotlar,erolmutlu,7,"turtle Sistemcilerin çok sıkı kuralları olan bir sistemdir, spot için uyarlanmıştır."
+42,turtle Vadeli Robotu,Robotlar,erolmutlu,6,turtle Vadeli Robotu
+38,Kademeler Arasında Boşluk Olan Hisseler,Robotlar,seziyorum,6,Alış ve Satış kademeleri arasında en az 5 kademe ve daha üstü boş kademe olan hisseleri tarayıp ekrana mesaj olarak çıkaran robot kodu örneği. (portföy penceresindeki robot sekmesinden bir robot gibi 
+34,DCA Robot Kodu,Robotlar,erolmutlu,6,DCA uzun vade yatırımı yapmak için belirlenen kriter gerçekleşince sürekli alım yapan robotudur.
+156,Kütüphaneli Robot Kalıbı,Robotlar,Atayildirim,5,Aynı strateji üzerinden birden fazla hisseye farklı lotlarda emir gönderebilmek için tasarlanmıştır.
+184,TARAMA ROBOTU,Robotlar,engin.kilic.73,4,Kasa Alt Sınır vardır. Hızlı işlem eklenmiştir. (Sisteminiz dönüşlerde düşüşlere-yükselişlere tepkisiz kalıyorsa) paremetre 4 kısmını değiştirdikten sonra parametre 3.ü 1 yapın. bu işlemde kasa alt sı
+189,Parçalı Emir Robotu,Robotlar,Atayildirim,3,Robota verilmiş olan grafikteki sinyalleri okur ve belirtilen lot miktarını parçalı bir şekilde gönderir ParcaSayisi isimli değişken Lotun Kaç miktara bölüneceğini belirler. BeklemeSüresi Saniye cinsi
+177,Heikin Ashi ve yatay alan filtresi,Robotlar,sitkit,3,Uygulandığı grafikte belirtilen strateji ve filtrelere göre piyasa fiyatından çift yönlü işlem yapar. İdeal robot menüsünden veya İdealGo panelinden de çalıştırılabilir. Her sembolde başarılı değildir
+162,Kütüphaneli TL Bakiyeli Robot,Robotlar,Atayildirim,3,"Belirtilen sembol için, belirtilen TL tutarının son fiyattaki lot karşılığında işlem yapar. A-F sinyalleri için tasarlanmış bir robottur (Al, Pozisyon kapat) "
+153,Bakiyeli Robot,Robotlar,Atayildirim,3,"Aşağıda paylaşılmış olan robot kodu -Bakiyeli Tarihli Strateji - Sermayeli, limitli tarihli strateji Stratejileri için tasarlanmıştır. SistemAdi,EmirSembol,GrafikSembolü,GrafikPeriyodu değişkenleri ku"
+150,Arbitraj- Gelecek Ay,Robotlar,Atayildirim,3,Arbitraj tablosunun geliştirilmiş halidir. Var olan ay dahil olmak üzere gelecek aylarında vadesini tabloya getirir. Kod içerisinde yer alan KacAy ve Baslangic değerleri üzerinden istenen ayarlar yapı
+14,VIOP Akşam Seansı Dahil Robotu,Robotlar,seziyorum,3,Akşam seansında da işlem yapan viop robot kalıbı
+185,PAÇAL KOD,Robotlar,engin.kilic.73,2,1- Ortalama Maliyet (Elde Kalanların) 2- Bağlantı Kontrolü (Bıkmadan mesaj gönderebilir sistem) 3- Yok 4- Maksimum Hisse Sayısı 5- Sistem Prefix 6- Portföy Kontrolü (belirtilen saatte yapar fazla/eksi
+182,Kriter Sıralaması / Maksimum Hisse Ad.,Robotlar,engin.kilic.73,2,Her alım satış sartından sonra oran değişkeni sıfırlanarak. Yeniden alım listesi oluşturulur. (Belirlediğiniz kriterde) bu Kritere ek Maksimum hisse sayısı sınırlamasıda vardır.
+194,Piramitleme Alış Emir Sistemi ,Robotlar,HONOKO,1,"Sistem, belirlenen başlangıç fiyatından itibaren aşağı yönlü kademeli alış emirleri oluşturur. Klasik merdiven emir sisteminden farklı olarak, her kademedeki alış miktarı sabit kalmaz; kullanıcı taraf"
+190,Parçalı Rastgele Miktarlarda Emir Robot,Robotlar,Atayildirim,1,"Robota verilmiş olan stratejideki yöne göre, Belirtilen Lot miktarını, rastgele değerlerde 60 saniye aralıklarla gönderir. "
+181,Telegram/KZ/KZ% İçerir,Robotlar,engin.kilic.73,0,"Telegram mesajının her alıma satıma göre gönderirmesi, bıst.e-telegrama emir göndermede sıkıntı yaratacağından dolayı, her dongüde 20 işlemi telegrama 1 mesaj olarak atar. Döngüde 1 işlem kalırsa onud"
+107,DarBant,Sistemler,Tiberius,23,Grafik üzerinde dar bir bölge tanımlamak için kullanılır. Yatay piyasa ve trend piyasasında ayrı stratejiler kullanmaya olanak sağlar. Trend takiplerin zarara neden olduğu yatay piyasalar için bir çöz
+72,Örnek Sistem Kurgusu ,Sistemler,AET,10,Al - sat - İz süren stop - kar al - kar aldıktan sonra tekrar pozisyona gir kurallarını içeren sistem örneğidir. Sistem içerisindeki indikatör değerleri rastgele seçilmiştir. İçerik kendi bakış açınız
+105,Optimizasyon Kodu,Sistemler,umitorhan,9,Örnek Optimizasyon Kodu; Formul içerisindeki ve görsellerdeki açıklamalar optimizasyon hızı için çok önemlidir.
+144,Grafikte Stop ve Kar Al Seviye Çizgileri.,Sistemler,leventalgo,8,"Sistemlerinizde belirlediğiniz stop seviyesini ve kâr alma seviyelerini grafik üzerinde yatay çizgi olarak görebilmenizi sağlayacak kodların örneğidir. Kodlar, basit bir al sat stratejisine eklenmişti"
+99,Randevolution,Sistemler,Mkaanyesilgul,8,Twitterda RandEvolution hocamızın yayınladığı sistemin ideal versiyonudur iyi kullanımlar... 
+29,DX_ATR_HLV Sistemi,Sistemler,erolmutlu,8,"DX/DY, ATR/ATRMA ve HHV ve LLV kullanılarak yapılmış bir sistemdir, "
+93,İzleyen Stop Kullanma,Sistemler,seziyorum,7,İzleyen Stop ve KAR-AL kullanılan bir sistem örneği.
+110,OptimizasyonKarsilamaOrani,Sistemler,Tiberius,6,Sistemin optimizasyon sonraki performansı optimizasyon öncesi performansına yakın mı ? 100 e yakın değerler optimizasyona yakın olduğunu gösterir.
+204,angle attack,Sistemler,hayalet5206,5,tradingview daki angle attack sisteminin idealdata için uyarlanmış halidir. panel ayarlarını resimdeki gibi yapabilirsiniz
+175,Darvas BOX,Sistemler,Atayildirim,5,"Darvas sistemi, hisse senedi fiyatlarının belirli bir bant içinde hareket ettiğini ve bu bandın üst sınırını kıran fiyatların yükseliş trendinde olduğunu varsayar. Aynı şekilde, alt sınırın kırılması "
+139,Volume Surge Analysis,Sistemler,Atayildirim,5,Volume Surge Analysis
+91,Paçal Sistem Örnek,Sistemler,seziyorum,5,"Bu ÖRNEK stratejide, RSI değeri 30 seviyesini aşağıdan yukarıya HER KESTİĞİNDE alım yapan, alınanların ortalama maliyetinin %5 üstüne çıkıldığında alınmış tüm lotları satan bir kurgu vardır. ALIM için"
+20,Gün Sonu Poz Kapatan Sistem,Sistemler,seziyorum,5,Gün sonunda girilmiş saatte pozisyon kapatan sistem örneğidir. 
+19,Örnek Sistem 5 (Stop kullanımı),Sistemler,seziyorum,5,Long ve Short pozisyonlar için %2 stop olma kurgusu içeren örnek bir sistemdir.
+155,SMA & Sideways Filter,Sistemler,Atayildirim,4,Trend Tespit ve İşlem Sinyalleri: Fiyat hareketlerini analiz ederek trendleri (yükseliş/düşüş) tespit eder. Trend değişimlerinde alım-satım sinyalleri üretir. Yan Piyasadan Kaçınma: ATR'yi kullanarak 
+142,UT Bot Alerts,Sistemler,Atayildirim,4,Fiyat hareketlerine dayalı olarak alım-satım sinyalleri üreten ve bir ATR tabanlı stop-loss stratejisidir.
+90,Getiri İstatistikleri,Sistemler,seziyorum,4,"Sistemin altına getiriye ait istatistikleri yazı olarak ekleyen ve getiriyi çizen örnek kod. Not: Robota bağlanmaması, canlı piyasada yüksek okunacak bar sayısı ile ekranda sürekli açık tutulmaması ön"
+60,adad,Sistemler,umitslam,4,dadad
+18,Örnek Sistem 4 (IchiMoku),Sistemler,seziyorum,4,Ichimoku çizgilerini kullanan örnek bir sistemdir.
+16,Örnek Sistem 2 (QQE),Sistemler,seziyorum,4,QQE Fast/Slow kullanımı içeren örnek bir sistemdir.
+15,Örnek Sistem 1,Sistemler,seziyorum,4,"ADX, TTI, PSAR üzerine kurgulanmış örnek bir sistemdir."
+3,Super Trend,Sistemler,seziyorum,4,Fiyatın SuperTrend çizgisini aşağı/yukarı kesmesiyle al sat sinyalleri üreten sistem.
+154,"Limitli,Bakiyeli Strateji",Sistemler,Atayildirim,3,"Aşağıda paylaşılmış olan strateji kullanıcı tarafından belirlenmiş işlem tutarı kadar alır, toplamda kullanıcının belirlemiş olduğu tutar sınırları içerisinde çalışır. Kullanıcının belirlemiş olduğu A"
+151,UT Bot Alerts (Heiken Ashi hesaplamalı) V2,Sistemler,Atayildirim,3,Fiyat hareketlerine dayalı olarak alım-satım sinyalleri üreten ve bir ATR tabanlı stop-loss stratejisinin Heiken Ashi hesaplamasının da dahil edildiği versiyonudur. Heiken Ashi hesaplamasına göre hesa
+63,SistemABCD,Sistemler,tuncahm,3,"ABCD formasyonu (formül uyarlamadır, Kıvanc Hocanın formülünden)"
+17,Örnek Sistem 3,Sistemler,seziyorum,3,TRIX ve Stochastic RSI kurgusu içeren örnek bir sistem
+198,TKE (talep konstantrasyon eğrisi),Sistemler,hayalet5206,2,"Talep Konsantrasyon Eğrisi (TKE), merhum Dr. Yaşar Erdinç tarafından finansal piyasalar için geliştirilmiş, yedi farklı popüler teknik analiz osilatörünün aritmetik ortalamasını alarak piyasadaki alım"
+130,ZeroLag Volatility Breakout,Sistemler,kerimcylan,2,Basit Volatilite Kırma Stratejisi
+64,SistemMacd,Sistemler,tuncahm,2,Macd indikatörün farklı bir uygulaması
+200,N-pole Gaussian filter,Sistemler,hayalet5206,1,tradinview da loxx adlı kullanıcının paylaştığı N-Pole Gaussian filter sisteminin ideal için kodlanmış şeklidir. panel 1 aktif ediniz.
+183,Paçal (1 lot taşır kalanını gün sonu kapatır),Sistemler,engin.kilic.73,1,2 farklı alım yönteminden biri pozisyonu taşır. Diğeri gün sonu pozisyon kapatır.
+179,Mum Formasyonları,Sistemler,sitkit,1,"En bilinen mum formasyonlarının tanımlandığı ve isterseniz işleme bağlanan bir yapıdır. Genelde herkes tarafından bilinen formasyonlar olduğu, formasyon tamamlandıktan sonra sinyal verdiği, piyasa koş"
+152,Bakiyeli Strateji,Sistemler,Atayildirim,1,"Aşağıda paylaşılmış olan kod kullanıcının belirlemiş olduğu AL ve SAT şartlarına göre yine kullanıcının belirlediği TL tutarı karşılığında Alır, elindeki miktar kadar satar. Al-sat sonucunda eldeki ba"
+180,Üst Periyotdan Yön Alma,Sistemler,engin.kilic.73,0,Alt periyottaki sistem üst periyodun yönüne göre (Al-Flat) çalıştırır. Eğer üst periyot flata geçtiğinde alt periyottaki sistem Al.da ise pozisyonu kapattıktan sonra flata geçer. 
+119,BankOf İşlemler,Taramalar,seziyorum,12,AKD Analizinde Birinci Alıcı kurumu Bank Of America olan hisseleri sorgulama. NOT: Anlık AKD (PITE) lisansınız olması gerekir.
+112,Takas Sorgusu,Taramalar,seziyorum,9,Takasta birinci kurumunun oranı %254 ten fazla olan hisseler sorgu kodudur. Sorgu çalıştırılınca birinci kurum oranı %25 ten büyük olan hisseler ve bu birinci takas kurumunun hangisi olduğu listelenir
+62,Tarama 13 ,Taramalar,tuncahm,8,"15 indikatörden oluşan, 13 ve üzerinde al veren tarama"
+82,Sistem Kullanarak Tarama Listesi,Taramalar,umitorhan,7,"Sisteminizin sinyallerini tarama listesinde kullanabilir ve sinyal oluşan sembollere emir gönderebilirsiniz. Örnek sistem dosyası ve açık kodu paylaşılmıştır. Grafik S menüsünde bulunan ""Tarama Listes"
+74,MOV8/13/21 seviyelerine %2 Yakın olanlar,Taramalar,seziyorum,6,8/13/21 günlük hareketli ortalamalarına %2 den daha yakın olan hisseler sorgusu
+50,Aracı Kurum Dağılımı Verileri,Taramalar,seziyorum,6,Not: 9.55 ve üzeri versiyonda olmayı gerektirir. SORGU isimli pencereden çalıştırılmalıdır.
+37,HBK ARTAN,Taramalar,zknflz,6,HBK SI %35 ÜZERİNDE ARTIŞ GÖSTEREN VE HİSSE BAŞINA KAR BÖLÜ FİYAT EN YÜKSEK YANİ HBK YA GÖRE EN UCUZ ŞİRKETLER.
+5,Yükseleni/Düşeni Kıranlar,Taramalar,seziyorum,6,Yükselen veya Düşen Trendi Kıranlar Sorgusu
+101,Tarihi Zirveye Uzaklık,Taramalar,seziyorum,5,Hisselerin tarihi zirve fiyatlarına % kaç uzaklıkta olduğunu gösteren sorgu kodudur.
+98,mum doji,Taramalar,emlakçı,5,mum doji
+71,Mum Formasyonları,Taramalar,seziyorum,5,"Son barda herhangi bir mum formasyon oluşumu varsa, tüm hisseleri tarayıp onu gösteren sorgu kodu."
+84,Destk/Direnç Kırılımları,Taramalar,seziyorum,4,"Haftalık pivot ve destek/direnç seviyeleri hesaplayıp, sorgu penceresinde seçilecek grafik periyodunda bu seviyelerin aşağı veya yukarı kesişim yapan hisseleri bulan sorgu kodu örneğidir. Pivot dönemi"
+165,Hacim Sorgusu,Taramalar,Atayildirim,3,"Önceki gün hacmi ile şuan ki hacmi kıyaslar, farklarını ve yüzdesel farklarını ekrana yazdırır. Şuanki hacim, önceki günün hacminden %30 fazla ise, değişim %3 den az ise ekrana getirir. "
+149,En yüksek Hacim iLK 25 (Kapanış>EMA21) Sorgu,Taramalar,Atayildirim,3,En yüksek hacime sahip ilk 25 hissede kapanışın 21 lik üssel hareketli ortalamadan büyük olduğu hisseleri getirir.
+96,zamansallık,Taramalar,zknflz,3,zamansallık farklı zaman dilimlerinde farklı indikatörleri kullanarak yapılan tarama
+83,Sorgu / DipTepe,Taramalar,seziyorum,3,"Son 100 gün içindeki dip ve zirve seviyeleri nedir, o fiyata uzaklık nedir, topluca görebileceğimiz bir sorgu kod örneği. "
+67,Tarama Robotunda Kodla Pozisyon Kapattırma,Taramalar,seziyorum,3,"iDealgo Tarama Robotu ile pozisyon açılan hisselerin, sizin yazdığınız kodla pozisyınlarının kapattırması örneği. 1-Kodu kaydedin 2-Tarama robotunuzun ayarlarında KODLA KAPAT seçeneğini aktif edip bu "
+57,Usd Bazlı Tarama ve İndikatör,Taramalar,umitorhan,3,Hisselerin Usd bazlı ortalamalarına göre değerlerini taratabilir ve aynı zamanda grafiğe uygulayabilirsiniz. Ayrıca Usd sembolü yerine farklı enstrümanlar kullanarak kıyas yapabilirsiniz. Grafikte gös
+26,EMA21ve EMA55 %1 Yaklaşanlar,Taramalar,seziyorum,3,Fiyatı EMA21 ve EMA55 seviyelerine %1 den daha yakın hisseleri sorgulayan örnek kod.
+7,EMA21'e % 2 yaklaşanlar,Taramalar,seziyorum,3,"Fiyatı, EMA21 seviyesine %2 veya daha yakın olan hisseleri sorgular."
+164,Formasyon Sorgusu,Taramalar,Atayildirim,2,Piyasa bilinen formasyonları sorgulamak için tasarlanmış bir sorgu kodudur. Kod içerisinde bulunan AktifFormasyonlar veri setine sorgulamak istediğiniz formasyonun numarasını aralarında virgül olacak 
+163,AlphaTrend Sorgusu,Taramalar,Atayildirim,2,"AlphaTrend, fiyat hareketlerindeki yönü belirlemek ve trend dönüşlerini tespit etmek amacıyla geliştirilmiş bir göstergedir. Momentum göstergeleri ile ortalama gerçek aralık (ATR) kullanılarak, destek"
+103,VIOP - Açık Poz Sayısı Artanlar,Taramalar,seziyorum,2,"Vadeli sözleşmelerde, açık pozisyon sayısı bir gün öncesine göre %10 dan fazla artanları sorgular. Vadeli sözleşmeleri bir sembol listesine kaydedip, sorgu penceresinde taranacak sembol listesi seçimi"
+25,RSI Pozitif Uyumsuzluk,Taramalar,seziyorum,2,RSI için pozitif uyumsuzluk sorgu kodu örneğidir.
+24,WTO - TEPEDE SAT VERENLER,Taramalar,seziyorum,2,WTO - TEPEDE SAT VERENLER Sorgu formülü
+23,WTO - DİPTE AL VERENLER,Taramalar,seziyorum,2,WTO DİPTE AL VERENLER sorgu formülü
+191,Takas Sorgu1a,Taramalar,engin.kilic.73,1,Kendi kriterinize göre sıralama yapabilirsiniz. 11. kurum verisi maalesef çekilemiyor.
+173,Bollinger Yüzdesel Uzaklık Sorgusu,Taramalar,Atayildirim,1,"Kapanış fiyatının, bollinger bantlarına yüzdesel uzaklıklarını hesaplar ve sorguya ekler."
+97,Destek Direnç,Taramalar,istanbullu,1,Destek Direnç
+28,MFI Uyumsuzluk,Taramalar,erolmutlu,1,MoneyFlowIndex indikatöründe fiyat ile indikatör arasında oluşan uyumsuzluk taramasıdır.
+202,Sorgu_Akd,Taramalar,engin.kilic.73,0,Günlük akd dağılımını gösterir
+192,Takas1b %sel,Taramalar,engin.kilic.73,0,"%sel Takas 10 üstü kurum çekilemediğinden ""int maxKurum = Math.Min(20, Sistem.TakasGunKurumList.Count);"" Bu kısımda 10altı kurumda sınırlama yapabilirsiniz."
+171,Tarihi Zirveye Uzaklık Sorgusu,Taramalar,Atayildirim,0,Taranan hisselerin tarihi zirvesine olan uzaklığını gösterir.
+109,USTDONEM,İndikatörler,Tiberius,12,Üst döneme ait indikatörleri bulunduğumuz grafik döneminde gösterme
+122,Yüzde Volatilite,İndikatörler,DertliBirAdam,8,İstediğiniz periyottaki volatiliteyi yüzde cinsten gösteren indikatör. Sistemlerinizde düşük volatilitedeyken gelen sinyalleri baskılayacak şekilde kullanabilirsiniz.
+108,THPTLPTCP,İndikatörler,Tiberius,8,THP - Triple High Point Son 3 barın yüksek değerlerin 3 periyotlu basit hareketli ortalamasının 1 bar sağa kaydırılmasıyla elde edilir. 
+80,HOTT/LOTT Indikatörü,İndikatörler,erolmutlu,7,HOTT/LOTT Indikatörü
+147,ChebyShevFilter İndikatörü,İndikatörler,Atayildirim,6,"Chebyshev filtresi, borsada teknik analizde kullanılan bir gösterge olarak işlev görür. Bu filtre, fiyat verilerindeki gürültüyü azaltarak trendleri daha net bir şekilde görmeyi sağlar. Özellikle, bel"
+137,Johnny's Moving Average Ribbon,İndikatörler,Atayildirim,6,"Kullanıcının belirlediği hareketli ortalama türünde (Basit,Ağırlıklı,Üssel vb..) hesaplamalar yapıp gelen değerlere göre renklendirme yapar. Açık Yeşili: Bir yukarı trendi ve potansiyel uzun pozisyonl"
+94,Smoothed Moving Average (SMMA),İndikatörler,erolmutlu,6,Smoothed Moving Average (SMMA)
+146,Butterworth Filter İndikatörü,İndikatörler,Atayildirim,5,"Butterworth filtreleri, elektronikte ve sinyal işlemede kullanılan düzgün tepki veren filtrelerdir. Frekans domaininde belirli frekans bileşenlerini geçirme veya kesme özelliğiyle sinyalleri işlerler."
+95,CMI(Choppy Market Identifier),İndikatörler,Mkaanyesilgul,5,3 adet hareketli ortalamanın ikili olarak birbirlerine olan uzaklıklarını yüzde olarak hesaplayıp ortalamasını alır ve bize olası yatay bölgeleri belirler.
+27,VWMA,İndikatörler,seziyorum,5,Volume Weighted Moving Average 
+22,VWAP,İndikatörler,seziyorum,5,Volume Weighted Average Price Indicator
+170,CCT(Corrected Comodity Trend),İndikatörler,Atayildirim,4,"CCT (Corrected Commodity Trend) indikatörü, emtia (commodity) veya genel piyasa trendlerini analiz etmek için kullanılan teknik analiz araçlarından biridir. "
+140,KAMA,İndikatörler,seziyorum,4,KAMA isimli indikatörü.
+125,PMAX,İndikatörler,CLK-A,4,Burada farklı ad ile mevcuttur belki ama ben ulaşamadım. PMAX indikatörü üzerine biraz çalışma yaptım ancak ben kod bilmiyorum maalesef. İndikatör çalışıyor görünüyor ancak Üstadlar kontrol edip optim
+114,Hisse Sepeti Getiri Grafiği,İndikatörler,umitorhan,4,Belirlediğiniz hisselerin miktarlarina göre birleşik getirisini mum bar şeklinde çizdirebilir ve farkli bir sembol ile kiyas yapabilirsiniz.
+81,PEMA  - Pentuple Exponential Moving Average,İndikatörler,umitorhan,4,PEMA - Pentuple Exponential Moving Average 
+75,RVI - Relative Vigor Index,İndikatörler,seziyorum,4,RVI_Relative_Vigor_Index indikatörü kod paylaşımı.
+70,Mc Ginley,İndikatörler,seziyorum,4,McGinley indikatörü
+52,ROTT,İndikatörler,erolmutlu,4,ROTT
+21,VIOP için WVAP,İndikatörler,seziyorum,4,VIOP grafikleri için VWAP indikatörü
+12,Directional Trend Index (DTI),İndikatörler,seziyorum,4,Directional Trend Index (DTI) İndikatörü
+8,Inverse Fisher Transform,İndikatörler,seziyorum,4,Inverse Fisher Transform - RSI indikatörü
+176,Kümülatif PGC,İndikatörler,Atayildirim,3,Para Giriş Çıkışı (PGC) kümülatif olarak hesaplayıp çizgiye çizer.
+172,Mum Formasyonları [İndikatör],İndikatörler,Atayildirim,3,Piyasa bilinen formasyonları grafik üzerinde görebilmek için tasarlanmıştır. Kod içerisinde bulunan AktifFormasyonlar veri setine sorgulamak istediğiniz formasyonun numarasını aralarında virgül olacak
+148,Volume Based Average True Range,İndikatörler,sezen,3,"ATR indikatörü, belirtilen bar sayısındaki dalgalanma aralığını ölçmektedir. Ancak bu dalgalanma esnasında fiyat boş kademeler arasında mı gidip geldi, yoksa dolu kademeler çizilerek mi bu hacim oldu "
+143,Alligator+MA Trend Catcher,İndikatörler,Atayildirim,3,"Alligator + MA Trend Catcher"" adlı ticaret stratejisi, William Alligator göstergesini Hareketli Ortalama (MA) ile entegre ederek güçlü giriş ve çıkış koşulları belirlemeyi amaçlar. Strateji, fiyat har"
+135,Slow Volume Strength Index (SVSI),İndikatörler,Atayildirim,3,Slow Volume Strength Index (SVSI) İndikatörü 80 Üstü--> Overbought 20 Altı--> OverSold 
+129,Trend Magic,İndikatörler,kerimcylan,3, Trend Magic İndikatörü
+128,Progressive Trend Tracker,İndikatörler,kerimcylan,3, Progressive Trend Tracker
+127,Instantaneous Trendline Strategy - ITL,İndikatörler,kerimcylan,3,"Genellikle, fiyatın anlık eğilimini belirlemek için kullanılan bir tür hareketli ortalama tipidir. Anlık fiyat değişikliklerine daha hızlı tepki veren bir eğilim çizgisidir."
+100,WaveTrend,İndikatörler,erolmutlu,3,WaveTrend Indikatörü
+89,Laguer Filter,İndikatörler,seziyorum,3,Laguer Filter İndikatörü
+88,Camarilla Pivots,İndikatörler,seziyorum,3,Camarilla Pivotları ideal dilinde yazılmış formüldür. 
+65,Random Walk Index,İndikatörler,umitorhan,3,"Random Walk Index, formül web kopyalarından dönüştürülmüştür."
+54,SuperTrend,İndikatörler,seziyorum,3,Super Trend İndikatörü
+53,SOTT,İndikatörler,erolmutlu,3,SOTT
+46,ALMA İndikatörü,İndikatörler,seziyorum,3,ALMA indikatörü ideal dilinde kodlanmış hali
+41,CM_Williams_Vix_Fix,İndikatörler,erolmutlu,3,CM_Williams_Vix_Fix
+40,AlphaTrend İndikatörü,İndikatörler,erolmutlu,3,AlphaTrend İndikatörü
+31,MacD Indikatörü (Histogramlı),İndikatörler,erolmutlu,3,MacD Indikatörü (Histogramlı)
+30,Squeeze Momentum,İndikatörler,erolmutlu,3,Squeeze Momentum Indikatörü
+13,DSMA,İndikatörler,seziyorum,3,DSMA indikatörü
+11,ALMA,İndikatörler,seziyorum,3,ALMA indikatörü
+10,Ehlers FM Demodulator,İndikatörler,seziyorum,3,Ehlers FM Demodulator indikatörü
+9,Ehlers Roofing Filter,İndikatörler,seziyorum,3,Ehlers Roofing Filter indikatörü
+203,BAR BOYAMA,İndikatörler,mat,2,Rsi değerine göre barları boyar. Rsi 70 den büyük ise barları yeşil rsi değeri 30 dan küçük ise barları beyaz boyar. Renkleri istediğiniz gibi değiştirebilirsiniz. Rsi değerini de istediğiniz gibi değ
+174,FLI,İndikatörler,Atayildirim,2,"FLI (Filtered Linear Indicator), Bollinger Bandı sinyallerini ATR (Average True Range) filtresiyle birleştirerek trend yönünü belirlemeye çalışan bir göstergedir."
+166,AlphaTrend İndikatörü,İndikatörler,Atayildirim,2,"Alpha Trend, trend yönünü belirlemek için kullanılan bir teknik analiz göstergesidir. Bu gösterge, volatiliteyi hesaba katarak fiyat hareketlerinin yönünü belirlemeye yardımcı olur. Özellikle fiyat ha"
+136,Histogramlı MACD,İndikatörler,Atayildirim,2,Histogramlı MACD
+134,Golden Cross Momentum,İndikatörler,Atayildirim,2,"Golden Cross Momentum, teknik analizde popüler bir gösterge olan ""Golden Cross"" ve momentum göstergelerinin bir kombinasyonunu ifade ede"
+132,Volume Flow Oscillator,İndikatörler,kerimcylan,2,Hacim Akış Osilatörü
+131,Candle Bias Oscillator,İndikatörler,kerimcylan,2,"Candle Bias Osilatörü, uygunluk analizi yoluyla potansiyel olabilecek piyasa dönme noktalarını vurgulayan bir osilatördür."
+121,PHL2,İndikatörler,ertydm,2,PHL2 indikatörü
+115,TD Sequentil,İndikatörler,LEVENTSEN1977,2,TD Sequentil indikatörü Ayrıca sorgu olarak da kullanılabilir
+111,OTOMATİK FİBO SEVİYELERİ,İndikatörler,umitorhan,2,Seçilen bar sayısına göre dip tepe taraması yaparak fibo seviyeleri oluşturur.
+66,Cumulative Delta,İndikatörler,seziyorum,2,Monter Cumulative Delat İndikatörü iDeal dili çevrimi.
+48,Twin Range Filter,İndikatörler,seziyorum,2,Twin Range Filter indikatörü
+39,ZigZag İndikatörü(Yüksek/Düşük),İndikatörler,erolmutlu,2,ZigZag İndikatörü(Yüksek/Düşük)
+33,BBTrendFiltresi Indikatörü,İndikatörler,erolmutlu,2,Bollinger Trend Filter iDeal Indikatoru
+205,nadaraya watson envelope,İndikatörler,hayalet5206,1,fiyatın alt ve üstüne bir band / zarf çizen indikatördür. 
+195,Dynamic Momentum Index,İndikatörler,hayalet5206,1,"aşırı alım ve aşırı satım koşullarını belirlemek için kullanılan bir teknik analiz göstergesidir. Göreceli Güç Endeksi (RSI) gibi diğer aşırı alım/aşırı satım göstergelerinden farklı olarak, Dinamik M"
+186,AVWAP,İndikatörler,mehmetali,1,Average Volume Weighted Price Önce grafik üzerinde bir gün tıklanarak seçilir ve ardından indikatör seçildiğinde grafikte görebilirsiniz.
+160,Fisher Transform,İndikatörler,Atayildirim,1,Aşırı Alım ve Satım Bölgeleri: İndikatör 1 ve -1 seviyelerine ulaştığında fiyatın aşırı alım veya aşırı satım bölgesinde olduğunu gösterir. Trend Dönüş Sinyalleri: Fisher çizgisi ve sinyal çizgisinin 
+47,Range Filter - İndikatör,İndikatörler,seziyorum,1,Range Filter İndikatörü
+45,The Detrended Synthetic Price Osillator,İndikatörler,erolmutlu,1,The Detrended Synthetic Price Osillator
+44,TimeSegmentedVolume İndikatörü,İndikatörler,erolmutlu,1,TimeSegmentedVolume İndikatörü
+201,Trend TriggerFactor,İndikatörler,hayalet5206,0,"Trend Tetikleme Faktörü (TTF) göstergesi RSI'ya benzer bir osilatördür. TTF'nin RSI'dan farkı, aşırı alım/aşırı satım sinyallerinin daha güvenilir olması ve RSI'ya göre daha az yanlış sinyal üretmesid"
+199,Pseudo Polynomial Channel,İndikatörler,hayalet5206,0,Tradingview da alexgrover tarafından yayınlanan indikatörün ideal için uyarlanmış halidir. panel ayarlarını resimdeki gibi yapınız 
+197,AVERAGE DAY RANGE % ADR,İndikatörler,hayalet5206,0,"ATR, grafik üzerindeki gap ları hesaplamaya dahil ederken ADR% indikatörü gap ları dahil etmez. Kod, pinescript den uyarlanmıştır."
+196,bill williams fractal,İndikatörler,hayalet5206,0,bill williams' ın fractal indikatörü'nün idealdata için uyarlamasıdır. fiyat mumlarını 5 erli gruplar halinde inceleyip solundaki 2 ve sağındaki 2 muma göre en yüksek seviyeye ulaşan mumu yeşil renk v
+188,AVWAP_SD,İndikatörler,mehmetali,0,AVWAP (Average Volume Weighted Price) ve Standart Sapmaları. Önce grafik üzerinde bir gün tıklanarak seçilir ve ardından indikatör seçildiğinde grafikte görebilirsiniz.
