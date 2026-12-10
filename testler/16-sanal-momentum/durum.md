@@ -1,11 +1,13 @@
 # Momentum sanal defteri
 
-Son güncelleme: **2026-12-09** kapanışı. Başlangıç: 2026-12-09, her defter 100,000 TL.
+Son güncelleme: **2026-12-10** kapanışı. Başlangıç: 2026-12-09, her defter 100,000 TL.
 
 | Defter | Değer (TL) | Getiri | Tutulan |
 |---|---|---|---|
+| ABD 12-1 momentum, en iyi 10 | 99,800 | -0.2% | TXN,COP,TGT,XOM,INTC,CVX,EOG,OXY,SLB,MRK |
+| Dünya ETF momentumu, en iyi 2 + nakit filtresi | 99,875 | -0.1% | DBC |
 
-Aynı dönemde: 
+Aynı dönemde: S&P 500 (SPY, TL) -1.7%, XU030 +0.2%, TL para piyasası +0.1%
 
 ## Şu anki hedef portföy (2026-11 sonu sinyali)
 

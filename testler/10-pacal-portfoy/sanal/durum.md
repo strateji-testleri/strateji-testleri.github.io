@@ -1,13 +1,13 @@
 # Stoplu paçal – sanal defter
 
-Son güncelleme: **2026-12-09** kapanışı. Başlangıç: 2026-12-09, 100,000 TL.
+Son güncelleme: **2026-12-10** kapanışı. Başlangıç: 2026-12-09, 100,000 TL.
 
 | | Değer |
 |---|---|
-| Portföy | 100,000 TL (+0.00%) |
-| Nakit | 100,000 TL (hissede %0.0) |
-| Aynı sürede sadece nakit (varsayım %31.5 net) | +0.00% |
-| Aynı sürede XU030 | +0.00% |
+| Portföy | 100,197 TL (+0.20%) |
+| Nakit | 90,077 TL (hissede %10.1) |
+| Aynı sürede sadece nakit (varsayım %31.5 net) | +0.08% |
+| Aynı sürede XU030 | +0.20% |
 | Kapanan işlem | 0 (kârlı 0, stop 0) |
 
 ## Yarın açılışta verilmesi gereken emirler
@@ -16,13 +16,20 @@ Son güncelleme: **2026-12-09** kapanışı. Başlangıç: 2026-12-09, 100,000 T
 
 | hisse   | islem   | neden            |   birim |   yaklasik_tl |
 |:--------|:--------|:-----------------|--------:|--------------:|
-| MGROS   | ALIŞ    | RSI30 (1. birim) |       1 |          5000 |
-| YKBNK   | ALIŞ    | RSI30 (1. birim) |       1 |          5000 |
+| SASA    | ALIŞ    | RSI30 (1. birim) |       1 |          5010 |
+| TCELL   | ALIŞ    | RSI30 (1. birim) |       1 |          5010 |
+| TTKOM   | ALIŞ    | RSI30 (1. birim) |       1 |          5010 |
 
 ## Açık pozisyonlar
 
-Açık pozisyon yok.
+| hisse   |   birim |   ortalama_maliyet |    son |   kar_zarar_yuzde |   kar_al |   stop |
+|:--------|--------:|-------------------:|-------:|------------------:|---------:|-------:|
+| MGROS   |       1 |             393.39 | 402.25 |               2.3 |   413.06 | 354.05 |
+| YKBNK   |       1 |              31.51 |  31.5  |              -0   |    33.09 |  28.36 |
 
 ## Son 15 işlem
 
-Henüz işlem yok.
+| tarih      | hisse   | islem   | neden            |   fiyat |   adet |   tutar |   birim |   getiri_yuzde |
+|:-----------|:--------|:--------|:-----------------|--------:|-------:|--------:|--------:|---------------:|
+| 2026-12-10 | MGROS   | ALIŞ    | RSI30 (1. birim) |  393    |  12.72 |    5004 |       1 |            nan |
+| 2026-12-10 | YKBNK   | ALIŞ    | RSI30 (1. birim) |   31.48 | 158.83 |    5005 |       1 |            nan |
