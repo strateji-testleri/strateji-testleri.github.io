@@ -56,7 +56,7 @@ def defter(kural, PT, PU, N, son):
         if a >= pd.Timestamp(BASLANGIC) and a < son:
             sonraki = PT.index[PT.index > a]
             if len(sonraki): islem_gun[sonraki[0]] = a
-    adet = {}; nakit = SERMAYE; gunluk = []; islemler = []; onceki = None
+    adet = {}; maliyet_tl = {}; nakit = SERMAYE; gunluk = []; islemler = []; onceki = None
     for g in idx:
         if onceki is not None: nakit *= N[g] / N[onceki]
         if g in islem_gun:
@@ -72,12 +72,18 @@ def defter(kural, PT, PU, N, son):
                 if abs(fark) > 1:
                     islemler.append(dict(tarih=g.date(), sinyal_ayi=islem_gun[g].strftime("%Y-%m"), sembol=t, islem="AL" if fark > 0 else "SAT",
                                          tutar_TL=round(abs(fark)), fiyat_TL=round(PT.at[g, t], 2)))
-            adet = {t: hedef[t] * (1 - maliyet / deger) / PT.at[g, t] for t in sec}
+            yeni = {t: hedef[t] * (1 - maliyet / deger) / PT.at[g, t] for t in sec}
+            for t in set(yeni) | set(adet):     # ortalama maliyet (TL): alışta eklenir, satışta orantılı düşer
+                a0, a1 = adet.get(t, 0), yeni.get(t, 0)
+                if a1 >= a0: maliyet_tl[t] = maliyet_tl.get(t, 0) + (a1 - a0) * PT.at[g, t] / (1 - kural["maliyet"])
+                else: maliyet_tl[t] = maliyet_tl.get(t, 0) * a1 / a0
+            maliyet_tl = {t: v for t, v in maliyet_tl.items() if t in yeni}
+            adet = yeni
             nakit = deger - maliyet - sum(a_ * PT.at[g, t] for t, a_ in adet.items())
         deger = nakit + sum(a_ * PT.at[g, t] for t, a_ in adet.items())
         gunluk.append(dict(tarih=g.date(), deger_TL=round(deger, 2), nakit_TL=round(nakit, 2), tutulan=",".join(adet) or "nakit"))
         onceki = g
-    return pd.DataFrame(gunluk), pd.DataFrame(islemler), adet, nakit
+    return pd.DataFrame(gunluk), pd.DataFrame(islemler), adet, nakit, maliyet_tl
 
 def main():
     d, son = indir()
@@ -85,15 +91,19 @@ def main():
     PU = d.drop(columns=["TRY=X"])
     PT = PU.mul(U, axis=0); PT["XU030.IS"] = PU["XU030.IS"]     # XU030 zaten TL
     N = nakit_endeksi(PT.index)
-    satir = []; tum_islem = []; tum_gun = []; hedef = []
+    satir = []; pozisyon = []; tum_islem = []; tum_gun = []; hedef = []
     ay = ay_sonlari(PT.index); son_ay = [pd.Timestamp(a) for a in ay if pd.Timestamp(a) < son.replace(day=1)][-1]
     for kural in (ABD, DUNYA):
-        g, i, adet, nakit = defter(kural, PT, PU, N, son)
+        g, i, adet, nakit, mal = defter(kural, PT, PU, N, son)
+        for t, a_ in adet.items():
+            v = a_ * PT.at[son, t]
+            pozisyon.append(dict(defter=kural["ad"], sembol=t, maliyet_tl=round(mal[t]), deger_tl=round(v), kar_zarar_tl=round(v - mal[t]), kar_zarar_yuzde=round((v / mal[t] - 1) * 100, 1)))
         if len(g):
             g.insert(0, "defter", kural["ad"]); tum_gun.append(g)
             if len(i): i.insert(0, "defter", kural["ad"]); tum_islem.append(i)
             ilk = SERMAYE; s = g.deger_TL.iloc[-1]
-            satir.append((kural["ad"], f"{s:,.0f}", f"{(s / ilk - 1) * 100:+.1f}%", g.tutulan.iloc[-1]))
+            dun = g.deger_TL.iloc[-2] if len(g) > 1 else ilk
+            satir.append((kural["ad"], f"{s:,.0f}", f"{s - dun:+,.0f}", f"{s - ilk:+,.0f} ({(s / ilk - 1) * 100:+.1f}%)", g.tutulan.iloc[-1]))
         sec, m = secim(kural, PT, PU, N, son_ay, ay)
         for t in sec: hedef.append(dict(defter=kural["ad"], sinyal_ayi=son_ay.strftime("%Y-%m"), sembol=t, agirlik=f"%{100 / kural['adet']:.0f}", momentum=f"{m[t] * 100:+.1f}%"))
         if kural is DUNYA and len(sec) < kural["adet"]:
@@ -110,7 +120,12 @@ def main():
     sonraki = [pd.Timestamp(a) for a in pd.bdate_range(son, son + pd.DateOffset(months=2)).to_series().groupby(lambda x: x.to_period("M")).max().values]
     sonraki = [a for a in sonraki if a >= son][0]
     md = [f"# Momentum sanal defteri", "", f"Son güncelleme: **{son.date()}** kapanışı. Başlangıç: {BASLANGIC}, her defter {SERMAYE:,.0f} TL.", "",
-          "| Defter | Değer (TL) | Getiri | Tutulan |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d_} |" for a, b, c, d_ in satir]
+          "| Defter | Değer (TL) | Bugünkü K/Z (TL) | Toplam K/Z (TL) | Tutulan |", "|---|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d_} | {e} |" for a, b, c, d_, e in satir]
+    if satir:
+        top = sum(float(x[1].replace(",", "")) for x in satir); n_ = len(satir)
+        md += [f"| **Toplam** | {top:,.0f} | {sum(float(x[2].replace(',', '')) for x in satir):+,.0f} | {top - n_ * SERMAYE:+,.0f} ({(top / (n_ * SERMAYE) - 1) * 100:+.1f}%) | |"]
+    md += ["", "## Açık pozisyonlar", "", pd.DataFrame(pozisyon).to_markdown(index=False) if pozisyon else "Açık pozisyon yok.",
+           "", "Nakitteki kısım TL para piyasası getirisi alır; K/Z tablosu yalnız varlıkları gösterir."]
     md += ["", "Aynı dönemde: " + ", ".join(f"{a} {b}" for a, b in ref), "",
            f"## Şu anki hedef portföy ({son_ay.strftime('%Y-%m')} sonu sinyali)", "",
            pd.DataFrame(hedef).drop(columns=["sinyal_ayi"]).to_markdown(index=False) if hedef else "-", "",

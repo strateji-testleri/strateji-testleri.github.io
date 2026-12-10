@@ -94,12 +94,18 @@ def main():
     gun_say = (idx[-1] - idx[0]).days; nakit_g = ((1 + FAIZ_YILLIK_NET * 1) ** (gun_say / 365) - 1) * 100
     kapanan = I[I.islem == "SATIŞ"] if len(I) else pd.DataFrame(columns=["getiri_yuzde", "neden"])
     acik = [dict(hisse=HISSELER[j], birim=int(birim[j]), ortalama_maliyet=round(tl[j] / adet[j], 2), son=round(son_c[j], 2),
-                 kar_zarar_yuzde=round((son_c[j] * adet[j] / tl[j] - 1) * 100, 1), kar_al=round(tl[j] / adet[j] * (1 + KAR_AL), 2),
+                 kar_zarar_tl=round(son_c[j] * adet[j] - tl[j]), kar_zarar_yuzde=round((son_c[j] * adet[j] / tl[j] - 1) * 100, 1), kar_al=round(tl[j] / adet[j] * (1 + KAR_AL), 2),
                  stop=round(tl[j] / adet[j] * (1 - STOP), 2)) for j in range(n) if adet[j] > 0]
+    gunluk_kz = deger - (G.portfoy.iloc[-2] if len(G) > 1 else SERMAYE)
+    acik_kz = sum(a["kar_zarar_tl"] for a in acik)
+    gercek_kz = float((kapanan.tutar * (1 - 1 / (1 + kapanan.getiri_yuzde / 100))).sum()) if len(kapanan) else 0.0
+    faiz_kz = deger - SERMAYE - acik_kz - gercek_kz
     s = [f"# Stoplu paçal – sanal defter", "",
          f"Son güncelleme: **{son}** kapanışı. Başlangıç: {BASLANGIC}, {SERMAYE:,.0f} TL.", "",
          "| | Değer |", "|---|---|",
          f"| Portföy | {deger:,.0f} TL ({(deger / SERMAYE - 1) * 100:+.2f}%) |",
+         f"| Bugünkü K/Z | {gunluk_kz:+,.0f} TL |",
+         f"| Toplam K/Z | {deger - SERMAYE:+,.0f} TL (gerçekleşen {gercek_kz:+,.0f}, açık pozisyon {acik_kz:+,.0f}, nakit faizi ve maliyet {faiz_kz:+,.0f}) |",
          f"| Nakit | {G.nakit.iloc[-1]:,.0f} TL (hissede %{G.hissede_yuzde.iloc[-1]}) |",
          f"| Aynı sürede sadece nakit (varsayım %{FAIZ_YILLIK_NET * 100:.1f} net) | {nakit_g:+.2f}% |",
          f"| Aynı sürede XU030 | {xu_g:+.2f}% |",

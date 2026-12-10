@@ -5,6 +5,8 @@ Son güncelleme: **2026-12-10** kapanışı. Başlangıç: 2026-12-09, 100,000 T
 | | Değer |
 |---|---|
 | Portföy | 100,197 TL (+0.20%) |
+| Bugünkü K/Z | +197 TL |
+| Toplam K/Z | +197 TL (gerçekleşen +0, açık pozisyon +111, nakit faizi ve maliyet +86) |
 | Nakit | 90,077 TL (hissede %10.1) |
 | Aynı sürede sadece nakit (varsayım %31.5 net) | +0.08% |
 | Aynı sürede XU030 | +0.20% |
@@ -22,10 +24,10 @@ Son güncelleme: **2026-12-10** kapanışı. Başlangıç: 2026-12-09, 100,000 T
 
 ## Açık pozisyonlar
 
-| hisse   |   birim |   ortalama_maliyet |    son |   kar_zarar_yuzde |   kar_al |   stop |
-|:--------|--------:|-------------------:|-------:|------------------:|---------:|-------:|
-| MGROS   |       1 |             393.39 | 402.25 |               2.3 |   413.06 | 354.05 |
-| YKBNK   |       1 |              31.51 |  31.5  |              -0   |    33.09 |  28.36 |
+| hisse   |   birim |   ortalama_maliyet |    son |   kar_zarar_tl |   kar_zarar_yuzde |   kar_al |   stop |
+|:--------|--------:|-------------------:|-------:|---------------:|------------------:|---------:|-------:|
+| MGROS   |       1 |             393.39 | 402.25 |            113 |               2.3 |   413.06 | 354.05 |
+| YKBNK   |       1 |              31.51 |  31.5  |             -2 |              -0   |    33.09 |  28.36 |
 
 ## Son 15 işlem
 
