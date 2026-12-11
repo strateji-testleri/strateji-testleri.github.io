@@ -1,0 +1,56 @@
+# Video Fabrikası: her gün otomatik olarak kuyruktaki sıradaki konudan bir video üretir.
+# Gerekli secret: ANTHROPIC_API_KEY (senaryo yazımı için). Videolar "Artifacts" altında indirilebilir.
+name: Video Fabrikası
+
+on:
+  schedule:
+    - cron: '17 6 * * *'   # her gün 09:17 (TR)
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Kaç video üretilsin?'
+        default: '1'
+
+permissions:
+  contents: write
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: video-fabrikasi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Sistem paketleri
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Model önbelleği
+        uses: actions/cache@v4
+        with:
+          path: video-fabrikasi/models
+          key: coqui-tr-v1
+      - name: Kurulum
+        run: ./setup.sh
+      - name: Video üret
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: .venv/bin/python factory/auto.py --count ${{ github.event.inputs.count || '1' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videolar-${{ github.run_number }}
+          path: |
+            video-fabrikasi/output/*/*.mp4
+            video-fabrikasi/output/*/*.srt
+            video-fabrikasi/output/*/paylasim.txt
+      - name: Kuyruğu güncelle
+        run: |
+          git config user.name "video-fabrikasi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add topics/
+          git commit -m "Video Fabrikası: kuyruk güncellendi" || true
+          git push || true

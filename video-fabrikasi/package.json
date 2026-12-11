@@ -1,0 +1,16 @@
+{
+  "name": "video-fabrikasi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Türkçe 3D bilgi videoları (Shorts/Reels/TikTok) otomatik üretim hattı",
+  "type": "module",
+  "scripts": {
+    "render": "node engine/render.mjs",
+    "font": "node tools/font2typeface.mjs assets/fonts/InterDisplay-Black.otf assets/fonts/inter-black.typeface.json"
+  },
+  "dependencies": {
+    "opentype.js": "1.3.4",
+    "playwright": "1.63.0",
+    "three": "0.170.0"
+  }
+}

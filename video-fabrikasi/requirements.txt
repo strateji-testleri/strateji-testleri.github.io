@@ -1,0 +1,6 @@
+coqui-tts[codec]>=0.28
+six
+numpy
+scipy
+soundfile
+anthropic

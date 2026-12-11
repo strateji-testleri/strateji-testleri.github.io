@@ -1,0 +1,73 @@
+{
+  "id": "yagmurda-kosmak-mi-yurumek-mi",
+  "title": "Yağmurda koşmak mı yürümek mi daha az ıslatır?",
+  "ambience": "rain",
+  "music": "curious",
+  "bpm": 96,
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Yağmura yakalandın. Koşmalı mısın, yoksa yürümeli mi?",
+      "emph": ["koşmalı", "yürümeli"],
+      "params": { "title": "KOŞ MU?\nYÜRÜ MÜ?", "env": "rain", "character": "idle" }
+    },
+    {
+      "type": "rainRace",
+      "say": "Gel, elli metrelik bir yarışla test edelim. Üstte yürüyen, altta koşan biri var. Sonuç: Koşan, yaklaşık yüzde kırk daha az damla topladı.",
+      "emph": ["yüzde", "kırk"],
+      "minDur": 11,
+      "params": { "distance": 50, "walkSpeed": 1.5, "runSpeed": 5, "labels": ["YÜRÜYEN", "KOŞAN"] }
+    },
+    {
+      "type": "rainPhysics",
+      "say": "Peki neden? Çünkü ıslanmanın iki kaynağı var: Tepene düşen damlalar ve önden çarptığın damlalar.",
+      "emph": ["iki", "tepene", "önden"],
+      "params": { "focus": "both", "topLabel": "ÜSTTEN", "frontLabel": "ÖNDEN", "header": "ISLANMANIN 2 KAYNAĞI" }
+    },
+    {
+      "type": "rainPhysics",
+      "say": "Önden çarptığın yağmur, hızın ne olursa olsun aynıdır. Çünkü yol boyunca aynı damla tünelini süpürürsün.",
+      "emph": ["aynıdır", "tünelini"],
+      "params": { "focus": "front", "labels": ["YAVAŞ", "HIZLI"], "caption": "AYNI TÜNEL = AYNI ISLANMA", "header": "ÖNDEN" }
+    },
+    {
+      "type": "rainPhysics",
+      "say": "Ama tepene düşen yağmur, yağmurun altında geçirdiğin süreyle artar. Ne kadar yavaşsan, o kadar ıslanırsın.",
+      "emph": ["süreyle", "yavaşsan"],
+      "params": { "focus": "top", "labels": ["YAVAŞ", "HIZLI"], "caption": "DAHA UZUN SÜRE = DAHA ÇOK SU", "header": "ÜSTTEN" }
+    },
+    {
+      "type": "rainGraph",
+      "say": "Yani hızlandıkça toplam ıslanma düşer. Kural basit: Koş!",
+      "emph": ["düşer", "koş"],
+      "params": { "header": "HIZ ARTTIKÇA", "walkTag": "YÜRÜ", "runTag": "KOŞ!" }
+    },
+    {
+      "type": "versus",
+      "say": "1997'de iki meteorolog bunu gerçek yağmurda denedi. Koşan kişi, yürüyene göre yaklaşık yüzde kırk daha az ıslandı.",
+      "emph": ["gerçek", "kırk"],
+      "params": {
+        "env": "rain", "header": "GERÇEK DENEY · 1997",
+        "left": { "label": "YÜRÜYEN", "value": 100, "display": "%{v}", "color": "#38e1ff" },
+        "right": { "label": "KOŞAN", "value": 60, "display": "%{v}", "color": "#ffd23f" }
+      }
+    },
+    {
+      "type": "rainWind",
+      "say": "Ama bir istisna var: Rüzgâr tam arkandan esiyorsa, en iyisi rüzgârla aynı hızda koşmak.",
+      "emph": ["istisna", "rüzgârla"],
+      "params": { "wind": 4, "caption": "RÜZGÂRLA AYNI HIZ!", "header": "İSTİSNA", "windLabel": "RÜZGÂR", "runLabel": "SEN" }
+    },
+    {
+      "type": "outro",
+      "say": "Yani bir dahaki yağmurda, koş! Sen hangisini yapıyorsun? Yorumlara yaz.",
+      "emph": ["koş"],
+      "params": { "title": "KOŞ!", "env": "rain", "character": "run", "cta": "Sen hangisini yapıyorsun?", "follow": "Daha fazlası için takip et" }
+    }
+  ],
+  "post": {
+    "title": "Yağmurda koşmak mı yürümek mi daha az ıslatır? 🌧️",
+    "description": "Fizik net: Önden çarpan yağmur hızdan bağımsız, tepene düşen yağmur ise süreyle artar. 1997'deki gerçek deneyde koşan kişi yaklaşık %40 daha az ıslandı. Tek istisna: rüzgâr arkandan esiyorsa!",
+    "hashtags": ["#bilgi", "#bilim", "#fizik", "#yağmur", "#merak", "#öğren", "#shorts", "#keşfet"]
+  }
+}
