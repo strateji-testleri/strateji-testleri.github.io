@@ -68,7 +68,7 @@ async function worker(w) {
   const seg = path.join(outDir, `seg_${String(w).padStart(2, '0')}.mp4`);
   segs[w] = seg;
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(fps), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', String(fps), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = a; f < b; f++) {
     const data = await page.evaluate(([t]) => window.FACTORY.render(t, 0.94), [f / fps]);
     const buf = Buffer.from(data.split(',')[1], 'base64');
