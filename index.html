@@ -105,7 +105,7 @@ footer p{margin:0 0 6px}
     <div>
       <p class="who"><a href="https://x.com/tolgaa_demirtas">Tolga · @tolgaa_demirtas</a></p>
       <h1>Strateji testleri: viral iddialar, gerçek verilerle</h1>
-      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi; günün başladığı saati değiştirmek de kurtarmadı. Viral 4 EMA dizilimi kripto günlük grafikte testi geçen ilk strateji oldu, ama tek bir 21/55 EMA kesişimi de aynı işi yapıyor; hisselerde al-tutun gerisinde kaldı.</p>
+      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi; günün başladığı saati değiştirmek de kurtarmadı. Viral 4 EMA dizilimi kripto günlük grafikte testi geçen ilk strateji oldu, ama tek bir 21/55 EMA kesişimi de aynı işi yapıyor; hisselerde al-tutun gerisinde kaldı. "%97 kazanma oranı" iddiası ise bir hesap oyunu çıktı: stop hedefin 7 katı olunca rastgele girişler de %85 kazanıyor.</p>
     </div>
     <ol class="std" aria-label="Test standartları">
       <li><b>1</b><span><strong>Geriye bakmadan seçim.</strong> Hisseler her ay, sadece o güne kadarki veriyle seçilir.</span></li>
@@ -128,7 +128,7 @@ footer p{margin:0 0 6px}
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi. **7–10. testler: stratejide stop yok, R = girişteki 2×ATR(14); günlük veri 2015'ten, 4 saatlik veri son 2 yıl; portföy hisse/coin başına eşit ağırlık, kıyas aynı listede al-tut. Çubuk +0,8R'de kesiliyor.</p>
+    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi. **7–10. testler: stratejide stop yok, R = girişteki 2×ATR(14); günlük veri 2015'ten, 4 saatlik veri son 2 yıl; portföy hisse/coin başına eşit ağırlık, kıyas aynı listede al-tut. Çubuk +0,8R'de kesiliyor. ***11–12. testler: R = giriş ile stop arası; satırdaki R iyimser varsayımla (aynı dakikada önce hedef), kötümser varsayımla 1 dk −0,13R, 5 dk −0,24R; veri Yahoo Finance NQ vadeli.</p>
   </div>
 </section>
 
@@ -258,6 +258,35 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
+<section class="band" id="mnq-97" aria-labelledby="mnq-h">
+  <div class="wrap detail">
+    <div>
+      <h2 id="mnq-h">"%97 kazanma oranı": NY sabah seansında MNQ</h2>
+      <p class="tsub">Kaynak: @zoofxing'in X videosu (Simple Signals / MAXALGO göstergesi) · Aralık 2026'da test edildi</p>
+      <p>Videoda Nasdaq mikro vadelide (MNQ) 1 dakikalık grafikte, sadece 08:30–11:00 (New York) arasında "dönüş" okları alınıyor. Gösterge kapalı kaynak; ayarlar videodaki ekrandan okundu ve yaklaşık olarak kodlandı:</p>
+      <ol class="rules">
+        <li>Sinyal: düşen mumlardan sonra ilk yeşil mum (satışta tersi), MACD uyumsuzluğu filtresiyle: son 10 mumda fiyat yeni dip yaparken MACD yapmıyor.</li>
+        <li>Giriş: sinyal mumundan sonraki dakikanın açılışı, 1 tik kayma.</li>
+        <li>Stop: sinyal mumunun 2 tik ötesi (ortalama ~35 puan). Hedef: 5 puan.</li>
+        <li>Maliyet: kontrat başı 1,24 $ komisyon + giriş ve stopta 1 tik kayma.</li>
+        <li>Aynı dakikada hem stop hem hedef görülürse sıra bilinmiyor: iki ihtimal de ayrı hesaplandı (kötümser / iyimser).</li>
+      </ol>
+      <div class="facts">
+        <div><b>%89</b><span>Başabaş kazanma oranı (35 puan risk, 5 puan hedef)</span></div>
+        <div><b class="neg-t">%75–85</b><span>Sinyalin kazanma oranı, 123 işlem</span></div>
+        <div><b>%85</b><span>Rastgele giriş, aynı stop ve hedefle</span></div>
+        <div><b class="neg-t">−1.250 $</b><span>En iyimser senaryoda, 5 kontrat, 19 gün</span></div>
+      </div>
+      <p>Yüksek kazanma oranını sinyal değil, stop ve hedefin oranı üretiyor: stop hedefin 7 katı uzakta olunca, yönü ve zamanı yazı-tura ile seçilen girişler de %85 kazanıyor. Ama bir kayıp yaklaşık 7 kazancı siliyor; para kazanmak için %89'un üstü gerekiyor. Sinyal bu çizgiyi hiçbir zaman diliminde geçemedi; 5 dakikalık grafikte 2 ayda da (112 işlem) sonuç eksi.</p>
+      <p>Videodaki 37'de 36 da şaşırtıcı değil. Sonuç 4 işlem gününden geliyor, maliyet düşülmemiş ve gösterilen ayar 73 şablon arasından en iyisi seçilerek bulunmuş. Gerçek oranı %89 olan, yani sıfır kazandıran bir sistem de 37 işlemde %7,5 ihtimalle 36 ya da 37 kazanç gösterir; 73 şablon arasından en iyisi seçildiğinde bu ihtimal çok daha yükseliyor.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/16_mnq_kazanma.png" alt="Kazanma oranları: videoda %97 (37 işlem, 4 gün, maliyetsiz); sinyal iyimser %85, kötümser %75; rastgele giriş iyimser %85, kötümser %67; başabaş %89" loading="lazy"><figcaption>Rastgele giriş de %85 kazanıyor</figcaption></figure>
+      <figure><img src="img/17_mnq_kumulatif.png" alt="123 işlemin kümülatif sonucu, 5 MNQ kontrat: iyimser −1.250 dolar, kötümser −4.325 dolar; ortalama kazanç +4,4 puan, ortalama kayıp −31 puan" loading="lazy"><figcaption>Bir kayıp yedi kazancı siliyor</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="band lesson" id="dersler" aria-labelledby="ders-h">
   <div class="wrap">
     <h2 id="ders-h">Testlerden çıkan üç ders</h2>
@@ -302,7 +331,9 @@ footer p{margin:0 0 6px}
     {no: 7, name: '8/13/21/55 EMA dizilimi', sub: 'Nasdaq-100, 99 hisse · günlük**', mkt: 'ABD', period: '2016–2026', n: 2169, r: 1.13, top5: 2150, port: '+%255', idx: 'al-tut +%1.001 · QQQ +%562', v: 'fail', vt: 'KALDI'},
     {no: 8, name: '8/13/21/55 EMA dizilimi', sub: 'BIST 30, 29 hisse · günlük**', mkt: 'BIST', period: '2016–2026', n: 593, r: 4.79, top5: 1899, port: '+%1.908 TL', idx: 'al-tut +%4.690 TL', v: 'fail', vt: 'KALDI'},
     {no: 9, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · günlük**', mkt: 'Kripto', period: '2018–2026', n: 957, r: 4.03, top5: 1564, port: '+%2.062', idx: 'al-tut +%428 · BTC +%717', v: 'pass', vt: 'GEÇTİ'},
-    {no: 10, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · 4 saatlik**', mkt: 'Kripto', period: '2025–2026', n: 1700, r: -0.17, top5: -615, port: '−%46', idx: 'al-tut −%73', v: 'fail', vt: 'KALDI'}
+    {no: 10, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · 4 saatlik**', mkt: 'Kripto', period: '2025–2026', n: 1700, r: -0.17, top5: -615, port: '−%46', idx: 'al-tut −%73', v: 'fail', vt: 'KALDI'},
+    {no: 11, name: '"%97 kazanma": dönüş + MACD uyumsuzluğu', sub: 'MNQ 1 dk · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Kas–Ara 2026', n: 123, r: 0.00, top5: -2, port: 'Kazanma %75–85', idx: 'başabaş %89 · rastgele %85', v: 'fail', vt: 'KALDI'},
+    {no: 12, name: 'Aynı strateji, 5 dakikalık grafik', sub: 'MNQ 5 dk · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Eki–Ara 2026', n: 112, r: -0.02, top5: -6, port: 'Kazanma %70–86', idx: 'başabaş %93 · rastgele %92', v: 'fail', vt: 'KALDI'}
   ];
   const fmt = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
