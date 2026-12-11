@@ -128,7 +128,7 @@ footer p{margin:0 0 6px}
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi. **7–10. testler: stratejide stop yok, R = girişteki 2×ATR(14); günlük veri 2015'ten, 4 saatlik veri son 2 yıl; portföy hisse/coin başına eşit ağırlık, kıyas aynı listede al-tut. Çubuk +0,8R'de kesiliyor. ***11–12. testler: R = giriş ile stop arası; satırdaki R iyimser varsayımla (aynı dakikada önce hedef), kötümser varsayımla 1 dk −0,13R, 5 dk −0,24R; veri Yahoo Finance NQ vadeli.</p>
+    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi. **7–10. testler: stratejide stop yok, R = girişteki 2×ATR(14); günlük veri 2015'ten, 4 saatlik veri son 2 yıl; portföy hisse/coin başına eşit ağırlık, kıyas aynı listede al-tut. Çubuk +0,8R'de kesiliyor. ***11–12. testler: R = işlem başı ortalama puan ÷ ortalama risk (giriş–stop); satırdaki R iyimser varsayımla (aynı dakikada önce hedef), kötümser varsayımla 1 dk −0,10R, Renko −0,24R; Renko tuğlaları 1 dk veriden üretildi; veri Yahoo Finance NQ vadeli.</p>
   </div>
 </section>
 
@@ -263,26 +263,27 @@ footer p{margin:0 0 6px}
     <div>
       <h2 id="mnq-h">"%97 kazanma oranı": NY sabah seansında MNQ</h2>
       <p class="tsub">Kaynak: @zoofxing'in X videosu (Simple Signals / MAXALGO göstergesi) · Aralık 2026'da test edildi</p>
-      <p>Videoda Nasdaq mikro vadelide (MNQ) 1 dakikalık grafikte, sadece 08:30–11:00 (New York) arasında "dönüş" okları alınıyor. Gösterge kapalı kaynak; ayarlar videodaki ekrandan okundu ve yaklaşık olarak kodlandı:</p>
+      <p>Videoda Nasdaq mikro vadelide (MNQ) Renko 64/16 grafikte, sadece 08:30–11:00 (New York) arasında "dönüş" okları alınıyor. Renko, zamana değil fiyat hareketine göre tuğla çizen bir grafik. Gösterge kapalı kaynak; kurallar videodaki anlatım ve ekrandan okunup yaklaşık olarak kodlandı:</p>
       <ol class="rules">
-        <li>Sinyal: düşen mumlardan sonra ilk yeşil mum (satışta tersi), MACD uyumsuzluğu filtresiyle: son 10 mumda fiyat yeni dip yaparken MACD yapmıyor.</li>
-        <li>Giriş: sinyal mumundan sonraki dakikanın açılışı, 1 tik kayma.</li>
-        <li>Stop: sinyal mumunun 2 tik ötesi (ortalama ~35 puan). Hedef: 5 puan.</li>
+        <li>Sinyal: dönüş tuğlası (fiyat ters yöne, devam tuğlasından daha fazla gidince), MACD uyumsuzluğu filtresiyle: fiyat yeni dip yaparken MACD yapmıyor.</li>
+        <li>Giriş: sinyalden sonraki dakikanın açılışı, 1 tik kayma.</li>
+        <li>Stop: sinyal tuğlasının 2 tik ötesi (ortalama ~33 puan; videodaki ortalama risk 31 puan). Hedef: 5 puan.</li>
         <li>Maliyet: kontrat başı 1,24 $ komisyon + giriş ve stopta 1 tik kayma.</li>
-        <li>Aynı dakikada hem stop hem hedef görülürse sıra bilinmiyor: iki ihtimal de ayrı hesaplandı (kötümser / iyimser).</li>
+        <li>Aynı dakikada hem stop hem hedef görülürse sıra bilinmiyor: iki ihtimal de ayrı hesaplandı (kötümser / iyimser). Aynı sinyal normal 1 dakikalık mumlarla da denendi.</li>
       </ol>
       <div class="facts">
-        <div><b>%89</b><span>Başabaş kazanma oranı (35 puan risk, 5 puan hedef)</span></div>
-        <div><b class="neg-t">%75–85</b><span>Sinyalin kazanma oranı, 123 işlem</span></div>
+        <div><b>%89</b><span>Başabaş kazanma oranı (33 puan risk, 5 puan hedef)</span></div>
+        <div><b class="neg-t">%61–85</b><span>Sinyalin kazanma oranı, Renko, 221 işlem</span></div>
         <div><b>%85</b><span>Rastgele giriş, aynı stop ve hedefle</span></div>
-        <div><b class="neg-t">−1.250 $</b><span>En iyimser senaryoda, 5 kontrat, 19 gün</span></div>
+        <div><b class="neg-t">−2.265 $</b><span>Renko, en iyimser varsayım, 5 kontrat, 19 gün</span></div>
       </div>
-      <p>Yüksek kazanma oranını sinyal değil, stop ve hedefin oranı üretiyor: stop hedefin 7 katı uzakta olunca, yönü ve zamanı yazı-tura ile seçilen girişler de %85 kazanıyor. Ama bir kayıp yaklaşık 7 kazancı siliyor; para kazanmak için %89'un üstü gerekiyor. Sinyal bu çizgiyi hiçbir zaman diliminde geçemedi; 5 dakikalık grafikte 2 ayda da (112 işlem) sonuç eksi.</p>
-      <p>Videodaki 37'de 36 da şaşırtıcı değil. Sonuç 4 işlem gününden geliyor, maliyet düşülmemiş ve gösterilen ayar 73 şablon arasından en iyisi seçilerek bulunmuş. Gerçek oranı %89 olan, yani sıfır kazandıran bir sistem de 37 işlemde %7,5 ihtimalle 36 ya da 37 kazanç gösterir; 73 şablon arasından en iyisi seçildiğinde bu ihtimal çok daha yükseliyor.</p>
+      <p>Yüksek kazanma oranını sinyal değil, stop ve hedefin oranı üretiyor: stop hedefin 6–7 katı uzakta olunca, yönü ve zamanı yazı-tura ile seçilen girişler de %85 kazanıyor. Ama bir kayıp yaklaşık 7 kazancı siliyor; para kazanmak için %89'un üstü gerekiyor. Sinyal bu çizgiyi ne Renko'da ne 1 dakikalık mumda geçti; uyumsuzluk filtresi de filtresiz dönüş tuğlalarından daha iyi sonuç vermedi.</p>
+      <p>Sınır: Renko tuğlaları 4 puanlık; bunları 1 dakikalık veriden üretmek dakika içindeki fiyat sırasını tahmin etmeyi gerektiriyor. Denenen dört varsayımdan üçünde sonuç eksi, en iyimser olanında küçük bir artı (işlem başı +1,3 puan) çıktı. Saniyelik veri olmadan kesin hüküm verilemez, ama avantaj olsa bile çok ince ve maliyete duyarlı.</p>
+      <p>Videodaki 37'de 36 da tek başına bir şey kanıtlamıyor. Sonuç 4 işlem gününden geliyor, maliyet düşülmemiş ve gösterilen ayar 73 şablon arasından en iyisi seçilerek bulunmuş. Gerçek oranı %89 olan, yani sıfır kazandıran bir sistem de 37 işlemde %7,5 ihtimalle 36 ya da 37 kazanç gösterir; 73 şablon arasından en iyisi seçildiğinde bu ihtimal çok daha yükseliyor.</p>
     </div>
     <div class="gal">
-      <figure><img src="img/16_mnq_kazanma.png" alt="Kazanma oranları: videoda %97 (37 işlem, 4 gün, maliyetsiz); sinyal iyimser %85, kötümser %75; rastgele giriş iyimser %85, kötümser %67; başabaş %89" loading="lazy"><figcaption>Rastgele giriş de %85 kazanıyor</figcaption></figure>
-      <figure><img src="img/17_mnq_kumulatif.png" alt="123 işlemin kümülatif sonucu, 5 MNQ kontrat: iyimser −1.250 dolar, kötümser −4.325 dolar; ortalama kazanç +4,4 puan, ortalama kayıp −31 puan" loading="lazy"><figcaption>Bir kayıp yedi kazancı siliyor</figcaption></figure>
+      <figure><img src="img/16_mnq_kazanma.png" alt="Kazanma oranları: videoda %97 (37 işlem, 4 gün, maliyetsiz); 1 dk mum iyimser %85, kötümser %75; Renko 64/16 iyimser %85, kötümser %61; rastgele giriş iyimser %85, kötümser %67; başabaş yaklaşık %89" loading="lazy"><figcaption>Rastgele giriş de %85 kazanıyor</figcaption></figure>
+      <figure><img src="img/17_mnq_kumulatif.png" alt="1 dakikalık mumla 123 işlemin kümülatif sonucu, 5 MNQ kontrat: iyimser −1.250 dolar, kötümser −4.325 dolar; ortalama kazanç +4,4 puan, ortalama kayıp −31 puan" loading="lazy"><figcaption>Bir kayıp yedi kazancı siliyor (1 dk mum)</figcaption></figure>
     </div>
   </div>
 </section>
@@ -332,8 +333,8 @@ footer p{margin:0 0 6px}
     {no: 8, name: '8/13/21/55 EMA dizilimi', sub: 'BIST 30, 29 hisse · günlük**', mkt: 'BIST', period: '2016–2026', n: 593, r: 4.79, top5: 1899, port: '+%1.908 TL', idx: 'al-tut +%4.690 TL', v: 'fail', vt: 'KALDI'},
     {no: 9, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · günlük**', mkt: 'Kripto', period: '2018–2026', n: 957, r: 4.03, top5: 1564, port: '+%2.062', idx: 'al-tut +%428 · BTC +%717', v: 'pass', vt: 'GEÇTİ'},
     {no: 10, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · 4 saatlik**', mkt: 'Kripto', period: '2025–2026', n: 1700, r: -0.17, top5: -615, port: '−%46', idx: 'al-tut −%73', v: 'fail', vt: 'KALDI'},
-    {no: 11, name: '"%97 kazanma": dönüş + MACD uyumsuzluğu', sub: 'MNQ 1 dk · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Kas–Ara 2026', n: 123, r: 0.00, top5: -2, port: 'Kazanma %75–85', idx: 'başabaş %89 · rastgele %85', v: 'fail', vt: 'KALDI'},
-    {no: 12, name: 'Aynı strateji, 5 dakikalık grafik', sub: 'MNQ 5 dk · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Eki–Ara 2026', n: 112, r: -0.02, top5: -6, port: 'Kazanma %70–86', idx: 'başabaş %93 · rastgele %92', v: 'fail', vt: 'KALDI'}
+    {no: 11, name: '"%97 kazanma": dönüş + MACD uyumsuzluğu', sub: 'MNQ 1 dk mum · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Kas–Ara 2026', n: 123, r: -0.03, top5: -4, port: 'Kazanma %75–85', idx: 'başabaş %89 · rastgele %85', v: 'fail', vt: 'KALDI'},
+    {no: 12, name: 'Aynı strateji, videodaki Renko 64/16', sub: 'MNQ Renko · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Kas–Ara 2026', n: 221, r: -0.03, top5: -8, port: 'Kazanma %61–85', idx: 'başabaş %88 · filtresiz %70–85', v: 'fail', vt: 'KALDI'}
   ];
   const fmt = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
