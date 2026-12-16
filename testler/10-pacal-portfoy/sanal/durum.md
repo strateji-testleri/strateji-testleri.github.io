@@ -1,14 +1,14 @@
 # Stoplu paçal – sanal defter
 
-Son güncelleme: **2026-12-15** kapanışı. Başlangıç: 2026-12-09, 100,000 TL.
+Son güncelleme: **2026-12-16** kapanışı. Başlangıç: 2026-12-09, 100,000 TL.
 
 | | Değer |
 |---|---|
-| Portföy | 100,720 TL (+0.72%) |
-| Bugünkü K/Z | +142 TL |
-| Toplam K/Z | +720 TL (gerçekleşen +320, açık pozisyon -19, nakit faizi ve maliyet +419) |
-| Nakit | 55,535 TL (hissede %44.9) |
-| Aynı sürede sadece nakit (varsayım %31.5 net) | +0.45% |
+| Portföy | 99,696 TL (-0.30%) |
+| Bugünkü K/Z | -1,024 TL |
+| Toplam K/Z | -304 TL (gerçekleşen +320, açık pozisyon -1,090, nakit faizi ve maliyet +466) |
+| Nakit | 55,583 TL (hissede %44.2) |
+| Aynı sürede sadece nakit (varsayım %31.5 net) | +0.53% |
 | Aynı sürede XU030 | +0.69% |
 | Kapanan işlem | 1 (kârlı 1, stop 0) |
 
@@ -22,12 +22,12 @@ Emir yok.
 
 | hisse   |   birim |   ortalama_maliyet |   son |   kar_zarar_tl |   kar_zarar_yuzde |   kar_al |   stop |
 |:--------|--------:|-------------------:|------:|---------------:|------------------:|---------:|-------:|
-| EKGYO   |       1 |              15.52 | 15.23 |            -92 |              -1.8 |    16.29 |  13.96 |
-| ISCTR   |       1 |              11.26 | 11.16 |            -45 |              -0.9 |    11.82 |  10.14 |
-| SASA    |       2 |               1.31 |  1.27 |           -279 |              -2.8 |     1.37 |   1.18 |
-| TCELL   |       2 |              78.58 | 82.05 |            444 |               4.4 |    82.5  |  70.72 |
-| TTKOM   |       2 |              41.46 | 41.72 |             63 |               0.6 |    43.53 |  37.32 |
-| YKBNK   |       1 |              31.51 | 30.82 |           -110 |              -2.2 |    33.09 |  28.36 |
+| EKGYO   |       1 |              15.52 | 14.8  |           -231 |              -4.6 |    16.29 |  13.96 |
+| ISCTR   |       1 |              11.26 | 11.01 |           -112 |              -2.2 |    11.82 |  10.14 |
+| SASA    |       2 |               1.31 |  1.22 |           -664 |              -6.6 |     1.37 |   1.18 |
+| TCELL   |       2 |              78.58 | 79.55 |            125 |               1.2 |    82.5  |  70.72 |
+| TTKOM   |       2 |              41.46 | 41.2  |            -63 |              -0.6 |    43.53 |  37.32 |
+| YKBNK   |       1 |              31.51 | 30.6  |           -145 |              -2.9 |    33.09 |  28.36 |
 
 ## Son 15 işlem
 
