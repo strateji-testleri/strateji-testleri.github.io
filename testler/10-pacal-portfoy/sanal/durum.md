@@ -1,33 +1,38 @@
 # Stoplu paçal – sanal defter
 
-Son güncelleme: **2026-12-16** kapanışı. Başlangıç: 2026-12-09, 100,000 TL.
+Son güncelleme: **2026-12-17** kapanışı. Başlangıç: 2026-12-09, 100,000 TL.
 
 | | Değer |
 |---|---|
-| Portföy | 99,696 TL (-0.30%) |
-| Bugünkü K/Z | -1,024 TL |
-| Toplam K/Z | -304 TL (gerçekleşen +320, açık pozisyon -1,090, nakit faizi ve maliyet +466) |
-| Nakit | 55,583 TL (hissede %44.2) |
-| Aynı sürede sadece nakit (varsayım %31.5 net) | +0.53% |
-| Aynı sürede XU030 | +0.69% |
+| Portföy | 100,346 TL (+0.35%) |
+| Bugünkü K/Z | +650 TL |
+| Toplam K/Z | +346 TL (gerçekleşen +320, açık pozisyon -488, nakit faizi ve maliyet +514) |
+| Nakit | 55,631 TL (hissede %44.6) |
+| Aynı sürede sadece nakit (varsayım %31.5 net) | +0.60% |
+| Aynı sürede XU030 | +0.63% |
 | Kapanan işlem | 1 (kârlı 1, stop 0) |
 
 ## Yarın açılışta verilmesi gereken emirler
 
 İdeal robotu sanal modda bu emirleri vermeli. Vermiyorsa ya da farklı veriyorsa robot ayarını kontrol edin.
 
-Emir yok.
+| hisse   | islem   | neden            |   birim |   yaklasik_tl |
+|:--------|:--------|:-----------------|--------:|--------------:|
+| AKBNK   | ALIŞ    | RSI30 (1. birim) |       1 |          5017 |
+| EKGYO   | ALIŞ    | RSI30 (2. birim) |       2 |          5017 |
+| SASA    | ALIŞ    | RSI30 (3. birim) |       3 |          5017 |
+| YKBNK   | ALIŞ    | RSI30 (2. birim) |       2 |          5017 |
 
 ## Açık pozisyonlar
 
 | hisse   |   birim |   ortalama_maliyet |   son |   kar_zarar_tl |   kar_zarar_yuzde |   kar_al |   stop |
 |:--------|--------:|-------------------:|------:|---------------:|------------------:|---------:|-------:|
-| EKGYO   |       1 |              15.52 | 14.8  |           -231 |              -4.6 |    16.29 |  13.96 |
-| ISCTR   |       1 |              11.26 | 11.01 |           -112 |              -2.2 |    11.82 |  10.14 |
-| SASA    |       2 |               1.31 |  1.22 |           -664 |              -6.6 |     1.37 |   1.18 |
-| TCELL   |       2 |              78.58 | 79.55 |            125 |               1.2 |    82.5  |  70.72 |
-| TTKOM   |       2 |              41.46 | 41.2  |            -63 |              -0.6 |    43.53 |  37.32 |
-| YKBNK   |       1 |              31.51 | 30.6  |           -145 |              -2.9 |    33.09 |  28.36 |
+| EKGYO   |       1 |              15.52 | 14.84 |           -218 |              -4.4 |    16.29 |  13.96 |
+| ISCTR   |       1 |              11.26 | 11.07 |            -85 |              -1.7 |    11.82 |  10.14 |
+| SASA    |       2 |               1.31 |  1.25 |           -433 |              -4.3 |     1.37 |   1.18 |
+| TCELL   |       2 |              78.58 | 80.9  |            297 |               3   |    82.5  |  70.72 |
+| TTKOM   |       2 |              41.46 | 41.58 |             29 |               0.3 |    43.53 |  37.32 |
+| YKBNK   |       1 |              31.51 | 31.02 |            -78 |              -1.6 |    33.09 |  28.36 |
 
 ## Son 15 işlem
 
