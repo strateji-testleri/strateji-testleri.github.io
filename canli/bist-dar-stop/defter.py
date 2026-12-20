@@ -251,17 +251,18 @@ def main():
          f"| Aynı sürede XU100 | {xu_g:+.2f}% |",
          f"| En büyük düşüş | {dd:.1f}% |",
          f"| Kapanan dar stop sinyali | {len(K)} (ara kontrol 30, değerlendirme 60) |",
-         f"| En iyi 5 hariç toplam | {r.sort_values(ascending=False).iloc[5:].sum():+.0f}R |" if len(K) else "",
+         f"| En iyi 5 hariç toplam | {r.sort_values(ascending=False).iloc[5:].sum():+.0f}R |" if len(K) else None,
          f"| İşlem başı ortalama (maliyet %0,1) | {r.mean():+.2f}R |" if len(K) else "| İşlem başı ortalama | henüz yok |",
-         f"| Aynı işlemler maliyet %0,2 / %0,3 ile | {r_hesapla(K, 0.002).mean():+.2f}R / {r_hesapla(K, 0.003).mean():+.2f}R |" if len(K) else "",
-         f"| Kazanan oranı | %{(r > 0).mean() * 100:.0f} |" if len(K) else "",
+         f"| Aynı işlemler maliyet %0,2 / %0,3 ile | {r_hesapla(K, 0.002).mean():+.2f}R / {r_hesapla(K, 0.003).mean():+.2f}R |" if len(K) else None,
+         f"| Kazanan oranı | %{(r > 0).mean() * 100:.0f} |" if len(K) else None,
          "", "## Yarın izlenecek hisseler", "",
          "Bugünkü kapanışla kurulumu hazır olanlar. Yarın ilk saatlik çubuk kapanınca: tepesine alış-stop emri, "
          "stop o günün dibi. **Stop mesafesi %2,2'den genişse işlem yok.**", ""]
     s += [W.to_markdown(index=False) if len(W) else "Kurulum yok.", "", "## Açık pozisyonlar", ""]
     s += [A.to_markdown(index=False) if len(A) else "Açık pozisyon yok.", "", "## Son 15 işlem", ""]
     s += [I.tail(15).to_markdown(index=False) if len(I) else "Henüz işlem yok.", ""]
-    open(os.path.join(KLASOR, "durum.md"), "w").write("\n".join(x for x in s if x is not None))
+    s = [x for x in s if x is not None]
+    open(os.path.join(KLASOR, "durum.md"), "w").write("\n".join(s))
     print("\n".join(s[:14]))
 
 

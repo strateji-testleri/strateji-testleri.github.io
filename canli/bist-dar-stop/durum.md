@@ -8,10 +8,7 @@ Son güncelleme: **2026-12-18** kapanışı. Başlangıç: 2026-12-21, 100,000 T
 | Aynı sürede XU100 | +nan% |
 | En büyük düşüş | 0.0% |
 | Kapanan dar stop sinyali | 0 (ara kontrol 30, değerlendirme 60) |
-
 | İşlem başı ortalama | henüz yok |
-
-
 
 ## Yarın izlenecek hisseler
 
