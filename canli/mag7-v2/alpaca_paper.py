@@ -1,6 +1,6 @@
 """MAG-7 V2 hedefini Alpaca PAPER (sanal) hesabına emir olarak uygular.
 Sadece paper-api.alpaca.markets kullanılır; gerçek hesaba emir göndermez.
-Anahtarlar ortamın ağ sırları (network secrets) olarak proxy tarafından eklenir;
+Anahtar ortamın ağ sırrı (network secret, kullanıcı adı = Key ID, şifre = Secret Key) olarak proxy tarafından eklenir;
 kodda gerçek anahtar yoktur.
 
 Kullanım:
@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sanal import slice_for, SYMS, ASSETS  # botla birebir aynı kurallar
 
 BASE = "https://paper-api.alpaca.markets"   # SADECE paper
-HDR = {"APCA-API-KEY-ID": "proxy-replaces-this", "APCA-API-SECRET-KEY": "proxy-replaces-this"}
+HDR = {}  # kimlik bilgisini proxy ekler (ortamın ağ sırrı, kullanıcı adı/şifre biçiminde)
 HERE = os.path.dirname(os.path.abspath(__file__))
 MIN_ORDER_USD = 5.0     # bundan küçük farklar işlenmez
 CASH_BUFFER = 0.005     # hesabın %0,5'i nakitte bırakılır (kayma/komisyon tamponu)
@@ -68,6 +68,15 @@ def main():
     print("Hedef: " + ", ".join(f"{k} %{v*100:.1f}" for k, v in sorted(tgt.items(), key=lambda x: -x[1])))
     for o in orders: print(f"  {'SAT' if o['side']=='sell' else 'AL '} {o['symbol']:5s} {o['usd']:>12,.2f} $" + (" (tamamı)" if o.get('close_all') else ""))
     if not orders: print("  İşlem yok.")
+    open_orders = api("GET", "/v2/orders", params={"status": "open"})
+    done_file = os.path.join(HERE, "alpaca_son_gun.txt")
+    last_done = open(done_file).read().strip() if os.path.exists(done_file) else ""
+    if a.execute and open_orders:
+        print(f"  Bekleyen {len(open_orders)} emir var; yeni emir verilmedi."); return
+    if a.execute and last_done == day:
+        print(f"  {day} sinyali zaten işlendi; yeni emir verilmedi."); return
+    if a.execute:
+        open(done_file, "w").write(day + "\n")
     if a.execute and orders:
         log = os.path.join(HERE, "alpaca_emirler.csv"); new = not os.path.exists(log)
         with open(log, "a", newline="") as f:
@@ -78,7 +87,7 @@ def main():
                     r = send(o); oid, st = r.get("id", ""), r.get("status", "gönderildi")
                 except Exception as e:
                     oid, st = "", f"HATA: {e}"
-                w.writerow([datetime.datetime.utcnow().isoformat(timespec="seconds"), day, o["symbol"], o["side"], o["usd"], oid, st])
+                w.writerow([datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), day, o["symbol"], o["side"], o["usd"], oid, st])
                 print(f"  -> {o['symbol']} {o['side']}: {st}")
 
 if __name__ == "__main__":
