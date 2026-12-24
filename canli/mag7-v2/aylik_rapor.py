@@ -9,6 +9,11 @@ BASE = "https://paper-api.alpaca.markets"
 HERE = os.path.dirname(os.path.abspath(__file__))
 FEE = 1.5
 TEST_START = "2026-12-24"   # Alpaca denemesinin başladığı gün (ilk emirler)
+MEV = json.load(open(os.path.join(HERE, "mevduat.json")))
+
+def mevduat(gun):
+    """TL mevduat, stopaj sonrası, aylık (30 gün) bileşik."""
+    return (1 + MEV["aylik_brut"] * (1 - MEV["stopaj"])) ** (gun / 30) - 1
 
 def api(path, **params):
     r = requests.get(BASE + path, params=params, timeout=30); r.raise_for_status(); return r.json()
@@ -38,6 +43,13 @@ def main():
         s = px[sym]; return float(s[s.index.date <= b].iloc[-1] / s[s.index.date <= a].iloc[-1] - 1)
     pxa = yf.download(["QQQ", "SPY"], start=TEST_START, end=str(d1 + dt.timedelta(days=1)), auto_adjust=True, progress=False)["Close"]
     def ret_all(sym): s = pxa[sym]; return float(s.iloc[-1] / s.iloc[0] - 1)
+    kur = yf.download("TRY=X", start=str(dt.date.fromisoformat(TEST_START) - dt.timedelta(days=7)), end=str(d1 + dt.timedelta(days=1)), auto_adjust=True, progress=False)["Close"]
+    kur = kur.iloc[:, 0] if hasattr(kur, "columns") else kur
+    def k(d): return float(kur[kur.index.date <= d].iloc[-1])
+    k0, k1, ks = k(d0), k(d1), k(dt.date.fromisoformat(TEST_START))
+    tl_m = (1 + (v1 / v0 - 1)) * k1 / k0 - 1
+    tl_all = (v1 / float(allp.iloc[0])) * k1 / ks - 1
+    gun_m = (d1 - d0).days; gun_all = (d1 - dt.date.fromisoformat(TEST_START)).days
     pos = api("/v2/positions")
     mr = v1 / v0 - 1; fees = FEE * len(filled)
     L = [f"# MAG-7 V2 · Alpaca sanal hesap · {y}-{m:02d} raporu", "",
@@ -48,6 +60,13 @@ def main():
          f"| QQQ al-tut | {ret('QQQ', d0, d1):+.2%} | {v0 * ret('QQQ', d0, d1):+,.0f} $ |",
          f"| SPY al-tut | {ret('SPY', d0, d1):+.2%} | {v0 * ret('SPY', d0, d1):+,.0f} $ |", "",
          f"Ay içi en büyük düşüş: {dd_m:.1%}", "",
+         "## TL bazında ve mevduatla karşılaştırma", "",
+         f"Dolar/TL: {k0:.2f} → {k1:.2f} ({k1 / k0 - 1:+.2%})", "",
+         "| | Ay (TL) | Başlangıçtan beri (TL) |", "|---|---|---|",
+         f"| **Bot** | **{tl_m:+.2%}** | **{tl_all:+.2%}** |",
+         f"| TL mevduat (aylık brüt %{MEV['aylik_brut'] * 100:.1f}, stopaj %{MEV['stopaj'] * 100:.1f} sonrası) | {mevduat(gun_m):+.2%} | {mevduat(gun_all):+.2%} |",
+         f"| Fark (bot − mevduat) | {tl_m - mevduat(gun_m):+.2%} puan | {tl_all - mevduat(gun_all):+.2%} puan |", "",
+         "Botun TL getirisine yurt dışı hisse vergisi uygulanmamıştır (yıllık beyanla ödenir); mevduat stopaj sonrasıdır.", "",
          "## Başlangıçtan bu yana", "",
          f"Başlangıç ({TEST_START}): {vstart:,.0f} $ → {v1:,.0f} $ (**{v1 / vstart - 1:+.2%}**) · QQQ {ret_all('QQQ'):+.2%} · SPY {ret_all('SPY'):+.2%}", "",
          f"Zirveden en büyük düşüş: {dd_all:.1%} (durdurma sınırı −%35)" + ("  ⚠️ **SINIR AŞILDI**" if dd_all <= -0.35 else ""), "",

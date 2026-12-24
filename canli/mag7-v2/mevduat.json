@@ -1,0 +1,5 @@
+{
+  "aylik_brut": 0.03,
+  "stopaj": 0.175,
+  "not": "Karşılaştırma için 32 günlük TL mevduat varsayımı: aylık brüt %3, stopaj %17,5. Bankanızdaki oran değişince bu dosyayı güncelleyin (ya da bana söyleyin)."
+}
