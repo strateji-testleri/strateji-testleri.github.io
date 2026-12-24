@@ -2,6 +2,7 @@
 - Sadece paper-api.alpaca.markets kullanılır; hesap numarası PA ile başlamıyorsa durur.
 - Kasa, hesabın geri kalanından ayrı izlenir (alpaca_kasa.json): botun hisse adetleri ve nakdi.
   Hesaptaki diğer pozisyonlara dokunulmaz.
+- Her emir için kasadan sanal 1,5 $ ücret düşülür (gerçek aracı kurum ücreti); kasanın %1'inden küçük ayarlar yapılmaz.
 - Kimlik bilgisini proxy ekler (ortamın ağ sırrı: kullanıcı adı = Key ID, şifre = Secret Key).
 
 Kullanım:
@@ -20,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KASA = os.path.join(HERE, "alpaca_kasa.json")
 LOG = os.path.join(HERE, "alpaca_emirler.csv")
 GUNLUK = os.path.join(HERE, "alpaca_gunluk.csv")
-MIN_ORDER_USD = 5.0
+FEE_USD = 1.5          # kullanıcının gerçek aracı kurumunda işlem başı ücret; kasadan sanal olarak düşülür
+MIN_ORDER_PCT = 0.01   # kasanın %1'inden küçük ayarlar yapılmaz (tam çıkış hariç)
 
 def api(method, path, **kw):
     r = requests.request(method, BASE + path, timeout=20, **kw)
@@ -64,7 +66,7 @@ def main():
     tgt, px, day = prices_and_target()
     val = k["nakit"] + sum(q * float(px[s]) for s, q in k["adet"].items())
     print(f"Sinyal günü {day} · kasa değeri {val:,.2f} $ (başlangıç {k['baslangic_usd']:,.0f} $, {val/k['baslangic_usd']-1:+.2%})")
-    print("Kasa: " + ", ".join(f"{s} {q:.4f} adet" for s, q in k["adet"].items() if abs(q) > 1e-6) + f", nakit {k['nakit']:,.2f} $")
+    print("Kasa: " + ", ".join(f"{s} {q:.4f} adet" for s, q in k["adet"].items() if abs(q) > 1e-6) + f", nakit {k['nakit']:,.2f} $, ödenen ücret {k.get('ucret_toplam', 0):.2f} $")
     print("Hedef: " + ", ".join(f"{s} %{w*100:.1f}" for s, w in sorted(tgt.items(), key=lambda x: -x[1])))
     if not ok:
         json.dump(k, open(KASA, "w"), indent=2)
@@ -74,7 +76,7 @@ def main():
         have = k["adet"].get(s, 0.0) * float(px[s]); want = tgt.get(s, 0.0) * val; d = want - have
         if s not in tgt and k["adet"].get(s, 0) > 1e-6:
             orders.append({"symbol": s, "side": "sell", "qty": round(k["adet"][s], 9), "usd": round(have, 2)})
-        elif abs(d) >= MIN_ORDER_USD:
+        elif abs(d) >= max(5.0, MIN_ORDER_PCT * val):
             orders.append({"symbol": s, "side": "buy" if d > 0 else "sell", "usd": round(abs(d), 2)})
     orders.sort(key=lambda o: o["side"] != "sell")
     for o in orders: print(f"  {'SAT' if o['side']=='sell' else 'AL '} {o['symbol']:5s} {o['usd']:>10,.2f} $")
@@ -93,6 +95,7 @@ def main():
                 try:
                     r = api("POST", "/v2/orders", json=body); oid, st = r["id"], r["status"]
                     k["bekleyen"].append({"id": oid, "symbol": o["symbol"], "side": o["side"]})
+                    k["nakit"] -= FEE_USD; k["ucret_toplam"] = k.get("ucret_toplam", 0.0) + FEE_USD
                 except Exception as e:
                     oid, st = "", f"HATA: {e}"
                 w.writerow([datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), day, o["symbol"], o["side"], o["usd"], oid, st])
