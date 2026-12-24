@@ -12,4 +12,4 @@ Zirveden düşüş: -0.05% · en kötü: -0.05%
 
 Rejim: BOĞA · bugünkü lider: AMZN
 
-Güncel ağırlıklar: AMZN %33.4, BIL %66.7
+Güncel ağırlıklar: AMZN %33.4, META %66.7

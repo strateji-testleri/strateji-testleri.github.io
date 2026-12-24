@@ -12,7 +12,9 @@ Kaynak: `stratejitestleri/bist7-bot` deposundaki `mag7_v2_telegram_bot.py`. Kura
 4. **Skor:** (0,4×m20 + 0,4×m60 + 0,2×m120) ÷ (20 günlük yıllık volatilite + 0,05). Uygunlar içinde en yüksek skorlu tek hisse seçilir.
 5. **Ağırlık:** min(1; 0,55 ÷ volatilite). Kapanış 20 EMA'nın altındaysa yarıya iner.
 6. **Kalan pay:** Altın trendde ise (GLD > 50 SMA ve 20 günlük getiri > 0) GLD'ye, en fazla %50. Gerisi BIL (kısa vadeli hazine).
-7. **3 dilim:** Portföy, son 3 işlem gününün dilimlerinin ortalamasına her gün dengelenir. Başlangıçta eksik dilimler BIL.
+7. **3 dilim:** Portföy, son 3 işlem gününün dilimlerinin ortalamasına her gün dengelenir. Dilimler kayıttan değil, her gün fiyat verisinden yeniden hesaplanır (botun düzeltilmiş sürümüyle aynı).
+
+> Not (24 Aralık 2026, ilk gün): Defter önce eksik dilimleri BIL sayarak açılmıştı (%33 AMZN). Botun dilim düzeltmesiyle uyumlu olsun diye ilk gün aynı gün içinde yeniden kaydedildi (%67 META, %33 AMZN). Sonuç görülmeden yapıldı; bundan sonra kurallar değişmez.
 8. **İşlem:** Sinyal günü kapanış fiyatından, yön başı %0,05 maliyet. Başlangıç 100.000 $.
 
 ## Geçmiş test (2014–2026, maliyet dahil, 1 gün gecikmeli uygulama)

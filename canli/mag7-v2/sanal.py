@@ -1,6 +1,6 @@
 """MAG-7 V2 sanal (kâğıt üzerinde) ileri test defteri.
 Kurallar stratejitestleri/bist7-bot deposundaki mag7_v2_telegram_bot.py ile birebir aynı,
-3 dilim: hedef = son 3 işlem gününün sinyal dilimlerinin ortalaması (eksik dilim BIL).
+3 dilim: hedef = son 3 işlem gününün sinyal dilimlerinin ortalaması (her gün veriden yeniden hesaplanır).
 İşlem: sinyal günü kapanış fiyatından, yön başı %0,05 maliyet. Başlangıç 100.000 $.
 Her işlem gününden sonra bir kez çalıştırılır:  python3 canli/mag7-v2/sanal.py
 """
@@ -63,8 +63,9 @@ def main():
     if st is None:
         st = {"start": day, "last_date": None, "cash": START_CASH, "shares": {a: 0.0 for a in ASSETS},
               "tranches": [], "bench0": {"QQQ": float(px.QQQ), "SPY": float(px.SPY)}, "peak": START_CASH}
-    st["tranches"] = (st["tranches"] + [sl])[-3:]
-    tr = st["tranches"] + [{"BIL": 1.0}] * (3 - len(st["tranches"]))
+    # Düzeltilmiş botla aynı: dilimler kayıttan değil, son 3 günün verisinden yeniden hesaplanır.
+    tr = [slice_for(C, len(C) - 3)[0], slice_for(C, len(C) - 2)[0], sl]
+    st["tranches"] = tr
     tgt = {a: sum(t.get(a, 0.0) for t in tr) / 3 for a in ASSETS}
     val = st["cash"] + sum(st["shares"][a] * px[a] for a in ASSETS)
     trades = []
