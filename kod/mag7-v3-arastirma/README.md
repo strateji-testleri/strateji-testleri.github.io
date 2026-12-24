@@ -17,3 +17,9 @@ Test 9 kuralı BTC'ye uygulandı; paylar (%10/20/30) önceden sabitlendi, aylık
 - 2022-26: getiri artmıyor (+%20,2'ye karşı +%20,7). Kazancın kaynağı 2015-2021 BTC yükselişi.
 - V2'nin en kötü döneminde (Kasım 2021 - Kasım 2022) BTC trend de -%46: **düşüşü azaltma beklentisi doğrulanmadı.**
 - BTC trendinin fazla getirisi sıfır varsayılırsa karma +%24,8'e iner. Canlı denemeye eklenmedi.
+
+## Ayar sağlamlığı (`saglamlik.py`) ve topluluk (`topluluk.py`)
+
+- Tüm ayarlar rastgele ±%30 oynatıldı (200 deneme, 2014-26, yıllık güncel liste): medyan yıllık +%21,2, %5-%95 aralığı +%16,9 / +%25,0. V2 (+%25,5) kendi komşularının %97'sinden iyi: ayarlar şanslı bir noktada, **gerçekçi beklenti ~+%21**. Ayarların %88'i QQQ'nun getirisini (+%18,0), %55'i Sharpe'ını geçiyor.
+- Aynı filtrelerle hisse rastgele seçilirse medyan +%10,0; V2 bunların %99,5'inden iyi: momentum seçimi işe yarıyor.
+- 40 komşu ayarın ortalaması (4 bağımsız grup): +%21,1 ile +%22,3 arası, düşüş -%32 ile -%34, yılda ~600 emir. V2'den iyi değil, benimsenmedi.
