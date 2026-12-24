@@ -105,7 +105,7 @@ footer p{margin:0 0 6px}
     <div>
       <p class="who"><a href="https://x.com/tolgaa_demirtas">Tolga · @tolgaa_demirtas</a></p>
       <h1>Strateji testleri: viral iddialar, gerçek verilerle</h1>
-      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi; günün başladığı saati değiştirmek de kurtarmadı. Viral 4 EMA dizilimi kripto günlük grafikte testi geçen ilk strateji oldu, ama tek bir 21/55 EMA kesişimi de aynı işi yapıyor; hisselerde al-tutun gerisinde kaldı. "%97 kazanma oranı" iddiası ise bir hesap oyunu çıktı: stop hedefin 7 katı olunca rastgele girişler de %85 kazanıyor.</p>
+      <p class="lede">Borsa ve kripto stratejilerini yapay zekâ ile test ediyorum. Sahte vaat yok: her test aynı standartla yapılıyor, sonuç ne çıkarsa paylaşılıyor. Şu ana kadar <b id="cnt"></b> test: ABD'de strateji endeksin gerisinde kaldı. BIST'te sadece dar stoplu sinyalleri seçmek avantajı gerçek portföy getirisine taşıdı, ama yalnızca işlem maliyeti düşükse. Kriptoda aynı strateji hiçbir ayarla kâr etmedi; günün başladığı saati değiştirmek de kurtarmadı. Viral 4 EMA dizilimi kripto günlük grafikte testi geçen ilk strateji oldu, ama tek bir 21/55 EMA kesişimi de aynı işi yapıyor; hisselerde al-tutun gerisinde kaldı. "%97 kazanma oranı" iddiası ise bir hesap oyunu çıktı: stop hedefin 7 katı olunca rastgele girişler de %85 kazanıyor. Kendi Telegram botlarımdan MAG-7 V2 şartlı geçti ve sanal defterde izlenmeye başladı.</p>
     </div>
     <ol class="std" aria-label="Test standartları">
       <li><b>1</b><span><strong>Geriye bakmadan seçim.</strong> Hisseler her ay, sadece o güne kadarki veriyle seçilir.</span></li>
@@ -128,7 +128,7 @@ footer p{margin:0 0 6px}
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi. **7–10. testler: stratejide stop yok, R = girişteki 2×ATR(14); günlük veri 2015'ten, 4 saatlik veri son 2 yıl; portföy hisse/coin başına eşit ağırlık, kıyas aynı listede al-tut. Çubuk +0,8R'de kesiliyor. ***11–12. testler: R = işlem başı ortalama puan ÷ ortalama risk (giriş–stop); satırdaki R iyimser varsayımla (aynı dakikada önce hedef), kötümser varsayımla 1 dk −0,10R, Renko −0,24R; Renko tuğlaları 1 dk veriden üretildi; veri Yahoo Finance NQ vadeli.</p>
+    <p class="note">R = işlem başına riske edilen tutar. +0,5R, her 100 TL risk için ortalama 50 TL kazanç demek. Saatlik veri, Yahoo Finance. Portföy: işlem başı sermayenin %0,5'i risk; BIST dolar bazında; 4. test 200 simülasyonun medyanı. Şartlı: sadece yön başı %0,1 civarı maliyette geçerli. *6. test: 24 başlangıç saati × 2 ayar = 48 test; en iyi 5 işlem hariç 48'inde de eksi. **7–10. testler: stratejide stop yok, R = girişteki 2×ATR(14); günlük veri 2015'ten, 4 saatlik veri son 2 yıl; portföy hisse/coin başına eşit ağırlık, kıyas aynı listede al-tut. Çubuk +0,8R'de kesiliyor. ***11–12. testler: R = işlem başı ortalama puan ÷ ortalama risk (giriş–stop); satırdaki R iyimser varsayımla (aynı dakikada önce hedef), kötümser varsayımla 1 dk −0,10R, Renko −0,24R; Renko tuğlaları 1 dk veriden üretildi; veri Yahoo Finance NQ vadeli. ****13–15. testler: portföy botları, işlem başı R yerine yıllık getiri; "2014 listesiyle" = aynı kurallar, 2014 başında bilinen en büyük 7/10 ABD hissesi (geriye bakmadan seçim).</p>
   </div>
 </section>
 
@@ -288,6 +288,32 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
+<section class="band" id="botlar" aria-labelledby="bot-h">
+  <div class="wrap detail">
+    <div>
+      <h2 id="bot-h">Telegram botları: MAG-7, MAG-10 ve BIST-7</h2>
+      <p class="tsub">Kendi sinyal botlarım · kod birebir test edildi · Aralık 2026</p>
+      <ol class="rules">
+        <li><b>MAG-7 V2:</b> 7 dev ABD hissesi arasından her gün momentum/volatilite skoru en yüksek tek hisse. Rejim SPY / 200 günlük ortalama. Hisse payı volatiliteye göre, kalanı altın (GLD) ya da kısa vadeli hazine (BIL). Portföy son 3 günün sinyallerinin ortalaması.</li>
+        <li><b>MAG-10:</b> 10 hisseden ayda bir skoru en yüksek 2 hisse, %50/%50. Rejim filtresi yok.</li>
+        <li><b>BIST-7 V2:</b> MAG-7'nin BIST sürümü: THYAO, ASELS, TUPRS, KCHOL, AKBNK, BIMAS, FROTO. Rejim XU100 / 200 günlük ortalama, kalan pay TL altın ya da para piyasası fonu.</li>
+        <li>Test: 2014–2026, sinyal bir gün gecikmeli uygulanır. Maliyet ABD'de yön başı %0,05, BIST'te %0,1.</li>
+      </ol>
+      <div class="facts">
+        <div><b>+%66,6 → +%22,8</b><span>MAG-7 V2: bugünkü liste → 2014'ün en büyük 7 hissesi (yıllık)</span></div>
+        <div><b>+%18,0</b><span>QQQ al-tut (yıllık), düşüş −%35</span></div>
+        <div><b>−%28</b><span>MAG-7 V2 en büyük düşüş (3 dilimsiz −%37)</span></div>
+        <div><b class="neg-t">+%35 &lt; +%42</b><span>BIST-7 TL / aynı 7 hisseyi al-tut</span></div>
+      </div>
+      <p>Bugünkü Mag-7 listesiyle sonuç inanılmaz görünüyor, ama bu listeyi bugünden bakarak seçiyoruz: 2014'te NVDA'nın en büyükler arasına gireceği bilinmiyordu ve kârın en büyük kısmı NVDA ile TSLA'dan geliyor. Aynı kuralları o gün bilinen en büyük 7 hisseye (AAPL, XOM, GOOGL, MSFT, BRK-B, GE, JNJ) uygulayınca yıllık +%22,8 çıkıyor. Bu yine QQQ'nun (+%18,0) ve aynı hisseleri alıp tutmanın (+%17,9) üstünde, üstelik düşüş daha sığ. 2019 başının listesiyle de sonuç benzer: +%31'e karşı QQQ +%21.</p>
+      <p>MAG-10 aynı testte QQQ'yu ancak kıl payı geçiyor (+%19,8'e karşı +%18,0) ve bugünkü listeyle en büyük düşüşü −%48. BIST-7 ise ne aynı 7 hisseyi alıp tutmayı ne de TL altını geçebildi; dolar bazında yıllık +%5,6. Testte MAG-7 botunun 3 dilimli ortalamayı kaydedemediği de çıktı; düzeltildi. MAG-7 V2, 24 Aralık 2026'dan itibaren <a href="https://github.com/strateji-testleri/strateji-testleri.github.io/tree/claude/zealous-archimedes-3e14sq/canli/mag7-v2">sanal defterde</a> ileriye doğru izleniyor.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/18_botlar.png" alt="Yıllık getiri ve en büyük düşüş: MAG-7 V2 bugünkü liste +%66,6 (−%28), 2014 listesi +%22,8 (−%27); MAG-10 +%53,3 (−%48), 2014 listesi +%19,8 (−%29); QQQ +%18,0 (−%35); BIST-7 TL +%35,3 (−%45); aynı 7 BIST hissesi al-tut +%42,4 (−%32); TL altın +%39,6 (−%34)" loading="lazy"><figcaption>Geriye bakmadan seçince getiri üçte birine iniyor</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="band lesson" id="dersler" aria-labelledby="ders-h">
   <div class="wrap">
     <h2 id="ders-h">Testlerden çıkan üç ders</h2>
@@ -334,7 +360,10 @@ footer p{margin:0 0 6px}
     {no: 9, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · günlük**', mkt: 'Kripto', period: '2018–2026', n: 957, r: 4.03, top5: 1564, port: '+%2.062', idx: 'al-tut +%428 · BTC +%717', v: 'pass', vt: 'GEÇTİ'},
     {no: 10, name: '8/13/21/55 EMA dizilimi', sub: '46 coin · 4 saatlik**', mkt: 'Kripto', period: '2025–2026', n: 1700, r: -0.17, top5: -615, port: '−%46', idx: 'al-tut −%73', v: 'fail', vt: 'KALDI'},
     {no: 11, name: '"%97 kazanma": dönüş + MACD uyumsuzluğu', sub: 'MNQ 1 dk mum · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Kas–Ara 2026', n: 123, r: -0.03, top5: -4, port: 'Kazanma %75–85', idx: 'başabaş %89 · rastgele %85', v: 'fail', vt: 'KALDI'},
-    {no: 12, name: 'Aynı strateji, videodaki Renko 64/16', sub: 'MNQ Renko · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Kas–Ara 2026', n: 221, r: -0.03, top5: -8, port: 'Kazanma %61–85', idx: 'başabaş %88 · filtresiz %70–85', v: 'fail', vt: 'KALDI'}
+    {no: 12, name: 'Aynı strateji, videodaki Renko 64/16', sub: 'MNQ Renko · NY sabah · 5p hedef***', mkt: 'ABD vadeli', period: 'Kas–Ara 2026', n: 221, r: -0.03, top5: -8, port: 'Kazanma %61–85', idx: 'başabaş %88 · filtresiz %70–85', v: 'fail', vt: 'KALDI'},
+    {no: 13, name: 'MAG-7 V2 Telegram botu', sub: '7 dev ABD hissesi · günlük · 3 dilim****', mkt: 'ABD', period: '2014–2026', n: null, r: null, top5: null, port: 'Yıllık +%66,6 · 2014 listesiyle +%22,8', idx: 'QQQ +%18,0', v: 'part', vt: 'ŞARTLI GEÇTİ'},
+    {no: 14, name: 'MAG-10 Max Getiri botu', sub: '10 hisse · aylık · ilk 2 hisse****', mkt: 'ABD', period: '2014–2026', n: null, r: null, top5: null, port: 'Yıllık +%53,3 · 2014 listesiyle +%19,8', idx: 'QQQ +%18,0', v: 'part', vt: 'KISMEN'},
+    {no: 15, name: 'BIST-7 V2 Telegram botu', sub: '7 BIST hissesi · günlük · 3 dilim****', mkt: 'BIST', period: '2014–2026', n: null, r: null, top5: null, port: 'Yıllık +%35,3 TL · +%5,6 $', idx: 'aynı 7 hisse +%42,4 TL', v: 'fail', vt: 'KALDI'}
   ];
   const fmt = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -346,9 +375,9 @@ footer p{margin:0 0 6px}
       <td class="no" data-l="#">${t.no}</td>
       <td class="tn"><span class="tname">${esc(t.name)}</span><span class="tsub">${esc(t.sub)}</span></td>
       <td data-l="Piyasa · dönem">${esc(t.mkt)} · ${esc(t.period)}</td>
-      <td class="n" data-l="İşlem">${t.n.toLocaleString('tr-TR')}</td>
-      <td data-l="Ort. kazanç"><div class="bar"><div class="track" style="--z:${zero}%"><div class="fill${t.r < 0 ? ' neg' : ''}" style="left:${a}%;width:${w}%"></div></div><span>${fmt(t.r, 2)}R</span></div></td>
-      <td class="n${t.top5 < 0 ? ' neg-t' : ''}" data-l="En iyi 5 hariç">${fmt(t.top5, 0)}R</td>
+      <td class="n" data-l="İşlem">${t.n == null ? '—' : t.n.toLocaleString('tr-TR')}</td>
+      <td data-l="Ort. kazanç">${t.r == null ? '<span class="tsub">portföy botu</span>' : `<div class="bar"><div class="track" style="--z:${zero}%"><div class="fill${t.r < 0 ? ' neg' : ''}" style="left:${a}%;width:${w}%"></div></div><span>${fmt(t.r, 2)}R</span></div>`}</td>
+      <td class="n${t.top5 < 0 ? ' neg-t' : ''}" data-l="En iyi 5 hariç">${t.top5 == null ? '—' : fmt(t.top5, 0) + 'R'}</td>
       <td class="vs" data-l="Portföy · endeks">${esc(t.port)} <small>· ${esc(t.idx)}</small></td>
       <td data-l="Karar"><span class="stamp ${t.v}">${t.vt}</span></td>
     </tr>`;
