@@ -1,7 +1,7 @@
 # BIST ikinci kırılım: kâğıt üzerinde takip
 
 Başlangıç 25 Aralık 2026 kapanışı, 10.000 TL sanal, 20 eşit parça. Kurallar `kod/bist-alsat/README.md` ile aynı, 25 Aralık'ta donduruldu. İşlemler kapanış fiyatından, yön başı %0,2 maliyet, tam adet.
-İki defter: **tum** bütün sinyalleri alır, **filtreli** yalnız piyasa kuralı açıkken alır.
+Üç defter: **tum** bütün ikinci kırılım sinyalleri (çıkış EMA20), **filtreli** aynısı yalnız piyasa kuralı açıkken, **birlesik** ikinci kırılım + sessiz güç (çıkış EMA50, filtresiz). Üçüncüsü ilk kayıttan önce, 25 Aralık'ta eklendi.
 
 Gerçek paraya geçiş ölçütü (sonuç görülmeden yazıldı): piyasa kuralı açık VE defterlerde en az 20 kapanmış işlem VE filtreli defter likit endeksin gerisinde değil. İlk tutar, kaybı göze alınan paranın yarısı.
 
