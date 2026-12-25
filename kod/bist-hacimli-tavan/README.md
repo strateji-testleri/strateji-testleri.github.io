@@ -78,3 +78,5 @@ Ertesi açılışta satış, net: tavandakiler +%1,8 (emir dolarsa), tavan altı
 KPEKS ve TKNKA (26 Ağustos) 4-5 günlük halka arzdı: EMA20 en az 20 bar istemeli. Sınav sürdüğü için kural henüz değiştirilmedi.
 
 **Brüt takas ipucu (kullanıcı):** gruptaki eksik koşul büyük olasılıkla bu. Fazla verilen BIGEN (4 Aralık) ve IHEVA (11 Aralık) o gün brüt takastaydı, OZRDN Alt Pazar'da (kaynaklar çelişkili). FLAP, IHLAS, GOODY, POLTK için kayıt bulunamadı; BJKAS'ın bilinen tedbiri 21 Ağustos'ta başlıyor ve brüt takas içermiyor, yani onu açıklamıyor. `kod/brut_takas.csv` eksiktir; adaylar tek tek aranmalı.
+
+`kod/brut_cek.py` güncel listeyi gcmyatirim.com.tr'den okur (25 Aralık: 16 hisse). OZRDN'nin 3-31 Aralık arasında brüt takasta olduğu doğrulandı; böylece Aralık'taki 3 fazla (BIGEN 4 Aralık, IHEVA, OZRDN) açıklanıyor. O listelerdeki gerçek hisselerin hiçbiri bilinen brüt takas aralığında değildi. Site Alt Pazar'ı ayrıca göstermiyor (IHEVA elle tutuluyor).
