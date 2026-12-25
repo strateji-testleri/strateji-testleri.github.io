@@ -1,5 +1,7 @@
 # Seykota tarzı sanal defter (100.000 TL)
 
+**DURDURULDU (25 Aralık 2026):** kullanıcı isteğiyle, başlamadan kapatıldı. Hiç işlem kaydı yok; sabah görevi kapalı.
+
 `defter.py` salı-cumartesi sabahı çalışır; ilk alış **28 Aralık 2026 açılışı**. Gerçek para yok. Kurallar deneme bitene kadar değişmez.
 
 - **BIST yarısı:** en likit 200 hisse; kapanış 140 günlük zirveyi aşarsa ertesi açılışta al, 20 günlük dibin altına inerse sat. Risk %0,5, hisse başına en çok %10, tam lot. Açılış tavana/tabana %9,5'ten yakınsa işlem yapılamaz. Yön başı %0,2.
