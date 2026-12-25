@@ -92,3 +92,5 @@ KPEKS ve TKNKA (26 Ağustos) 4-5 günlük halka arzdı: EMA20 en az 20 bar istem
 - `kod/veri.py`: Yahoo sınır koyunca eksik gelen hisseler yeniden denenir, eksik kalırsa uyarı yazılır.
 
 **Vur-kaç testi (`vurkac.py`, komisyon 0):** ertesi sabah açılıştan al, +%1 görünce sat, görmezse gün sonunda çık. Grup hisseleri (63 işlem): %73 hedefi gördü, işlem ort. -%0,92. Tarama 2023-26 (4.194 işlem): %82 hedefi gördü, kayıplı işlem ort. -%5,1, işlem ort. -%0,06. +%2 hedef: grup -%1,06, 2023-26 +%0,16 (toplam %0,2 kaymayla -%0,04). Stop'lu sonuçlar günlük mumla kötümser hesaplandı (önce stop varsayımı). Benimsenmedi.
+
+**Vur-kaç, gün içi veriyle (`vurkac_ic.py`; +%2 kâr al, -%1 stop, komisyon 0, bilinen brüt takaslar hariç):** 5 dakikalık, 2 Kasım-25 Aralık 2026, 107 işlem: hedef %37, işlem ort. +%0,02 (sınırlar -0,29/+0,33). Saatlik, Ocak 2025-Aralık 2026, 1.952 işlem: hedef %39, ort. +%0,19 (sınırlar -0,31/+0,68). Orta değer, aynı mumda ikisi de görülenlerin yarı yarıya bölünmesidir; t değerleri bu varsayıma bağlı. Toplam %0,2 kaymayla -0,18 / -0,01. Stop tam fiyattan gerçekleşmiş sayıldı.
