@@ -1,32 +1,32 @@
 # Momentum sanal defteri
 
-Son güncelleme: **2026-12-24** kapanışı. Başlangıç: 2026-12-09, her defter 100,000 TL.
+Son güncelleme: **2026-12-25** kapanışı. Başlangıç: 2026-12-09, her defter 100,000 TL.
 
 | Defter | Değer (TL) | Bugünkü K/Z (TL) | Toplam K/Z (TL) | Tutulan |
 |---|---|---|---|---|
-| ABD 12-1 momentum, en iyi 10 | 102,655 | +909 | +2,655 (+2.7%) | TXN,COP,TGT,XOM,INTC,CVX,EOG,OXY,SLB,MRK |
-| Dünya ETF momentumu, en iyi 2 + nakit filtresi | 99,457 | +42 | -543 (-0.5%) | DBC |
-| **Toplam** | 202,112 | +951 | +2,112 (+1.1%) | |
+| ABD 12-1 momentum, en iyi 10 | 102,275 | -12 | +2,275 (+2.3%) | TXN,COP,TGT,XOM,INTC,CVX,EOG,OXY,SLB,MRK |
+| Dünya ETF momentumu, en iyi 2 + nakit filtresi | 99,380 | +38 | -620 (-0.6%) | DBC |
+| **Toplam** | 201,655 | +26 | +1,655 (+0.8%) | |
 
 ## Açık pozisyonlar
 
 | defter                                         | sembol   |   maliyet_tl |   deger_tl |   kar_zarar_tl |   kar_zarar_yuzde |
 |:-----------------------------------------------|:---------|-------------:|-----------:|---------------:|------------------:|
-| ABD 12-1 momentum, en iyi 10                   | TXN      |        10000 |      11108 |           1108 |              11.1 |
-| ABD 12-1 momentum, en iyi 10                   | COP      |        10000 |      10196 |            196 |               2   |
-| ABD 12-1 momentum, en iyi 10                   | TGT      |        10000 |       9732 |           -268 |              -2.7 |
-| ABD 12-1 momentum, en iyi 10                   | XOM      |        10000 |      10025 |             25 |               0.3 |
-| ABD 12-1 momentum, en iyi 10                   | INTC     |        10000 |      10999 |            999 |              10   |
-| ABD 12-1 momentum, en iyi 10                   | CVX      |        10000 |      10085 |             85 |               0.8 |
-| ABD 12-1 momentum, en iyi 10                   | EOG      |        10000 |      10121 |            121 |               1.2 |
-| ABD 12-1 momentum, en iyi 10                   | OXY      |        10000 |      10073 |             73 |               0.7 |
-| ABD 12-1 momentum, en iyi 10                   | SLB      |        10000 |      10224 |            224 |               2.2 |
-| ABD 12-1 momentum, en iyi 10                   | MRK      |        10000 |      10092 |             92 |               0.9 |
-| Dünya ETF momentumu, en iyi 2 + nakit filtresi | DBC      |        50063 |      48913 |          -1150 |              -2.3 |
+| ABD 12-1 momentum, en iyi 10                   | TXN      |        10000 |      10994 |            994 |               9.9 |
+| ABD 12-1 momentum, en iyi 10                   | COP      |        10000 |      10177 |            177 |               1.8 |
+| ABD 12-1 momentum, en iyi 10                   | TGT      |        10000 |       9668 |           -332 |              -3.3 |
+| ABD 12-1 momentum, en iyi 10                   | XOM      |        10000 |      10046 |             46 |               0.5 |
+| ABD 12-1 momentum, en iyi 10                   | INTC     |        10000 |      10817 |            817 |               8.2 |
+| ABD 12-1 momentum, en iyi 10                   | CVX      |        10000 |      10082 |             82 |               0.8 |
+| ABD 12-1 momentum, en iyi 10                   | EOG      |        10000 |      10085 |             85 |               0.8 |
+| ABD 12-1 momentum, en iyi 10                   | OXY      |        10000 |      10091 |             91 |               0.9 |
+| ABD 12-1 momentum, en iyi 10                   | SLB      |        10000 |      10197 |            197 |               2   |
+| ABD 12-1 momentum, en iyi 10                   | MRK      |        10000 |      10118 |            118 |               1.2 |
+| Dünya ETF momentumu, en iyi 2 + nakit filtresi | DBC      |        50063 |      48792 |          -1271 |              -2.5 |
 
 Nakitteki kısım TL para piyasası getirisi alır; K/Z tablosu yalnız varlıkları gösterir.
 
-Aynı dönemde: S&P 500 (SPY, TL) +3.6%, XU030 +2.0%, TL para piyasası +1.3%
+Aynı dönemde: S&P 500 (SPY, TL) +3.6%, XU030 +2.9%, TL para piyasası +1.4%
 
 ## Şu anki hedef portföy (2026-11 sonu sinyali)
 
