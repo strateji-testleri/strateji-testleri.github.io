@@ -19,3 +19,9 @@
 - Profil (`kural.py`): likit, oynak, RSI>50, EMA20/50 üstü, son 10 günde tavan görmüş (%53'e karşı %21). "Yüksek risk" 7 hissenin 5'i bir gün önce tavan.
 - Saatlik: MACD kesişimi ve 20 saatlik kırılım iki kat sık, ama sinyallerin ancak dörtte birinde.
 - Profilin kendisi (`profil.py`) 2018-2026'da piyasayı geçmiyor (5 ve 20 günde hep geride). Kural olarak benimsenmedi.
+
+## Kural denemesi (`taklit.py`, `sade.py`, `kontrol.py`)
+
+- **Taklit modeli** (116 sinyal, lojistik): görmediği günlerde AUC 0,71; sinyalin %43'ü ilk 30'da (şans %10). Ama önerdikleri 2018-25'te rastgele likit hisseden kötü (2023-25: -%5'e karşı +%27). Kullanılmaz.
+- **7 sade kural x 4 ayar:** 2018-22'ye göre seçilen "patlama + dinlenme" (tavan ya da 3 kat hacimli yükseliş, 2-10 gün sonra sakin hacim, EMA20/50 üstü, 20 gün tut, piyasa kuralı): 2018-22 +%69, 2023-26 +%17 (düşüş -%43). Patlamasız placebo +%14, rastgele yükselen hisse +%10.
+- Elimizdeki ikinci kırılım aynı koşulda 2023-26 +%32, düşüş -%18. **Yeni kural benimsenmedi.**
