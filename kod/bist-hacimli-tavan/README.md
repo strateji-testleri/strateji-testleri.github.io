@@ -51,3 +51,6 @@ Yeni listeler POLHO, ZERGY, KRTEK, SMART ve ESCAR ile önceki bazı koşulları 
 Son iki sınır yaklaşıktır. Kural bu 17 güne göre seçildi; gerçek başarı yeni günlerde biraz daha düşük olabilir.
 Kör tahmin kaydı: 2 Aralık kapanışı 4 tahminden 1'i, 3 Aralık 1/1 (4 hisselik listede), 1 Aralık 5 tahminden 4'ü doğru (o sıradaki kuralla).
 **Sıradaki kör tahminler:** 30 Kasım kapanışı BIENY, MOPAS; 27 Kasım kapanışı KTLEV; 26 Kasım kapanışı boş.
+
+**Kör tahmin sonucu:** 30 Kasım kapanışı BIENY, BINHO, MOPAS birebir tuttu (3/3, eksik ve fazla yok). Kural değiştirilmedi. BINHO (2,31 kat hacim) 2,3 kat eşiğini destekliyor.
+Güncel kümülatif: 18 günde 50 hissenin 47'si, 11 fazla, 9 gün birebir.
