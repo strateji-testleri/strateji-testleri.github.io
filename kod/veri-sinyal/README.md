@@ -8,3 +8,14 @@
 - Satılmazsa 24 Aralık'a kadar -%44.
 - Parmak izi: likit, EMA20/50 üstünde, oynak; ama değerler çok dağınık. Aynı profildeki hisseler piyasayı anlamlı geçmiyor. Kural fiyat-hacimden çözülemedi.
 - Belirsizlik: tahmini günler; listenin sonradan düzenlenmediği doğrulanamaz.
+
+## Kesin tarihli sinyaller ve Nisan tablosu (25 Aralık 2026)
+
+- `kesin_tarihli.csv`: kullanıcının tek tek yazdıkları (`tek.py`). `nisan.csv`: 1-21 Nisan 2026 tablosu, 49 satır; alışların 49'u da o günün aralığında.
+- Aynı alışlar iki tabloda da var: "Veri Sinyal" tablosu sonradan görülen zirveyi, Nisan tablosu fiilî kapatmayı yazıyor.
+- Nisan tablosu: ort. +%4,0 (maliyetsiz), medyan +%2,0, en iyi 3 hariç +%2,2. Çoğu aynı gün kapanmış.
+- Aynı alışlara mekanik çıkış (`saat_kural.py`): kâr al/zarar kes ayarlarında işlem başına net -%0,6..+%1,1.
+- Benzer oynaklık, likidite ve trenddeki hisselerle eşli karşılaştırma (`esit.py`): 5 günde fark yok; 20 günde liste +%16,7'ye karşı +%8,7 (rastgelelerin %3-4'ü daha iyi).
+- Profil (`kural.py`): likit, oynak, RSI>50, EMA20/50 üstü, son 10 günde tavan görmüş (%53'e karşı %21). "Yüksek risk" 7 hissenin 5'i bir gün önce tavan.
+- Saatlik: MACD kesişimi ve 20 saatlik kırılım iki kat sık, ama sinyallerin ancak dörtte birinde.
+- Profilin kendisi (`profil.py`) 2018-2026'da piyasayı geçmiyor (5 ve 20 günde hep geride). Kural olarak benimsenmedi.
