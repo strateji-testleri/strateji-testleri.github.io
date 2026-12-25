@@ -42,3 +42,12 @@ Boş 6 günün 2'si boş çıkıyor; 7, 8, 18 ve 22 Aralık'ta toplam 8 fazla hi
 Piyasa değeri (0,7 mr) ve işlem hacmi (5,3 mn) alt sınırları yaklaşıktır, birkaç küçük hisseyi elemek için konuldu.
 **Liste görülmeden tahmin:** 3 Aralık kapanışı KNFRT (KRTEK sınırda); 2 Aralık kapanışı AKENR, ARENA, BIENY, KFEIN.
 2 yıl, 1.672 sinyal, ertesi açılıştan alış, %0,4 maliyet: 1/5/20 gün net -%1,2 / -%1,2 / -%0,8. Kullanıcının gerçek listesi (30 işlem) ilk gün net -%3,6.
+
+## 17 günlük veriyle güncel kural
+
+Yeni listeler POLHO, ZERGY, KRTEK, SMART ve ESCAR ile önceki bazı koşulları çürüttü (10 günlük hacim ortalaması ve 3 günlük hacim zirvesi koşul değil).
+**Kural:** kapanış = günün zirvesi; kapanış > önceki 3 günün zirvesi; hacim >= dünün 2,3 katı; kapanış > EMA20; işlem hacmi >= 5,3 mn TL; piyasa değeri >= 0,6 mr TL.
+17 gün: 47 hissenin 44'ü bulunuyor, 11 fazla, 8 gün birebir. Eksik: ZERGY, IZENR, PCILT. Fazla: AKENR, ARENA, KFEIN, BIGEN, FZLGY, KRONT, IHEVA, OZRDN, SANEL, RTALB, TKNKA.
+Son iki sınır yaklaşıktır. Kural bu 17 güne göre seçildi; gerçek başarı yeni günlerde biraz daha düşük olabilir.
+Kör tahmin kaydı: 2 Aralık kapanışı 4 tahminden 1'i, 3 Aralık 1/1 (4 hisselik listede), 1 Aralık 5 tahminden 4'ü doğru (o sıradaki kuralla).
+**Sıradaki kör tahminler:** 30 Kasım kapanışı BIENY, MOPAS; 27 Kasım kapanışı KTLEV; 26 Kasım kapanışı boş.
