@@ -33,3 +33,12 @@ Gerçek liste: ANGEN, HATSN, YKSLN, BANVT, GOZDE, NETGL, RTALB. Tahminde HATSN, 
 Dolu dört günü (21 hisse) birebir, 23 Aralık'ı boş verir. EMA'da yalnız 17-20 uyuyor, SMA hiç uymuyor. Artış eşiği %0-5,5 arası her değerde aynı sonucu veriyor, yani hiç olmayabilir.
 Açık kalan: 18 Aralık (BEYAZ, FLAP) ve 22 Aralık (ANGEN, RTALB, TKNKA) kullanıcıya göre boş.
 Son 2 yıl, 1.590 sinyal, ertesi açılıştan alış: 1/5/10 gün net -%1,2 / -%0,8 / -%0,9; kazanan %37-39. Al sinyali olarak **KALDI**.
+
+## 14 günlük veriyle son kural (25 Aralık 2026)
+
+Yeni koşul: kapanış, önceki 2 günün en yükseğini aşıyor (36/36). EMA20 ve zirve kapanışı da 36/36. Lot koşulu yanlıştı, kaldırıldı.
+Dolu 8 gün: 36 hissenin 33'ü bulunuyor, 1 fazla (OZRDN). Eksik üçü aynı günden (14 Aralık: EKOS 2,4x, IZENR 2,2x, PCILT 1,6x hacim).
+Boş 6 günün 2'si boş çıkıyor; 7, 8, 18 ve 22 Aralık'ta toplam 8 fazla hisse var. Endeks, piyasa genişliği ve kârlılık bunu açıklamıyor.
+Piyasa değeri (0,7 mr) ve işlem hacmi (5,3 mn) alt sınırları yaklaşıktır, birkaç küçük hisseyi elemek için konuldu.
+**Liste görülmeden tahmin:** 3 Aralık kapanışı KNFRT (KRTEK sınırda); 2 Aralık kapanışı AKENR, ARENA, BIENY, KFEIN.
+2 yıl, 1.672 sinyal, ertesi açılıştan alış, %0,4 maliyet: 1/5/20 gün net -%1,2 / -%1,2 / -%0,8. Kullanıcının gerçek listesi (30 işlem) ilk gün net -%3,6.
