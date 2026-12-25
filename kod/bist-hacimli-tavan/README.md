@@ -71,3 +71,8 @@ Güncel kümülatif: 18 günde 50 hissenin 47'si, 11 fazla, 9 gün birebir.
 
 Aynı kural kapanıştan önce çalışır, Yahoo verisi ~15 dk geridedir. 17:30 geçmiş testi (325 gün, 820 sinyal): günde 1,8 hisse, kapanış listesinin %60'ını yakalıyor, çıkanların %91'i kapanışta da listede, %94'ü o anda tavanda.
 Ertesi açılışta satış, net: tavandakiler +%1,8 (emir dolarsa), tavan altındakiler -%0,1 (48 örnek).
+
+## Kör sınav (Ağustos 2026) ve fazla hisseler
+
+`sinav.csv`: 27 ve 14 Ağustos sabahları, bulunan 5/5, fazla 7. `fazla.py`: 23 günde kuralın verdiği 67 hissenin 50'si gerçek listede; 23 özellikten hiçbiri fazlaları ayırmıyor (AUC 0,35-0,60).
+KPEKS ve TKNKA (26 Ağustos) 4-5 günlük halka arzdı: EMA20 en az 20 bar istemeli. Sınav sürdüğü için kural henüz değiştirilmedi.
