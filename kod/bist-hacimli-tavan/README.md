@@ -76,3 +76,5 @@ Ertesi açılışta satış, net: tavandakiler +%1,8 (emir dolarsa), tavan altı
 
 `sinav.csv`: 27 ve 14 Ağustos sabahları, bulunan 5/5, fazla 7. `fazla.py`: 23 günde kuralın verdiği 67 hissenin 50'si gerçek listede; 23 özellikten hiçbiri fazlaları ayırmıyor (AUC 0,35-0,60).
 KPEKS ve TKNKA (26 Ağustos) 4-5 günlük halka arzdı: EMA20 en az 20 bar istemeli. Sınav sürdüğü için kural henüz değiştirilmedi.
+
+**Brüt takas ipucu (kullanıcı):** gruptaki eksik koşul büyük olasılıkla bu. Fazla verilen BIGEN (4 Aralık) ve IHEVA (11 Aralık) o gün brüt takastaydı, OZRDN Alt Pazar'da (kaynaklar çelişkili). FLAP, IHLAS, GOODY, POLTK için kayıt bulunamadı; BJKAS'ın bilinen tedbiri 21 Ağustos'ta başlıyor ve brüt takas içermiyor, yani onu açıklamıyor. `kod/brut_takas.csv` eksiktir; adaylar tek tek aranmalı.

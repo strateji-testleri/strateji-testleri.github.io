@@ -10,6 +10,10 @@ C,H,V=d['Close'],d['High'],d['Volume']; rr=C/C.shift(); J=(rr<.795)|(rr>1.205); 
 LQ=(TL.rank(axis=1,ascending=False)<=200)&(C.notna().rolling(120).sum()>=110); MI=(1+r.where(LQ).mean(axis=1).fillna(0)).cumprod(); UP=MI>MI.ewm(span=50).mean()
 scan=(C>=H*.9995)&(r>0)&(C>H.rolling(3).max().shift())&(V>=2.3*V.shift())&(C>E); AL=(scan.shift(3).rolling(13).max()>0)&LQ&(C>H.shift().rolling(15).max())&(r<.09)&~J
 E5=C.ewm(span=50,adjust=False).mean(); vo=r.rolling(20).std(); SES=LQ&(r<.09)&(r>0)&((C.shift(5)/C.shift(130)-1).rank(axis=1,pct=True)>.7)&(C>H.rolling(60).max().shift()*.95)&(vo<=vo.rolling(120).quantile(.3)); SES=SES&~(SES.shift().rolling(20).max().fillna(0)>0)&~J
+BT=pd.read_csv(os.path.join(H_,'..','..','kod','brut_takas.csv'),parse_dates=['baslangic','bitis'])   # 25 Aralık 2026: brüt takastaki hisse alınmaz (kullanıcı isteği)
+for q in BT.itertuples():
+    k=q.hisse+'.IS'
+    if k in C: w=(C.index>=q.baslangic)&(C.index<=q.bitis); AL.loc[w,k]=False; SES.loc[w,k]=False
 st=json.load(open(DF)) if os.path.exists(DF) else {'son':None,'defter':{k:{'nakit':10000.0,'poz':{}} for k in ('tum','filtreli','birlesik')}}
 isl=[];gun=[]; son=st['son']; days=[t for t in C.index if t>=pd.Timestamp(BAS) and (son is None or t>pd.Timestamp(son))]
 for t in days:
