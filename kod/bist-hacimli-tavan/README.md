@@ -25,3 +25,11 @@ Piyasa değeri >= ~1 milyar TL de aday, ancak sınır tam 0,98'e denk geliyor. A
 Kullanıcıya göre 18, 22 ve 23 Aralık kapanışlarında tarama boş. `tarama.py` ise 18'inde BEYAZ, FLAP; 22'sinde ANGEN, RTALB, TKNKA veriyor: **kural eksik**, en az bir koşul daha var.
 Elenen adaylar: endeks filtresi (18 Aralık'ta XU100 +%1,1), piyasa değeri sınırı, tek başına kârlılık (PENGD ve EGEPO zararda).
 15 Aralık kapanışı tahmini: HATSN güçlü; GOZDE ve SOHOE olası; ANGEN, YKSLN zayıf; diğer ham adaylar BANVT, DERHL, NETGL, PEKGY, RTALB, SUNTK.
+
+## 15 Aralık sonucu: EMA20 koşulu bulundu (güncel kural)
+
+Gerçek liste: ANGEN, HATSN, YKSLN, BANVT, GOZDE, NETGL, RTALB. Tahminde HATSN, GOZDE, ANGEN, YKSLN tuttu, SOHOE tutmadı.
+**Güncel kural:** kapanış = günün zirvesi, hacim >= dünün 2,5 katı, kapanış > EMA20, işlem hacmi >= 15 mn TL, >= 1 mn lot, artış >= %3.
+Dolu dört günü (21 hisse) birebir, 23 Aralık'ı boş verir. EMA'da yalnız 17-20 uyuyor, SMA hiç uymuyor. Artış eşiği %0-5,5 arası her değerde aynı sonucu veriyor, yani hiç olmayabilir.
+Açık kalan: 18 Aralık (BEYAZ, FLAP) ve 22 Aralık (ANGEN, RTALB, TKNKA) kullanıcıya göre boş.
+Son 2 yıl, 1.590 sinyal, ertesi açılıştan alış: 1/5/10 gün net -%1,2 / -%0,8 / -%0,9; kazanan %37-39. Al sinyali olarak **KALDI**.
