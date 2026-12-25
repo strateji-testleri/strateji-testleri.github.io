@@ -66,3 +66,8 @@ Güncel kümülatif: 18 günde 50 hissenin 47'si, 11 fazla, 9 gün birebir.
 
 **Kör test sonucu (kural sabit, 7 gün: 20-30 Kasım kapanışları):** 10 hissenin 8'i bulundu, 2 fazla (BIGEN, CATES), 4 gün birebir. Kaçan: OTTO, HEKTS (ikisi de EMA20'nin altında).
 24 gün toplamı: 57 hissenin 52'si, 13 fazla, 12 gün birebir. EMA10 denendi: 3 hisse daha buluyor ama 9 fazla daha getiriyor. EMA20 en iyi olmaya devam ediyor, kural değişmedi.
+
+## 17:40 canlı tarama (`canli.py`)
+
+Aynı kural kapanıştan önce çalışır, Yahoo verisi ~15 dk geridedir. 17:30 geçmiş testi (325 gün, 820 sinyal): günde 1,8 hisse, kapanış listesinin %60'ını yakalıyor, çıkanların %91'i kapanışta da listede, %94'ü o anda tavanda.
+Ertesi açılışta satış, net: tavandakiler +%1,8 (emir dolarsa), tavan altındakiler -%0,1 (48 örnek).
