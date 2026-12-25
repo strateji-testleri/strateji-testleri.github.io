@@ -90,3 +90,5 @@ KPEKS ve TKNKA (26 Ağustos) 4-5 günlük halka arzdı: EMA20 en az 20 bar istem
 - 62 fiyat/hacim özelliğinden hiçbiri fazlaları ayırmıyor (`ayirt.py`): 15 Haziran'da en iyi AUC 0,85, şansla beklenen de 0,85; diğer günlerde 0,46.
 - Grup hisseleri ertesi sabah açılıştan alınsaydı (`getiri.py`, 67 hisse, 22 gün): aynı gün kapanışında ort. -%2,5, artıda biten %28, piyasaya göre gün ortalaması -%2,3 (t -2,8). Örnek küçük; çoğu gün Aralık düşüşünden.
 - `kod/veri.py`: Yahoo sınır koyunca eksik gelen hisseler yeniden denenir, eksik kalırsa uyarı yazılır.
+
+**Vur-kaç testi (`vurkac.py`, komisyon 0):** ertesi sabah açılıştan al, +%1 görünce sat, görmezse gün sonunda çık. Grup hisseleri (63 işlem): %73 hedefi gördü, işlem ort. -%0,92. Tarama 2023-26 (4.194 işlem): %82 hedefi gördü, kayıplı işlem ort. -%5,1, işlem ort. -%0,06. +%2 hedef: grup -%1,06, 2023-26 +%0,16 (toplam %0,2 kaymayla -%0,04). Stop'lu sonuçlar günlük mumla kötümser hesaplandı (önce stop varsayımı). Benimsenmedi.
