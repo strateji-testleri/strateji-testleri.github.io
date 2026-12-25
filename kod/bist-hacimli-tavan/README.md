@@ -54,3 +54,12 @@ Kör tahmin kaydı: 2 Aralık kapanışı 4 tahminden 1'i, 3 Aralık 1/1 (4 hiss
 
 **Kör tahmin sonucu:** 30 Kasım kapanışı BIENY, BINHO, MOPAS birebir tuttu (3/3, eksik ve fazla yok). Kural değiştirilmedi. BINHO (2,31 kat hacim) 2,3 kat eşiğini destekliyor.
 Güncel kümülatif: 18 günde 50 hissenin 47'si, 11 fazla, 9 gün birebir.
+
+**Kör tahminler (kapanış tarihi, liste görülmeden, kural sabit):**
+
+- 2026-11-27: KTLEV 
+- 2026-11-26: 
+- 2026-11-25: AKENR KATMR 
+- 2026-11-24: 
+- 2026-11-23: IHLGM MCARD 
+- 2026-11-20: BIGEN CATES 
