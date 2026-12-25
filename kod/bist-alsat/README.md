@@ -24,3 +24,5 @@ Amaç: toplanmış, harekete yakın hisse; 10 gün - 3 ay tutma. Altı aile dene
 Zayıflık: işlemlerin %39'u kârlı; en iyi %5 çıkınca işlem ort. +%0,3; en kötü işlem -%98 (taban kilidi).
 OBV/yukarı hacim ile ölçülen "mal toplama" filtresi getiriyi artırmadı. Gerçek takas verisi (kurum dağılımı) denenmedi: ücretsiz kaynak yok.
 Örnekler: MERCN 25.07.2025 yakalandı (+%14, hisse ağustosta zirve yaptı); KBORU ikinci kırılım 22.08.2025, -%7. Haziran 2025 başlangıçları yakalanmadı.
+
+**İkinci kırılımda hacim şartı (`hacim2.py`, 20 parça, filtresiz):** eklenmedi. Şartsız 2018-22 +%58, 2023-26 +%36; hacim >= 20 günlük ortalama şartıyla +%49 / +%10. Hacim ilk taramada gerekli: o şart kalkınca 2023-26 +%18, düşüş -%56.
