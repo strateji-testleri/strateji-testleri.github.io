@@ -63,3 +63,6 @@ Güncel kümülatif: 18 günde 50 hissenin 47'si, 11 fazla, 9 gün birebir.
 - 2026-11-24: 
 - 2026-11-23: IHLGM MCARD 
 - 2026-11-20: BIGEN CATES 
+
+**Kör test sonucu (kural sabit, 7 gün: 20-30 Kasım kapanışları):** 10 hissenin 8'i bulundu, 2 fazla (BIGEN, CATES), 4 gün birebir. Kaçan: OTTO, HEKTS (ikisi de EMA20'nin altında).
+24 gün toplamı: 57 hissenin 52'si, 13 fazla, 12 gün birebir. EMA10 denendi: 3 hisse daha buluyor ama 9 fazla daha getiriyor. EMA20 en iyi olmaya devam ediyor, kural değişmedi.
