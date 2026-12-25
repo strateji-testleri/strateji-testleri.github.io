@@ -19,3 +19,9 @@ Bu, taramanın kuralını teyit eder; kazandırdığını göstermez.
 artış >= %5, kapanış = zirve, hacim >= dünün 2,5 katı, işlem hacmi >= 15 mn TL ve >= 1 mn lot, kapanış > SMA5.
 Sağlam olan: zirve kapanışı ve 2,5 kat hacim. Son iki koşul yalnızca birer hisseyi (SANEL, DMSAS) eliyor; başka günle doğrulanmalı.
 Piyasa değeri >= ~1 milyar TL de aday, ancak sınır tam 0,98'e denk geliyor. Ayırt edici gün: 14 Aralık kapanışı.
+
+## Boş günler ve 15 Aralık tahmini (liste görülmeden yazıldı)
+
+Kullanıcıya göre 18, 22 ve 23 Aralık kapanışlarında tarama boş. `tarama.py` ise 18'inde BEYAZ, FLAP; 22'sinde ANGEN, RTALB, TKNKA veriyor: **kural eksik**, en az bir koşul daha var.
+Elenen adaylar: endeks filtresi (18 Aralık'ta XU100 +%1,1), piyasa değeri sınırı, tek başına kârlılık (PENGD ve EGEPO zararda).
+15 Aralık kapanışı tahmini: HATSN güçlü; GOZDE ve SOHOE olası; ANGEN, YKSLN zayıf; diğer ham adaylar BANVT, DERHL, NETGL, PEKGY, RTALB, SUNTK.
