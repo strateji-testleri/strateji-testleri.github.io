@@ -17,3 +17,15 @@
 - 2008-2026 dolar: ABD hisse EA +%12,9 (-%26); aynı 78 hisseyi tutmak +%15,4 (-%46). Hisse listesi bugünden seçildi: hayatta kalma yanlılığı var.
 - Komşu ayarlar (ABD): EA +%12..+%15, SR +%10.
 - BIST'te EA zayıf (2023-26 +%13, -%62); BIST için SR sonuçlar görüldükten sonra seçildi.
+
+## Yalnız 7 dev (`yedi.py`, `b7.py`), 2014-2026, dolar
+
+| | yıllık | en büyük düşüş |
+|---|---|---|
+| EMA15/150, bugünün 7'si (geçmişi bilerek) | +%23 | -%30 |
+| aynı 7'yi al-tut | +%33 | -%49 |
+| EMA15/150, her yılın kendi 7'si | +%11 | -%31 |
+| aynı listeyi al-tut | +%17,5 | -%49 |
+| 78 hisse EMA15/150 | +%12 | -%21 |
+
+Dürüst ölçü yıllık listedir: 7 hisse 78'den iyi değil, düşüşü daha büyük. Komşu ayarlar +%10..+%13.
