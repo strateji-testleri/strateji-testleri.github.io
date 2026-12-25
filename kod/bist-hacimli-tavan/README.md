@@ -82,3 +82,5 @@ KPEKS ve TKNKA (26 Ağustos) 4-5 günlük halka arzdı: EMA20 en az 20 bar istem
 `kod/brut_cek.py` güncel listeyi gcmyatirim.com.tr'den okur (25 Aralık: 16 hisse). OZRDN 25 Aralık'ta brüt takasta; 3 Aralık ilk tedbirinin tarihi olduğundan, fazla verildiği 15 Aralık'ta brüt takasta olduğu kesin değil. 23 gerçek listedeki hisselerin hiçbiri `brut_takas.csv` içinde geçmiyor (kontrol edildi), ama bu liste eksik ve Ağustos için çok zayıf. Site Alt Pazar'ı ayrıca göstermiyor (IHEVA elle tutuluyor).
 
 **Sınav 3 Ağustos 2026:** AKHAN ve ANHYT bulundu, SKYLP fazla, DUNYH kaçtı. DUNYH'nin Yahoo geçmişi 24 Aralık'a kadar donuk (109,10; hacim 0), kuralın ona uyup uymadığı bilinmiyor. 31 Temmuz'da böyle hacimsiz görünen 10 kod var; bir kısmı henüz halka açılmamış ya da işleme kapalı olabilir.
+
+**Sınav bulgusu (6 Temmuz 2026'ya kadar 7 gün: 14 gerçek, 13 bulundu, 10 fazla):** fazlaların 3'ü yeni halka arz (BETAE 3, KPEKS 4, TKNKA 5 işlem günlük). 20 günü dolmamış hissede EMA20 hesaplanamaz; bizim kod yine de hesaplıyordu. Bulunan gerçek hisselerin en yenisi 118 günlük. Düzeltme (en az 20 işlem günü) sınav bitince yapılacak.
