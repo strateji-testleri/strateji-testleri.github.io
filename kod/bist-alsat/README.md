@@ -12,4 +12,6 @@ Seçim 2018-22, sınav 2023-26; maliyet %0,4; rakamlar yıllık TL, farklı sır
 | Tarama şartı olmadan aynı kırılım | +%58 | +%6 | -%62 |
 | BIST 100 | +%36 | +%19 | -%30 |
 
+**Taban kilidi:** Eylül 2026'da pozisyonlar -%78 ile -%94 kaybettirdi, satılamadı (test bunu içeriyor). 20 parça önerilir.
+
 Dikkat: filtre seçim döneminde fark yaratmıyor, sınavdaki katkısı görülerek benimsendi, kanıtı zayıf. Kâr az sayıda büyük işlemden geliyor (en iyi %5 çıkınca 2023-26 işlem ort. -%2,8; kazanan oranı %32). 5 pozisyonla 2023-26 +%2'ye iniyor. Bugünkü hisse listesi kullanıldı, batanlar yok. Nakitteki para faizsiz sayıldı.
