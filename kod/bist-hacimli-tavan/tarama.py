@@ -5,7 +5,9 @@ import os, sys, pandas as pd, yfinance as yf
 T=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hisseler.txt')).read().split()   # 25 Aralık 2026 listesi; yeni halka arzları elle ekleyin
 d=yf.download(T,period='1y',auto_adjust=False,progress=False)
 C,H,V=d['Close'],d['High'],d['Volume']; now=pd.Timestamp.now(tz='Europe/Istanbul')
-EMA=C.ewm(span=20,adjust=False).mean()
+# Yahoo bölünmeleri düzeltmiyor: %11,5'i aşan günlük hareket sermaye işlemi sayılıp geçmiş fiyat ve hacim düzeltilir
+r=C/C.shift(); k=r.where((r<.885)|(r>1.115),1.).fillna(1.)[::-1].cumprod()[::-1].shift(-1).fillna(1.)
+C,H,V=C*k,H*k,V/k; EMA=C.ewm(span=20,adjust=False).mean()
 son=[t for t in C.index if t.date()<now.date() or now.hour*60+now.minute>=18*60+30][-1]
 for g in [pd.Timestamp(x) for x in sys.argv[1:]] or [son]:
     i=C.index.get_loc(g); c,p=C.iloc[i],C.iloc[i-1]; a=100*(c/p-1); hk=V.iloc[i]/V.iloc[i-1]; tl=c*V.iloc[i]/1e6
