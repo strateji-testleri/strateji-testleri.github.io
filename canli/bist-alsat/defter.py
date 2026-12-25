@@ -2,9 +2,10 @@
 Üçüncü defter birlesik = ikinci kırılım + sessiz güç sinyalleri, çıkış EMA50.
 Kapanıştan sonra (18:40+) çalışır, işlenmemiş günleri sırayla işler. Alış ve satış o günün kapanışından, yön başı %0,2 maliyet."""
 import os, sys, json, numpy as np, pandas as pd, yfinance as yf, warnings; warnings.filterwarnings('ignore')
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','kod')); from veri import indir
 H_=os.path.dirname(os.path.abspath(__file__)); D=os.environ.get('DEFTER',H_); DF=os.path.join(D,'durum.json'); N=20; COST=.002; BAS=os.environ.get('BASLANGIC','2026-12-25')
 T=list(pd.read_csv(os.path.join(H_,'..','..','kod','bist-hacimli-tavan','hisseler.csv')).iloc[:,0])
-d=yf.download(T,period='1y',auto_adjust=False,progress=False,threads=8); now=pd.Timestamp.now(tz='Europe/Istanbul'); bit=[t for t in d.index if t.date()<now.date() or now.hour*60+now.minute>=18*60+30]; d=d.loc[bit]; RC=d['Close']
+d=indir(T,period='1y'); now=pd.Timestamp.now(tz='Europe/Istanbul'); bit=[t for t in d.index if t.date()<now.date() or now.hour*60+now.minute>=18*60+30]; d=d.loc[bit]; RC=d['Close']
 if RC.iloc[-1].notna().sum()<500: sys.exit('Veri eksik (500 hisseden az); defter işlenmedi.')
 C,H,V=d['Close'],d['High'],d['Volume']; rr=C/C.shift(); J=(rr<.795)|(rr>1.205); f=rr.where(J,1.).fillna(1.)[::-1].cumprod()[::-1].shift(-1).fillna(1.); C,H,V=C*f,H*f,V/f; r=C/C.shift()-1; E=C.ewm(span=20,adjust=False).mean(); TL=(C*V).rolling(20).median()
 LQ=(TL.rank(axis=1,ascending=False)<=200)&(C.notna().rolling(120).sum()>=110); MI=(1+r.where(LQ).mean(axis=1).fillna(0)).cumprod(); UP=MI>MI.ewm(span=50).mean()

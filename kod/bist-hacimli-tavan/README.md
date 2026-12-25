@@ -84,3 +84,9 @@ KPEKS ve TKNKA (26 Ağustos) 4-5 günlük halka arzdı: EMA20 en az 20 bar istem
 **Sınav 3 Ağustos 2026:** AKHAN ve ANHYT bulundu, SKYLP fazla, DUNYH kaçtı. DUNYH'nin Yahoo geçmişi 24 Aralık'a kadar donuk (109,10; hacim 0), kuralın ona uyup uymadığı bilinmiyor. 31 Temmuz'da böyle hacimsiz görünen 10 kod var; bir kısmı henüz halka açılmamış ya da işleme kapalı olabilir.
 
 **Sınav bulgusu (6 Temmuz 2026'ya kadar 7 gün: 14 gerçek, 13 bulundu, 10 fazla):** fazlaların 3'ü yeni halka arz (BETAE 3, KPEKS 4, TKNKA 5 işlem günlük). 20 günü dolmamış hissede EMA20 hesaplanamaz; bizim kod yine de hesaplıyordu. Bulunan gerçek hisselerin en yenisi 118 günlük. Düzeltme (en az 20 işlem günü) sınav bitince yapılacak.
+
+## Sınav sonucu (9 tarih, kural sınav boyunca donuktu)
+23 gerçek hissenin 22'si bulundu (kaçan DUNYH: veri yok), 19 fazla. Sınavdan sonra tek değişiklik: en az 20 işlem günü (3 fazla elenir → 16).
+- 62 fiyat/hacim özelliğinden hiçbiri fazlaları ayırmıyor (`ayirt.py`): 15 Haziran'da en iyi AUC 0,85, şansla beklenen de 0,85; diğer günlerde 0,46.
+- Grup hisseleri ertesi sabah açılıştan alınsaydı (`getiri.py`, 67 hisse, 22 gün): aynı gün kapanışında ort. -%2,5, artıda biten %28, piyasaya göre gün ortalaması -%2,3 (t -2,8). Örnek küçük; çoğu gün Aralık düşüşünden.
+- `kod/veri.py`: Yahoo sınır koyunca eksik gelen hisseler yeniden denenir, eksik kalırsa uyarı yazılır.

@@ -1,8 +1,9 @@
 """İkinci kırılım stratejisi, günlük durum. Kural: hisse son 3-15 işlem günü içinde hacimli tavan taramasına girmiş;
 bugün önceki 15 günün zirvesini aşıyor, artış < %9, likit ilk 200. Piyasa filtresi: likit endeks > EMA50. Çıkış: kapanış < EMA20."""
 import os, sys, numpy as np, pandas as pd, yfinance as yf, warnings; warnings.filterwarnings('ignore')
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); from veri import indir
 H_=os.path.dirname(os.path.abspath(__file__)); T=list(pd.read_csv(os.path.join(H_,'..','bist-hacimli-tavan','hisseler.csv')).iloc[:,0])
-d=yf.download(T,period='1y',auto_adjust=False,progress=False,threads=8); C,H,V=d['Close'],d['High'],d['Volume']
+d=indir(T,period='1y'); C,H,V=d['Close'],d['High'],d['Volume']
 if len(sys.argv)>1: C,H,V=[x.loc[:sys.argv[1]] for x in (C,H,V)]
 r=C/C.shift(); J=(r<.795)|(r>1.205); f=r.where(J,1.).fillna(1.)[::-1].cumprod()[::-1].shift(-1).fillna(1.); C,H,V=C*f,H*f,V/f; r=C/C.shift()-1; E=C.ewm(span=20,adjust=False).mean()
 LQ=((C*V).rolling(20).median().rank(axis=1,ascending=False)<=200)&(C.notna().rolling(120).sum()>=110); MI=(1+r.where(LQ).mean(axis=1).fillna(0)).cumprod(); up=MI.iloc[-1]>MI.ewm(span=50).mean().iloc[-1]
