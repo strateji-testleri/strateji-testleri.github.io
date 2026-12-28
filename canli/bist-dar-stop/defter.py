@@ -140,6 +140,8 @@ def sinyaller(gun, liste, bas, bit=None):
             if gz in d.index and d.at[gz, "cikis"] and z == sonra[sonra.index.normalize() == gz].index[-1]:
                 s.update(cikis_zaman=z, cikis=d.at[gz, "Close"], neden="21 EMA altı kapanış"); break
     T = pd.DataFrame(out)
+    for k in ("cikis_zaman", "cikis", "neden"):   # hiçbir işlem kapanmamışsa sütunlar yine olsun
+        if len(T) and k not in T: T[k] = np.nan
     if len(T):
         rk = {t: i for i, t in enumerate(HISSELER)}
         T["sira"] = [liste[pd.Timestamp(x).to_period("M")].index(h) for x, h in zip(T.tarih, T.hisse)]
