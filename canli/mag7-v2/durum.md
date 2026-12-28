@@ -1,15 +1,15 @@
-# MAG-7 V2 sanal defter: durum (2026-12-24)
+# MAG-7 V2 sanal defter: durum (2026-12-28)
 
-Başlangıç: 2026-12-24 · 100.000 $ · 1 işlem günü
+Başlangıç: 2026-12-24 · 100.000 $ · 2 işlem günü
 
 | | Değer | Getiri |
 |---|---|---|
-| Portföy | 99,950 $ | -0.05% |
-| QQQ al-tut | 100,000 $ | +0.00% |
-| SPY al-tut | 100,000 $ | +0.00% |
+| Portföy | 99,193 $ | -0.81% |
+| QQQ al-tut | 99,681 $ | -0.32% |
+| SPY al-tut | 99,777 $ | -0.22% |
 
-Zirveden düşüş: -0.05% · en kötü: -0.05%
+Zirveden düşüş: -0.81% · en kötü: -0.81%
 
 Rejim: BOĞA · bugünkü lider: AMZN
 
-Güncel ağırlıklar: AMZN %33.4, META %66.7
+Güncel ağırlıklar: AMZN %66.7, META %33.3
