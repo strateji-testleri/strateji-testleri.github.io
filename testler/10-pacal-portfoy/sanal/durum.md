@@ -1,32 +1,34 @@
 # Stoplu paçal – sanal defter
 
-Son güncelleme: **2026-12-28** kapanışı. Başlangıç: 2026-12-09, 100,000 TL.
+Son güncelleme: **2026-12-29** kapanışı. Başlangıç: 2026-12-09, 100,000 TL.
 
 | | Değer |
 |---|---|
-| Portföy | 102,165 TL (+2.16%) |
-| Bugünkü K/Z | -227 TL |
-| Toplam K/Z | +2,165 TL (gerçekleşen +2,379, açık pozisyon -1,135, nakit faizi ve maliyet +921) |
-| Nakit | 52,847 TL (hissede %48.3) |
-| Aynı sürede sadece nakit (varsayım %31.5 net) | +1.44% |
-| Aynı sürede XU030 | +2.62% |
+| Portföy | 104,275 TL (+4.28%) |
+| Bugünkü K/Z | +2,110 TL |
+| Toplam K/Z | +4,275 TL (gerçekleşen +2,379, açık pozisyon +929, nakit faizi ve maliyet +967) |
+| Nakit | 52,892 TL (hissede %49.3) |
+| Aynı sürede sadece nakit (varsayım %31.5 net) | +1.51% |
+| Aynı sürede XU030 | +6.93% |
 | Kapanan işlem | 4 (kârlı 4, stop 0) |
 
 ## Yarın açılışta verilmesi gereken emirler
 
 İdeal robotu sanal modda bu emirleri vermeli. Vermiyorsa ya da farklı veriyorsa robot ayarını kontrol edin.
 
-Emir yok.
+| hisse   | islem   | neden            |   birim |   yaklasik_tl |
+|:--------|:--------|:-----------------|--------:|--------------:|
+| KRDMD   | ALIŞ    | RSI30 (1. birim) |       1 |          5214 |
 
 ## Açık pozisyonlar
 
 | hisse   |   birim |   ortalama_maliyet |   son |   kar_zarar_tl |   kar_zarar_yuzde |   kar_al |   stop |
 |:--------|--------:|-------------------:|------:|---------------:|------------------:|---------:|-------:|
-| AKBNK   |       1 |              57.06 | 58    |             83 |               1.7 |    59.91 |  51.35 |
-| EKGYO   |       3 |              15    | 14.73 |           -273 |              -1.8 |    15.75 |  13.5  |
-| SASA    |       3 |               1.29 |  1.23 |           -672 |              -4.5 |     1.35 |   1.16 |
-| TTKOM   |       2 |              41.46 | 40.58 |           -214 |              -2.1 |    43.53 |  37.32 |
-| VAKBN   |       1 |              26.89 | 26.58 |            -59 |              -1.1 |    28.23 |  24.2  |
+| AKBNK   |       1 |              57.06 | 59.3  |            197 |               3.9 |    59.91 |  51.35 |
+| EKGYO   |       3 |              15    | 15.74 |            749 |               4.9 |    15.75 |  13.5  |
+| SASA    |       3 |               1.29 |  1.27 |           -204 |              -1.4 |     1.35 |   1.16 |
+| TTKOM   |       2 |              41.46 | 41.86 |             97 |               1   |    43.53 |  37.32 |
+| VAKBN   |       1 |              26.89 | 27.36 |             90 |               1.8 |    28.23 |  24.2  |
 
 ## Son 15 işlem
 
