@@ -1,3 +1,5 @@
-zaman,hisse,islem,neden,fiyat,adet,stop
-2026-12-28 11:30:00,ALARK,ALIŞ,"kırılım (1. deneme), stop %1.5",105.4,237,103.8
-2026-12-28 12:30:00,ENERY,ALIŞ,"kırılım (1. deneme), stop %0.9",17.14,1458,16.98
+zaman,hisse,islem,neden,fiyat,adet,stop,kar_zarar_tl,R
+2026-12-28 11:30:00,ALARK,ALIŞ,"kırılım (1. deneme), stop %1.5",105.4,237,103.8,,
+2026-12-28 12:30:00,ENERY,ALIŞ,"kırılım (1. deneme), stop %0.9",17.14,1458,16.98,,
+2026-12-29 10:30:00,ALARK,SATIŞ,stop,103.8,237,,-429.0,-1.13
+2026-12-29 14:30:00,ENERY,SATIŞ,stop,16.98,1458,,-283.0,-1.21
