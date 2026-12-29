@@ -33,6 +33,10 @@ for x in A.sort_values('kapanis').itertuples():
         if len(q)<60: q=veri(h,interval='5m',start=g,end=e)
         q=q[q.Volume.notna()].dropna(subset=['Open','High','Low','Close']) if len(q) else q
         d=veri(h,start=str((pd.Timestamp(x.kapanis)-pd.Timedelta(days=5)).date()),end=g)
+        d=d.dropna(subset=['Close']); yd=os.path.join(H_,'..','gunluk_yedek',x.kapanis+'.csv')
+        if (not len(d) or str(d.index[-1].date())!=x.kapanis) and os.path.exists(yd):      # Yahoo önceki günü vermediyse akşam yedeği
+            z=pd.read_csv(yd,index_col=0); d=z.loc[[h+'.IS']] if h+'.IS' in z.index else d.iloc[:0]
+        elif len(d) and str(d.index[-1].date())!=x.kapanis: d=d.iloc[:0]
         if len(q)<20 or not len(d):
             if g==biten[-1]: bekle=True
             atl.append(h+':veri yok'); continue

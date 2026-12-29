@@ -9,7 +9,7 @@ if C.index[-1].date()!=now.date(): sys.exit(f'{now:%d.%m %H:%M}: bugünün veris
 raw=C.iloc[-2].copy(); r=C/C.shift(); k=r.where((r<.885)|(r>1.115),1.).fillna(1.)[::-1].cumprod()[::-1].shift(-1).fillna(1.); C,H,V=C*k,H*k,V/k
 c,p=C.iloc[-1],C.iloc[-2]; a=100*(c/p-1); E=C.ewm(span=20,adjust=False).mean().iloc[-1]; hk=V.iloc[-1]/V.iloc[-2]; tl=c*V.iloc[-1]/1e6; hi=H.iloc[-1]
 tick=pd.cut(raw,[0,20,50,100,250,500,1000,2500,1e9],labels=[.01,.02,.05,.1,.25,.5,1,2.5],right=False).astype(float); tavan=np.floor(raw*1.1/tick+1e-6)*tick
-m=(a>0)&(a<=11)&(c>H.iloc[-4:-1].max())&(c>E)&(tl>=5.3)&(c*K.reindex(c.index)>=6e8)&(C.notna().sum()>=20)
+m=(a>0)&(a<=11)&(c>H.iloc[-4:-1].max())&(c>E)&(tl>=5.3)&((c*K.reindex(c.index)).fillna(9e9)>=6e8)&(C.notna().sum()>=20)
 T=pd.DataFrame({'fiyat':c,'artış %':a,'hacim/dün':hk,'hacim mn TL':tl,'tavan':tavan}).round(2); T.index=T.index.str.replace('.IS',''); m.index=T.index; z=pd.Series((c>=hi*.9995).values,T.index); hk.index=T.index; y=pd.Series((c>=hi*.99).values,T.index); t=pd.Series((c>=tavan-1e-6).values,T.index)
 BT=pd.read_csv(os.path.join(H_,'..','brut_takas.csv')); gn=str(now.date()); T['brüt takas']=['EVET' if any(q.hisse==h and q.baslangic<=gn<=q.bitis for q in BT.itertuples()) else '' for h in T.index]
 print(f"{now:%d.%m.%Y %H:%M} (veri ~15 dk geriden) · fiyatı olan hisse {int(c.notna().sum())}")

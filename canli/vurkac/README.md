@@ -10,3 +10,5 @@
 Geçmiş test (`kod/bist-hacimli-tavan/vurkac_ic.py`) başa baş gösteriyordu: maliyet sonrası işlem başına -%0,18 ve -%0,01.
 
 Not: deneme günlerinde işlemlerin çoğu 10:00-10:05 arasında kapandı; elle yapılması gerçekçi değil, emirlerin önceden hazır olması gerekir.
+
+29 Aralık 2026, veri düzeltmesi (alım-satım kuralı aynı): lotu bilinmeyen hisse artık taramada elenmiyor; Yahoo önceki günü vermezse kapanış `canli/gunluk_yedek`ten okunuyor. ULUFA 29 Aralık'a sonradan eklenmedi.
