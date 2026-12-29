@@ -3,3 +3,5 @@ zaman_utc,sinyal_gunu,sembol,yon,tutar_usd,emir_id,durum,ucret_usd
 2026-12-24T18:50:59+00:00,2026-12-24,AMZN,buy,33965.32,12cb573e-a5c8-4a33-8ecc-cb98f27f17b1,accepted,1.5
 2026-12-28T20:50:32+00:00,2026-12-28,META,sell,33042.33,144b7e49-aea4-489b-b6d6-ca33fc72708c,pending_new,1.5
 2026-12-28T20:50:33+00:00,2026-12-28,AMZN,buy,33043.96,2d08207e-efc6-467e-bd6e-bad7add98232,pending_new,1.5
+2026-12-29T20:50:39+00:00,2026-12-29,META,sell,33274.88,a25fa9db-ea2b-4d25-ae1d-6df98febeeba,pending_new,1.5
+2026-12-29T20:50:39+00:00,2026-12-29,AMZN,buy,33278.92,7f0d6277-12f7-4110-8560-695e6b24ebd2,pending_new,1.5
