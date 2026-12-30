@@ -208,7 +208,7 @@ def gecmis():
 
 def izleme_listesi(gun, liste, son_gun):
     """Yarın kurulumu hazır olan hisseler: bugünkü kapanışla trend + geri çekilme."""
-    ay = (son_gun + pd.Timedelta(days=3)).to_period("M")
+    ay = (son_gun + pd.offsets.BDay(1)).to_period("M")   # bir sonraki iş gününün ayı (defterle aynı liste)
     L = liste.get(ay, liste.get(son_gun.to_period("M"), []))
     out = []
     for t in L:
