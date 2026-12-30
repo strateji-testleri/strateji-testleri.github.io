@@ -99,3 +99,15 @@ KPEKS ve TKNKA (26 Ağustos) 4-5 günlük halka arzdı: EMA20 en az 20 bar istem
 
 **29 Aralık 2026 (grup listesi 09:40'ta geldi, bizimki 09:20):** 9 hissenin 6'sı bulundu, fazla yok. ULUFA kaçtı çünkü lot sayısı `hisseler.csv`de boştu ve piyasa değeri şartı boş veriyi eliyordu; düzeltildi (lotu boş hisse artık elenmiyor: AGYO, ISGSY, KZGYO, O2X30, ULUFA). NETAS (saatlik veriyle hacim 1,6 kat) ve ANSGR (1,3 kat) hacim şartına takıldı. Eşiği düşürmek açıklamıyor: aynı gün KPEKS (2,2 kat, +%10) ve MANAS (1,5 kat, +%10) grupta yoktu. Kural değiştirilmedi.
 Yahoo 29 Aralık'ta 28 Aralık'ın günlük verisini 624 hissede boş verdi; `kod/veri.py` eksik günü akşam yedeğinden (`canli/gunluk_yedek`), yoksa saatlik veriden tamamlıyor. 28 Aralık yedeği saatlik veridendir, 10 hissenin kapanışı ve 9 hissenin hacmi akşamki günlük değerle düzeltildi.
+
+## Listeden kazanç arayışı (30 Aralık 2026, `kazanc.py`, `bekle.py`)
+504 birleşim denendi (alış zamanı x tutma x hisse türü). 1-5 gün tutmak, düşüşte alım emri (%3, %6) ve ertesi kapanışta almak piyasa ortalamasını geçmiyor. Öne geçen tek küme: EMA20 altı kapanışa kadar tutmak. Portföy (10 pay, tavanda alış ve tabanda satış yok, maliyet %0,4; yıllık, 6 rastgele sıranın ortalaması):
+| | 2018-22 | 2023-26 | düşüş 23-26 |
+|---|---|---|---|
+| Ertesi kapanış al, filtresiz | +%78 | +%25 | -%61 |
+| Ertesi kapanış al, filtreli | +%80 | +%65 | -%28 |
+| 3 gün bekle, hâlâ üstündeyse al, filtresiz | +%75 | +%46 | -%55 |
+| 3 gün bekle, filtreli | +%84 | +%63 | -%24 |
+| Kontrol (hacim/zirve şartsız) + 3 gün, filtreli | +%50 | +%73 | -%29 |
+
+Okuma: filtre açıkken beklemek belirgin katkı vermiyor. 2023-26'da kontrol grubu da aynı işi görüyor; kazanç taramadan çok trend çıkışı ve filtreden geliyor. Filtre 2023-26 görülerek benimsendi, bu dönem onun için temiz sınav değil. İşlemlerin yaklaşık üçte biri kârlı, en iyi %5 çıkınca 2023-26 işlem ortalaması eksi. Batan hisseler veride yok, brüt takas dönemleri elenmedi.
