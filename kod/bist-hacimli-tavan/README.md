@@ -111,3 +111,8 @@ Yahoo 29 Aralık'ta 28 Aralık'ın günlük verisini 624 hissede boş verdi; `ko
 | Kontrol (hacim/zirve şartsız) + 3 gün, filtreli | +%50 | +%73 | -%29 |
 
 Okuma: filtre açıkken beklemek belirgin katkı vermiyor. 2023-26'da kontrol grubu da aynı işi görüyor; kazanç taramadan çok trend çıkışı ve filtreden geliyor. Filtre 2023-26 görülerek benimsendi, bu dönem onun için temiz sınav değil. İşlemlerin yaklaşık üçte biri kârlı, en iyi %5 çıkınca 2023-26 işlem ortalaması eksi. Batan hisseler veride yok, brüt takas dönemleri elenmedi.
+
+## Listedeki hisseyi gün içinde al-sat (30 Aralık 2026)
+`ic_indir.py`, `ic_kural.py`, `ic_ozet.py`: EMA 5/8, 8/13, 8/21, 9/21, 13/21, 20/50 (kesişim ve üstünde olma), 8>13>21 dizilimi, açılış aralığı kırılımı, VWAP, EMA21'e çekilme, iz süren stop; aynı gün çıkış ya da 5 güne kadar taşıma. Saatlik (2024-02 - 2026-12, 2.344 hisse-gün) ve 15 dakikalık (Ekim - Aralık 2026, 134 hisse-gün). Maliyet %0,2. 15 dakikalıkta 360 birleşimin 2'si, saatlikte 342'nin 33'ü artıda; **ikisinde birden artıda olan yok**. Aynı gün sabah al akşam sat: -%1,0 (saatlik).
+`ic_bosluk.py`, `gece.py`: hisse ortalama +%2 yukarıda açılıp geriliyor; boşluk büyüdükçe sonuç kötü. "+%6-9 kapatanı al, sabah sat" ilk sürümde +%1,2 çıkmıştı: ileriye bakma hatasıydı (seçim kesin kapanışla, alış önceki mumdan). Düzeltince -%1,1.
+**`aksam.py`, `aksam_portfoy.py`: taramayı 17:30'da yap, +%3..9 ve günün zirvesinde olanı kapanışta al, ertesi açılışta sat.** 632 işlem, net +%0,43, isabet %53, iki yarıda da +%0,43; 17:30 fiyatıyla +%0,32. Günlük veriyle 2018-20 +%0,30, 2021-24/1 +%0,34. Zayıflık: medyan +%0,05, kazanç küçük, maliyete duyarlı; kural bu veriye bakılarak bulundu; lot sayısı az tahtalarda açılışta satış kayması bilinmiyor; brüt takas geçmişi elenemedi.
