@@ -1,11 +1,11 @@
 # BIST dar stop – sanal defter
 
-Son güncelleme: **2026-12-29** kapanışı. Başlangıç: 2026-12-21, 100,000 TL. Kurallar: [README](README.md).
+Son güncelleme: **2026-12-30** kapanışı. Başlangıç: 2026-12-21, 100,000 TL. Kurallar: [README](README.md).
 
 | | Değer |
 |---|---|
 | Portföy | 99,288 TL (-0.71%) |
-| Aynı sürede XU100 | +3.68% |
+| Aynı sürede XU100 | +4.05% |
 | En büyük düşüş | -0.7% |
 | Kapanan dar stop sinyali | 2 (ara kontrol 30, değerlendirme 60) |
 | En iyi 5 hariç toplam | +0R |
@@ -19,15 +19,7 @@ Bugünkü kapanışla kurulumu hazır olanlar. Yarın ilk saatlik çubuk kapanı
 
 | hisse   |   aylik_sira |   kapanis |   ema9 |   ema21 |
 |:--------|-------------:|----------:|-------:|--------:|
-| TUPRS   |            2 |    361    | 347.59 |  342.09 |
-| BRSAN   |            3 |    715.5  | 686.93 |  676.9  |
-| BIMAS   |            5 |    408.75 | 393.91 |  387.6  |
-| GARAN   |            8 |    143.2  | 140.09 |  139.79 |
-| ASELS   |            9 |    396.25 | 366.14 |  355.13 |
-| THYAO   |           10 |    337    | 334.91 |  328.68 |
-| TOASO   |           13 |    296.75 | 287.64 |  276.52 |
-| PGSUS   |           15 |    167.9  | 164.61 |  160.44 |
-| ENKAI   |           19 |     83.2  |  79.27 |   78.7  |
+| ALARK   |            8 |     105.6 | 105.19 |  104.95 |
 
 ## Açık pozisyonlar
 
