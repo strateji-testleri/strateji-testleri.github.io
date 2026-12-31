@@ -29,7 +29,13 @@ def indir(T,**kw):
                 os.makedirs(YEDEK,exist_ok=True); pd.DataFrame({a:d[a].loc[t] for a in ALAN}).dropna(subset=['Close']).round(4).to_csv(os.path.join(YEDEK,g+'.csv'))
                 for f in sorted(glob.glob(os.path.join(YEDEK,'*.csv')))[:-8]: os.remove(f)
             continue
-        if say[t]>=.9*normal: continue
+        if say[t]>=.9*normal:      # Yahoo bazen geçmiş günün hacmini eksik ya da sıfır verir (30 Aralık 2026): fiyat aynı, yedekteki hacim büyükse yedeği kullan
+            f=os.path.join(YEDEK,g+'.csv')
+            if os.path.exists(f):
+                y=pd.read_csv(f,index_col=0); h=[x for x in d['Close'].columns if x in y.index]; c=d['Close'].loc[t,h]; v=d['Volume'].loc[t,h].fillna(0); b=y.Volume[h]
+                e=[x for x in h if abs(c[x]/y.Close[x]-1)<.02 and b[x]>v[x]*1.02]
+                if e: d.loc[t,[('Volume',x) for x in e]]=b[e].values; print(f'UYARI: {g} hacmi {len(e)} hissede eksikti, yedekten düzeltildi.')
+            continue
         ek=list(d['Close'].columns[d['Close'].loc[t].isna()]); f=os.path.join(YEDEK,g+'.csv'); y=pd.read_csv(f,index_col=0) if os.path.exists(f) else _saatlik(ek,g); kay='akşam yedeğinden' if os.path.exists(f) else 'saatlik veriden (kapanış ve hacim yaklaşık)'
         ek=[h for h in ek if h in y.index]
         for a in ALAN: d.loc[t,[(a,h) for h in ek]]=y.loc[ek,a].values
