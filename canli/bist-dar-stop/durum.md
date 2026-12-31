@@ -1,11 +1,11 @@
 # BIST dar stop – sanal defter
 
-Son güncelleme: **2026-12-30** kapanışı. Başlangıç: 2026-12-21, 100,000 TL. Kurallar: [README](README.md).
+Son güncelleme: **2026-12-31** kapanışı. Başlangıç: 2026-12-21, 100,000 TL. Kurallar: [README](README.md).
 
 | | Değer |
 |---|---|
 | Portföy | 99,288 TL (-0.71%) |
-| Aynı sürede XU100 | +4.05% |
+| Aynı sürede XU100 | +6.26% |
 | En büyük düşüş | -0.7% |
 | Kapanan dar stop sinyali | 2 (ara kontrol 30, değerlendirme 60) |
 | En iyi 5 hariç toplam | +0R |
@@ -19,7 +19,10 @@ Bugünkü kapanışla kurulumu hazır olanlar. Yarın ilk saatlik çubuk kapanı
 
 | hisse   |   aylik_sira |   kapanis |   ema9 |   ema21 |
 |:--------|-------------:|----------:|-------:|--------:|
-| ALARK   |            8 |     105.6 | 105.19 |  104.95 |
+| GARAN   |            8 |     142.1 | 140.83 |  140.2  |
+| ALARK   |            9 |     109.3 | 106.01 |  105.34 |
+| THYAO   |           15 |     344   | 337.98 |  331.24 |
+| PGSUS   |           16 |     170.3 | 166.37 |  162    |
 
 ## Açık pozisyonlar
 
