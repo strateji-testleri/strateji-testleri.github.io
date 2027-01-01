@@ -27,7 +27,7 @@ def main():
     acct = api("/v2/account")
     if not str(acct.get("account_number", "")).startswith("PA"): sys.exit("paper hesap değil")
     h = api("/v2/account/portfolio/history", period="1A", timeframe="1D", intraday_reporting="market_hours")
-    eq = pd.Series(h["equity"], index=pd.to_datetime(h["timestamp"], unit="s").date).dropna()
+    eq = pd.Series(h["equity"], index=pd.to_datetime(h["timestamp"], unit="s", utc=True).tz_convert("America/New_York").date).dropna()   # gün sonu damgası UTC'de ertesi güne düşer
     eq = eq[eq > 0]
     s0 = max(start - dt.timedelta(days=1), dt.date.fromisoformat(TEST_START))
     before = eq[eq.index <= s0]; inm = eq[(eq.index > s0) & (eq.index <= end)]
@@ -36,7 +36,7 @@ def main():
     allp = eq[eq.index >= dt.date.fromisoformat(TEST_START)]
     dd_all = float((allp / allp.cummax() - 1).min()); dd_m = float((pd.concat([before.iloc[-1:], inm]) / pd.concat([before.iloc[-1:], inm]).cummax() - 1).min())
     vstart = float(allp.iloc[0])
-    orders = api("/v2/orders", status="closed", after=f"{start}T00:00:00Z", until=f"{end + dt.timedelta(days=1)}T00:00:00Z", limit=500, direction="asc")
+    orders = api("/v2/orders", status="closed", after=f"{max(start, dt.date.fromisoformat(TEST_START))}T00:00:00Z", until=f"{end + dt.timedelta(days=1)}T00:00:00Z", limit=500, direction="asc")
     filled = [o for o in orders if o["status"] == "filled"]
     px = yf.download(["QQQ", "SPY"], start=str(d0 - dt.timedelta(days=5)), end=str(d1 + dt.timedelta(days=1)), auto_adjust=True, progress=False)["Close"]
     def ret(sym, a, b):
